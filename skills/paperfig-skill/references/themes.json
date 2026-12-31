@@ -1,0 +1,76 @@
+{
+  "themes": {
+    "paper": {
+      "font": "Times New Roman",
+      "font_size": 8.5,
+      "line_width": 1.35,
+      "marker_size": 4,
+      "grid": true,
+      "legend": "bottom",
+      "scale": 1,
+      "dpi": 300
+    },
+    "compact": {
+      "font": "Times New Roman",
+      "font_size": 8,
+      "line_width": 1.1,
+      "marker_size": 3.6,
+      "grid": false,
+      "legend": "bottom",
+      "scale": 0.9,
+      "dpi": 300
+    },
+    "talk": {
+      "font": "Arial",
+      "font_size": 11,
+      "line_width": 2,
+      "marker_size": 5,
+      "grid": true,
+      "legend": "top",
+      "scale": 1.32,
+      "dpi": 300
+    }
+  },
+  "palettes": {
+    "classic": [
+      "#235994",
+      "#c65621",
+      "#007769",
+      "#795397",
+      "#97620b",
+      "#586777",
+      "#b93565",
+      "#4586ad"
+    ],
+    "ocean": [
+      "#006B65",
+      "#7043A3",
+      "#B84755",
+      "#407EA8",
+      "#89641C",
+      "#35526D",
+      "#7D397D",
+      "#527F2C"
+    ],
+    "contrast": [
+      "#005A8D",
+      "#BA4400",
+      "#007955",
+      "#A13F80",
+      "#756200",
+      "#50389B",
+      "#313131",
+      "#357B99"
+    ],
+    "mono": [
+      "#151515",
+      "#727272",
+      "#414141",
+      "#949494",
+      "#292929",
+      "#505050",
+      "#626262",
+      "#818181"
+    ]
+  }
+}

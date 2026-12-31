@@ -1,0 +1,4 @@
+interface:
+  display_name: "PaperFig"
+  short_description: "检索不平衡学习论文原图，按实验逻辑绘图、换色并核对指标口径"
+  default_prompt: "请用 $paperfig-skill 为我的实验选择有论文出处的画法，说明计算口径和原图差异，核对数据后绘图，并单独给出图注。"

@@ -1,0 +1,780 @@
+{
+  "object_centers": [
+    "#FFFDFC",
+    "#F3D8C7",
+    "#DC9D9A",
+    "#AD617B",
+    "#67355F",
+    "#211735"
+  ],
+  "image_cardinality": [
+    "#1F77B4",
+    "#FF7F0E",
+    "#2CA02C",
+    "#D62728"
+  ],
+  "instance_ranks": [
+    "#1878BA",
+    "#EC7811"
+  ],
+  "mask_scale": [
+    "#1F77B4",
+    "#FF7F0E",
+    "#2CA02C"
+  ],
+  "mask_agreement": [
+    "#1878BA",
+    "#EC7811"
+  ],
+  "category_growth": [
+    "#1F77B4",
+    "#FF7F0E",
+    "#2CA02C",
+    "#D62728"
+  ],
+  "subset_mix": [
+    "#1F77B4",
+    "#FF7F0E",
+    "#2CA02C",
+    "#D62728"
+  ],
+  "evaluation_caps": [
+    "#202020",
+    "#FF7F0E",
+    "#088019"
+  ],
+  "mask_budget": [
+    "#1878BA",
+    "#EC7811"
+  ],
+  "ap_subset": [
+    "#B6D6F4",
+    "#5DB0DD",
+    "#1370B6"
+  ],
+  "image_tail": [
+    "#399BC5",
+    "#F6A368"
+  ],
+  "instance_thresholds": [
+    "#1F77B4",
+    "#FF7F0E",
+    "#00A5D9",
+    "#F01B16"
+  ],
+  "ap_windows": [
+    "#1878BA",
+    "#EC7811"
+  ],
+  "weight_gradients": [
+    "#86A923",
+    "#FA5111",
+    "#4385F5"
+  ],
+  "positive_proposals": [
+    "#4385F5",
+    "#FA5111"
+  ],
+  "logit_balance": [
+    "#1F77B4",
+    "#FF7F0E"
+  ],
+  "pixel_tail": [
+    "#48A4FF",
+    "#31EF32",
+    "#FE41AC"
+  ],
+  "validation_dice": [
+    "#00BDCA",
+    "#F11A17",
+    "#329735",
+    "#173AFD"
+  ],
+  "dice_schedule": [
+    "#00BDCA",
+    "#F11A17",
+    "#329735",
+    "#173AFD"
+  ],
+  "pblo_density": [
+    "#5B7FCA",
+    "#D9544D",
+    "#7A923C"
+  ],
+  "pblo_marginal": [
+    "#5B7FCA",
+    "#D9544D",
+    "#7A923C"
+  ],
+  "pblo_significance": [
+    "#0000FF",
+    "#BF0000",
+    "#8A8A8A"
+  ],
+  "pblo_sensitivity": [
+    "#F0110B",
+    "#0A11F1",
+    "#006400"
+  ],
+  "rbu_field": [
+    "#D54343",
+    "#466FA9"
+  ],
+  "difficulty": [
+    "#E24949",
+    "#4C73BE"
+  ],
+  "chre_samples": [
+    "#139332",
+    "#FF0012",
+    "#142793"
+  ],
+  "chre_box": [
+    "#93CCBB",
+    "#F5F4B8",
+    "#C4BED8",
+    "#E7887F",
+    "#84ADCA",
+    "#E4B378",
+    "#AECC72",
+    "#F4D3E3",
+    "#DDDDDD",
+    "#B486B0",
+    "#CCE4C5",
+    "#EFE476",
+    "#E28223",
+    "#CB2F34"
+  ],
+  "noise_auc": [
+    "#0072BD",
+    "#D95319",
+    "#EDB120",
+    "#7E2F8E",
+    "#77AC30",
+    "#4DBEEE",
+    "#A2142F",
+    "#204F77",
+    "#D60F19",
+    "#359954",
+    "#4F4F4F"
+  ],
+  "noise_kde": [
+    "#E62922",
+    "#168F37"
+  ],
+  "pairwise": [
+    "#237D32",
+    "#D33B30",
+    "#878787"
+  ],
+  "cost_tradeoff": [
+    "#E300DE",
+    "#211E1A",
+    "#E95358",
+    "#4744D8",
+    "#26902E",
+    "#F6B232",
+    "#D9182D"
+  ],
+  "win_matrix": [
+    "#3B4CC0",
+    "#B40426"
+  ],
+  "climb_runtime": [
+    "#2CA02C",
+    "#9467BD",
+    "#FF7F0E",
+    "#1F77B4",
+    "#E41A1C",
+    "#8C564B"
+  ],
+  "diversity": [
+    "#1F77B4",
+    "#FF7F0E",
+    "#2CA02C",
+    "#D62728",
+    "#9467BD",
+    "#8C564B"
+  ],
+  "loss_cdf": [
+    "#0072BD",
+    "#D95319",
+    "#EDB120",
+    "#7E2F8E"
+  ],
+  "weight_norm": [
+    "#4679AE",
+    "#E07A40"
+  ],
+  "class_confusion": [
+    "#08306B",
+    "#2171B5"
+  ],
+  "lt_grid": [
+    "#D62628",
+    "#2CA02C",
+    "#1F77B4",
+    "#B8AB75"
+  ],
+  "lt_average": [
+    "#D62628",
+    "#2CA02C",
+    "#1F77B4",
+    "#B8AB75"
+  ],
+  "expert_usage": [
+    "#A1C9F4",
+    "#FFBA78",
+    "#8DE5A1",
+    "#FFAAB0"
+  ],
+  "node_counts": [
+    "#F7B4A8",
+    "#A4BDDF",
+    "#BBD8AF"
+  ],
+  "scale_auc": [
+    "#0000FF",
+    "#009900",
+    "#FF0000",
+    "#00BFC4",
+    "#FF00FF",
+    "#D2C900",
+    "#000000"
+  ],
+  "reliability": [
+    "#0000FF",
+    "#FF8080"
+  ],
+  "effective_n": [
+    "#1F77B4",
+    "#FF7F0E",
+    "#2CA02C",
+    "#D62728",
+    "#9467BD"
+  ],
+  "phase_error": [
+    "#0072BD",
+    "#D95319",
+    "#77AC30"
+  ],
+  "emco_gamma": [
+    "#111111",
+    "#111111",
+    "#111111"
+  ],
+  "paired_roc_pr": [
+    "#141414",
+    "#888888"
+  ],
+  "minority_field": [
+    "#ED5656",
+    "#3579AA"
+  ],
+  "majority_error": [
+    "#000000",
+    "#0000FF",
+    "#008000",
+    "#FF00FF",
+    "#00BCCD",
+    "#FF0000"
+  ],
+  "cost_curve": [
+    "#304ED8",
+    "#23AD27",
+    "#0C93BB",
+    "#D71216",
+    "#040404",
+    "#A581CA",
+    "#AAAAAA"
+  ],
+  "pr_gain": [
+    "#1328AE",
+    "#EF3537"
+  ],
+  "label_sampling": [
+    "#FB8665",
+    "#C87195"
+  ],
+  "text_cooccurrence": [
+    "#1672BD",
+    "#003582"
+  ],
+  "soft_pseudo": [
+    "#181818",
+    "#777777"
+  ],
+  "label_confidence": [
+    "#0072BD",
+    "#D95319"
+  ],
+  "class_mass": [
+    "#2076BC",
+    "#F2792F",
+    "#E52229"
+  ],
+  "gradient_ratio": [
+    "#2582C3",
+    "#EB6A39"
+  ],
+  "segmentation": [
+    "#1F77B4",
+    "#FF7F0E",
+    "#2CA02C",
+    "#D62728"
+  ],
+  "class_accuracy": [
+    "#0010BD",
+    "#FA8500",
+    "#006721"
+  ],
+  "open_gain": [
+    "#75AADD",
+    "#87C777",
+    "#FF9358",
+    "#B0B0B0",
+    "#BC7465"
+  ],
+  "anomaly_labels": [
+    "#A62D2D",
+    "#F18632",
+    "#F9CA33",
+    "#79B15F",
+    "#2FBCD2",
+    "#286C84",
+    "#45509E",
+    "#845999"
+  ],
+  "federated_mix": [
+    "#FF990A",
+    "#0000FF",
+    "#008000",
+    "#FF0011"
+  ],
+  "worst_group": [
+    "#357FD1",
+    "#252525"
+  ],
+  "label_shift": [
+    "#FF4319",
+    "#0000FD",
+    "#258A35",
+    "#141414"
+  ],
+  "label_error": [
+    "#3395D3",
+    "#FF534D"
+  ],
+  "target_surface": [
+    "#355DBC",
+    "#B40426"
+  ],
+  "online_recall": [
+    "#EE1010",
+    "#00C500",
+    "#0000FF",
+    "#929292"
+  ],
+  "stream_gmean": [
+    "#4284C7",
+    "#E8732E",
+    "#53A746",
+    "#D92826"
+  ],
+  "rule_coverage": [
+    "#111111",
+    "#242424",
+    "#545454"
+  ],
+  "win_stack": [
+    "#4393C3",
+    "#BDBDBD",
+    "#F28E43"
+  ],
+  "kappa_plane": [
+    "#F100F1",
+    "#111111",
+    "#A63838",
+    "#164BED",
+    "#00842F",
+    "#FF9E00",
+    "#FF1818"
+  ],
+  "pu_risk": [
+    "#3474D1",
+    "#E92728",
+    "#E69F00"
+  ],
+  "incremental": [
+    "#49B8F7",
+    "#D65717",
+    "#8B5440",
+    "#E49A00",
+    "#00A57A",
+    "#7862AB"
+  ],
+  "generated_mix": [
+    "#1F77B4",
+    "#174671"
+  ],
+  "diffusion_field": [
+    "#800080",
+    "#00897B"
+  ],
+  "smote_tree": [
+    "#151515",
+    "#242424"
+  ],
+  "smote_recall": [
+    "#151515",
+    "#242424"
+  ],
+  "sampler_panels": [
+    "#003CFF",
+    "#EF201A",
+    "#1CCE09",
+    "#DE12DF"
+  ],
+  "mesa_budget": [
+    "#1F77B4",
+    "#FF7F0E",
+    "#2CA02C",
+    "#D62728"
+  ],
+  "am_risk": [
+    "#DD6400",
+    "#DD6400",
+    "#F21887",
+    "#F21887"
+  ],
+  "posthoc_pair": [
+    "#111111",
+    "#444444"
+  ],
+  "head_sampler": [
+    "#4169E1",
+    "#008000",
+    "#FFBC00",
+    "#AF2825"
+  ],
+  "ssl_grid": [
+    "#FF0000",
+    "#0000FF",
+    "#008000"
+  ],
+  "prior_path": [
+    "#0072BD",
+    "#ED761B"
+  ],
+  "ssl_test": [
+    "#A50F15",
+    "#FB6A4A"
+  ],
+  "topology_sweep": [
+    "#E41A1C",
+    "#377EB8",
+    "#4DAF4A"
+  ],
+  "graph_margin": [
+    "#63CEAA",
+    "#8DBD8B",
+    "#526E2B"
+  ],
+  "ood_errors": [
+    "#C5C5C5",
+    "#1F77B4",
+    "#FF7F0E"
+  ],
+  "ood_adapt": [
+    "#1F77B4",
+    "#FF7F0E",
+    "#2CA02C"
+  ],
+  "popularity": [
+    "#398CDC",
+    "#696969"
+  ],
+  "feature_cosine": [
+    "#F31B23",
+    "#3387BC",
+    "#7273F2",
+    "#EDDE68",
+    "#F08080"
+  ],
+  "client_counts": [
+    "#F7FBFF",
+    "#CBDFF1",
+    "#6BAED6",
+    "#2171B5",
+    "#08306B"
+  ],
+  "aggregate_accuracy": [
+    "#8294A3",
+    "#FFA500"
+  ],
+  "group_penalty": [
+    "#1F77B4",
+    "#FF7F0E",
+    "#2CA02C",
+    "#D62728"
+  ],
+  "group_adjustment": [
+    "#1683CE",
+    "#FF7F0E",
+    "#2CA02C",
+    "#E12C2C"
+  ],
+  "pu_f1": [
+    "#F529EE",
+    "#143AFF",
+    "#9A3434",
+    "#FF6418",
+    "#8CC441"
+  ],
+  "pu_meta_f1": [
+    "#FF3030",
+    "#008B8B"
+  ],
+  "disjunct_bins": [
+    "#111111",
+    "#FFFFFF"
+  ],
+  "error_concentration": [
+    "#121212",
+    "#525252"
+  ],
+  "query_accuracy": [
+    "#1F77B4",
+    "#FF7F0E",
+    "#2CA02C",
+    "#D62728",
+    "#9467BD",
+    "#8C564B",
+    "#E377C2",
+    "#D973AB",
+    "#277CB3"
+  ],
+  "query_yield": [
+    "#1F77B4",
+    "#FF7F0E",
+    "#2CA02C",
+    "#D62728",
+    "#9467BD",
+    "#8C564B",
+    "#E377C2",
+    "#D973AB",
+    "#277CB3"
+  ],
+  "query_noise": [
+    "#3183BC",
+    "#FA7C18",
+    "#37B946",
+    "#E381AE",
+    "#308CB4",
+    "#7146C5"
+  ],
+  "query_tail": [
+    "#1F77B4",
+    "#FF7F0E",
+    "#2CA02C"
+  ],
+  "hardness_bins": [
+    "#3066A2",
+    "#B7564D",
+    "#8FBA5D",
+    "#8C78AC",
+    "#599EB3",
+    "#F99E57",
+    "#7196C0",
+    "#C78486",
+    "#BACF86",
+    "#A695C6"
+  ],
+  "overlap_auc": [
+    "#396BD1",
+    "#E47336"
+  ],
+  "metric_paths": [
+    "#70413D",
+    "#334F39"
+  ],
+  "replay_gradients": [
+    "#057DB4",
+    "#E87526",
+    "#00A54D"
+  ],
+  "item_drift": [
+    "#F32325",
+    "#238038",
+    "#3F4BA4"
+  ],
+  "recommendation_rate": [
+    "#272425",
+    "#424AAF",
+    "#208746",
+    "#FF2020",
+    "#CEAE76",
+    "#42B772",
+    "#6856AB"
+  ],
+  "item_overlap": [
+    "#067BBE",
+    "#DB530D",
+    "#E6AB0E",
+    "#802180",
+    "#78AE2A",
+    "#45B9F6"
+  ],
+  "decayed_gmean": [
+    "#F7211A",
+    "#00BDCE",
+    "#2828EF"
+  ],
+  "label_inventory": [
+    "#6165FF",
+    "#323232"
+  ],
+  "fewshot_recall": [
+    "#80C382",
+    "#FF9B97",
+    "#6365FF",
+    "#A78CC5",
+    "#6782A3"
+  ],
+  "fid_gain": [
+    "#8BCF88",
+    "#FF7B5B",
+    "#1279AE"
+  ],
+  "diffusion_weight": [
+    "#D88E74",
+    "#CC6D6A",
+    "#B54C70",
+    "#90426C",
+    "#693568"
+  ],
+  "guidance_curve": [
+    "#80CEFF",
+    "#FB7876"
+  ],
+  "fid_by_class": [
+    "#1F77B4",
+    "#FF7F0E",
+    "#2CA02C",
+    "#D62728"
+  ],
+  "fid_progress": [
+    "#4878B4",
+    "#EC8039",
+    "#46A260",
+    "#C84E50"
+  ],
+  "minority_types": [
+    "#D54343",
+    "#466FA9"
+  ],
+  "rbu_sweep": [
+    "#1F77B4",
+    "#FF7F0E",
+    "#2CA02C",
+    "#D62728",
+    "#9467BD"
+  ],
+  "nb_outcomes": [
+    "#389034",
+    "#D5B437",
+    "#C53937"
+  ],
+  "type_ranks": [
+    "#1F77B4",
+    "#FF7F0E",
+    "#2CA02C",
+    "#D62728"
+  ],
+  "budget_prior": [
+    "#161616",
+    "#161616"
+  ],
+  "roc_envelope": [
+    "#111111",
+    "#626262"
+  ],
+  "sampling_cost": [
+    "#101010",
+    "#B8B8B8"
+  ],
+  "cost_interval": [
+    "#121212",
+    "#C0C0C0"
+  ],
+  "cost_difference": [
+    "#101010",
+    "#868686",
+    "#101010"
+  ],
+  "shift_profile": [
+    "#1F77B4",
+    "#FF7F0E",
+    "#2CA02C",
+    "#D62728"
+  ],
+  "worst_gain": [
+    "#247CB7",
+    "#FF7F0E",
+    "#2CA02C",
+    "#D62728",
+    "#9467BD",
+    "#BCBD22",
+    "#E377C2",
+    "#17BECF"
+  ],
+  "stage_balance": [
+    "#023858",
+    "#00441B",
+    "#3F007D",
+    "#7F0000"
+  ],
+  "dir_zero_gain": [
+    "#3582BF",
+    "#EC8634",
+    "#D8DAFF",
+    "#F7F5D6",
+    "#FFD9DA",
+    "#EBEBEB"
+  ],
+  "rank_zero_gain": [
+    "#DC6934",
+    "#D74850",
+    "#F3EEF6",
+    "#D6E3F1",
+    "#DCF2DD",
+    "#F3F3F3"
+  ],
+  "rank_matrices": [
+    "#FFFFD9",
+    "#C7E9B4",
+    "#7FCDBB",
+    "#41B6C4",
+    "#225EA8",
+    "#081D58"
+  ],
+  "exemplar_sweep": [
+    "#459DDD",
+    "#D75B0B",
+    "#009C82"
+  ],
+  "lws_weights": [
+    "#1F77B4",
+    "#FF7F0E",
+    "#2CA02C",
+    "#D62728",
+    "#9467BD",
+    "#8C564B"
+  ],
+  "task_gradients": [
+    "#303030",
+    "#4047E5",
+    "#EA2420",
+    "#B8B614"
+  ]
+}

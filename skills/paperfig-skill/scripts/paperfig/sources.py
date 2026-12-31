@@ -1,0 +1,196 @@
+"""Dispatch table for paper-specific visual and statistical recipes."""
+
+from .pblo_density import plot_density
+from .cost_envelopes import plot_roc_envelope, plot_sampling_cost
+from .cost_intervals import plot_cost_difference, plot_cost_interval
+from .continual import plot_exemplar_sweep, plot_lws_weights, plot_task_gradients
+from .rank_matrices import plot_rank_matrices
+from .subpopulation import plot_shift_profile, plot_stage_balance, plot_worst_gain
+from .zero_targets import plot_target_gains
+from .pblo_stats import plot_significance, plot_sensitivity
+from .resampling import plot_rbu, plot_difficulty, plot_chre_samples
+from .robustness import plot_box, plot_noise_auc, plot_noise_kde
+from .benchmark import plot_pairwise, plot_cost, plot_win_matrix, plot_runtime
+from .diagnostics import plot_diversity, plot_loss, plot_reliability, plot_paired_curves
+from .recognition import plot_effective, plot_norm, plot_class_confusion, plot_phase, plot_experts
+from .factorial import plot_long_tail, plot_node_counts, plot_scale, plot_emco
+from .evaluation import plot_potential, plot_skew, plot_cost_curves, plot_pr_gain
+from .multilabel import plot_cooccurrence, plot_pseudo, plot_confidence, plot_marginal
+from .vision import plot_gradients, plot_segmentation, plot_class_accuracy, plot_open_gain
+from .shift import plot_anomaly, plot_federated, plot_subgroups, plot_shift
+from .regression import plot_label_error, plot_target_surface
+from .streams import plot_decayed, plot_prequential, plot_stream
+from .recommendation import plot_item_drift, plot_item_overlap, plot_recommendation_rate
+from .rare_labels import plot_inventory, plot_fewshot
+from .generation import plot_generated, plot_score_field
+from .generation_quality import (
+    plot_diffusion_sweep,
+    plot_fid_by_class,
+    plot_fid_gain,
+    plot_fid_progress,
+)
+from .incremental import plot_incremental, plot_pu
+from .locality import plot_coverage, plot_diversity_plane, plot_outcomes
+from .classic_sampling import plot_smote, plot_adg, plot_mesa, plot_am_risk
+from .posthoc import plot_posthoc
+from .semi_tail import plot_heads, plot_ssl_grid, plot_prior_path, plot_test_confusion
+from .graph_experiments import plot_topology, plot_margin
+from .open_world import plot_ood_errors, plot_adapt
+from .frequency_profiles import plot_popularity, plot_feature_age
+from .disjuncts import plot_rule_bins, plot_ec
+from .federated import plot_client_counts, plot_aggregation
+from .group_trajectories import plot_group_paths
+from .pu_trials import plot_pu_trials
+from .active_queries import plot_pool_accuracy, plot_yield, plot_acquisition_bins
+from .self_paced import plot_hardness, plot_overlap_auc
+from .optimization import plot_metric_paths, plot_replay_gradients
+from .neighborhood import plot_association, plot_nb_outcomes, plot_neighborhoods
+from .sampling_budget import plot_budget_prior, plot_rbu_sweep
+from .object_centers import plot_centers
+from .lvis_inventory import plot_inventory as plot_lvis_inventory
+from .lvis_inventory import plot_instance_ranks, plot_agreement
+from .lvis_growth import plot_frequency_growth
+from .lvis_eval import plot_evaluation_caps, plot_mask_budget
+from .lvis_simulation import plot_subset_ap
+from .acsl import plot_image_tail, plot_instance_thresholds, plot_ap_windows
+from .detector_profiles import plot_detector_profile
+from .segmentation_profiles import plot_dice, plot_pixel_tail
+
+SOURCE_PLOTS = {
+    "object_centers": plot_centers,
+    "image_cardinality": plot_lvis_inventory,
+    "instance_ranks": plot_instance_ranks,
+    "mask_scale": plot_lvis_inventory,
+    "mask_agreement": plot_agreement,
+    "category_growth": plot_frequency_growth,
+    "subset_mix": plot_frequency_growth,
+    "evaluation_caps": plot_evaluation_caps,
+    "mask_budget": plot_mask_budget,
+    "ap_subset": plot_subset_ap,
+    "image_tail": plot_image_tail,
+    "instance_thresholds": plot_instance_thresholds,
+    "ap_windows": plot_ap_windows,
+    "weight_gradients": plot_detector_profile,
+    "positive_proposals": plot_detector_profile,
+    "logit_balance": plot_detector_profile,
+    "pixel_tail": plot_pixel_tail,
+    "validation_dice": plot_dice,
+    "dice_schedule": plot_dice,
+    "pblo_density": plot_density,
+    "pblo_marginal": plot_density,
+    "pblo_significance": plot_significance,
+    "pblo_sensitivity": plot_sensitivity,
+    "rbu_field": plot_rbu,
+    "difficulty": plot_difficulty,
+    "chre_samples": plot_chre_samples,
+    "chre_box": plot_box,
+    "noise_auc": plot_noise_auc,
+    "noise_kde": plot_noise_kde,
+    "pairwise": plot_pairwise,
+    "cost_tradeoff": plot_cost,
+    "win_matrix": plot_win_matrix,
+    "climb_runtime": plot_runtime,
+    "diversity": plot_diversity,
+    "loss_cdf": plot_loss,
+    "reliability": plot_reliability,
+    "paired_roc_pr": plot_paired_curves,
+    "effective_n": plot_effective,
+    "weight_norm": plot_norm,
+    "class_confusion": plot_class_confusion,
+    "phase_error": plot_phase,
+    "expert_usage": plot_experts,
+    "lt_grid": plot_long_tail,
+    "lt_average": plot_long_tail,
+    "node_counts": plot_node_counts,
+    "scale_auc": plot_scale,
+    "emco_gamma": plot_emco,
+    "minority_field": plot_potential,
+    "majority_error": plot_skew,
+    "cost_curve": plot_cost_curves,
+    "pr_gain": plot_pr_gain,
+    "label_sampling": plot_cooccurrence,
+    "text_cooccurrence": plot_cooccurrence,
+    "soft_pseudo": plot_pseudo,
+    "label_confidence": plot_confidence,
+    "class_mass": plot_marginal,
+    "gradient_ratio": plot_gradients,
+    "segmentation": plot_segmentation,
+    "class_accuracy": plot_class_accuracy,
+    "open_gain": plot_open_gain,
+    "anomaly_labels": plot_anomaly,
+    "federated_mix": plot_federated,
+    "worst_group": plot_subgroups,
+    "label_shift": plot_shift,
+    "label_error": plot_label_error,
+    "target_surface": plot_target_surface,
+    "online_recall": plot_prequential,
+    "stream_gmean": plot_stream,
+    "rule_coverage": plot_coverage,
+    "win_stack": plot_outcomes,
+    "kappa_plane": plot_diversity_plane,
+    "pu_risk": plot_pu,
+    "incremental": plot_incremental,
+    "generated_mix": plot_generated,
+    "diffusion_field": plot_score_field,
+    "smote_tree": plot_smote,
+    "smote_recall": plot_smote,
+    "sampler_panels": plot_adg,
+    "mesa_budget": plot_mesa,
+    "am_risk": plot_am_risk,
+    "posthoc_pair": plot_posthoc,
+    "head_sampler": plot_heads,
+    "ssl_grid": plot_ssl_grid,
+    "prior_path": plot_prior_path,
+    "ssl_test": plot_test_confusion,
+    "topology_sweep": plot_topology,
+    "graph_margin": plot_margin,
+    "ood_errors": plot_ood_errors,
+    "ood_adapt": plot_adapt,
+    "popularity": plot_popularity,
+    "feature_cosine": plot_feature_age,
+    "client_counts": plot_client_counts,
+    "aggregate_accuracy": plot_aggregation,
+    "group_penalty": plot_group_paths,
+    "group_adjustment": plot_group_paths,
+    "pu_f1": plot_pu_trials,
+    "pu_meta_f1": plot_pu_trials,
+    "disjunct_bins": plot_rule_bins,
+    "error_concentration": plot_ec,
+    "query_accuracy": plot_pool_accuracy,
+    "query_yield": plot_yield,
+    "query_noise": plot_pool_accuracy,
+    "query_tail": plot_acquisition_bins,
+    "hardness_bins": plot_hardness,
+    "overlap_auc": plot_overlap_auc,
+    "metric_paths": plot_metric_paths,
+    "replay_gradients": plot_replay_gradients,
+    "item_drift": plot_item_drift,
+    "recommendation_rate": plot_recommendation_rate,
+    "item_overlap": plot_item_overlap,
+    "decayed_gmean": plot_decayed,
+    "label_inventory": plot_inventory,
+    "fewshot_recall": plot_fewshot,
+    "fid_gain": plot_fid_gain,
+    "diffusion_weight": plot_diffusion_sweep,
+    "guidance_curve": plot_diffusion_sweep,
+    "fid_by_class": plot_fid_by_class,
+    "fid_progress": plot_fid_progress,
+    "minority_types": plot_neighborhoods,
+    "rbu_sweep": plot_rbu_sweep,
+    "nb_outcomes": plot_nb_outcomes,
+    "type_ranks": plot_association,
+    "budget_prior": plot_budget_prior,
+    "roc_envelope": plot_roc_envelope,
+    "sampling_cost": plot_sampling_cost,
+    "cost_interval": plot_cost_interval,
+    "cost_difference": plot_cost_difference,
+    "shift_profile": plot_shift_profile,
+    "worst_gain": plot_worst_gain,
+    "stage_balance": plot_stage_balance,
+    "dir_zero_gain": plot_target_gains,
+    "rank_zero_gain": plot_target_gains,
+    "rank_matrices": plot_rank_matrices,
+    "exemplar_sweep": plot_exemplar_sweep,
+    "lws_weights": plot_lws_weights,
+    "task_gradients": plot_task_gradients,
+}

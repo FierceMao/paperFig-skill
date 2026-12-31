@@ -1,0 +1,47 @@
+{
+  "theme": "paper",
+  "palette": "ocean",
+  "series": {
+    "PBLO": {
+      "color": "#A13832",
+      "marker": "D",
+      "linestyle": "-"
+    },
+    "PBLO(O)": {
+      "color": "#235994",
+      "marker": "o",
+      "linestyle": "--"
+    },
+    "PBLO(U)": {
+      "color": "#007769",
+      "marker": "s",
+      "linestyle": ":"
+    }
+  },
+  "roles": {
+    "majority": {
+      "color": "#6380A5",
+      "marker": "o"
+    },
+    "minority": {
+      "color": "#AD4827",
+      "marker": "^"
+    },
+    "synthetic": {
+      "color": "#007769",
+      "marker": "+"
+    }
+  },
+  "plots": {
+    "sensitivity": {
+      "legend": "top",
+      "band_alpha": 0.16
+    },
+    "ablation": {
+      "grid": true
+    },
+    "pr": {
+      "line_width": 1.6
+    }
+  }
+}
