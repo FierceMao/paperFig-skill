@@ -26,7 +26,7 @@
 
 [选图示例](#选图示例) · [更多预览](#更多预览) · [快速开始](#快速开始) · [使用自己的数据](#使用自己的数据) · [换样式](#换样式) · [公开数据核验](#公开数据核验) · [开发与验证](#开发与验证)
 
-[**浏览全部 192 张示例图**](examples/previews/README.md) · [按论文和问题查找](skills/paperfig-skill/references/catalogue.md)
+[**浏览全部 219 张示例图**](examples/previews/README.md) · [按论文和问题查找](skills/paperfig-skill/references/catalogue.md)
 
 </div>
 
@@ -69,9 +69,9 @@
 
 ## 更多预览
 
-**192 种画法，27 个可交叉选择的方向，92 篇公开来源。** 其中 170 种对照期刊或会议论文，1 种对照研讨会论文，4 种来自本地稿件版式，17 种为通用改编。来源也包括统计方法论文。原图对照保留问题、主要布局和计算口径；无法确认的细节单独列出。
+**219 种画法，27 个可交叉选择的方向，95 篇公开来源。** 其中 197 种对照期刊或会议论文，1 种对照研讨会论文，4 种来自本地稿件版式，17 种为通用改编。来源也包括统计方法论文。原图对照保留问题、主要布局和计算口径；无法确认的细节单独列出。
 
-展开任一问题查看另外 36 张代表图。点击图片可放大，点击出处可查原文。**这里所有图都是模拟示例，不是作者实验结果。**
+展开任一问题查看另外 44 张代表图。点击图片可放大，点击出处可查原文。**这里所有图都是模拟示例，不是作者实验结果。**
 
 <details>
 <summary><strong>过采样改变了哪些点，哪些点应该保持不动？</strong></summary>
@@ -290,6 +290,78 @@
 </details>
 
 <details>
+<summary><strong>医学图像：同一份预测，换指标会怎样？</strong></summary>
+
+<table width="100%">
+<tr>
+<td width="50%" align="center" valign="top">
+<strong>Dice 高就不会漏小目标吗？</strong><br>
+<a href="examples/previews/mask_hits.png"><img src="examples/previews/mask_hits.png" alt="Dice 高就不会漏小目标吗？" width="100%"></a><br>
+<code>mask_hits</code> · <sub><a href="https://mauricioreyes.me/Publications/ReinkeNatureMethods2024.pdf#page=5">Reinke et al. · Fig. 3</a></sub><br>
+并排看像素重叠和命中的独立目标数。
+</td>
+<td width="50%" align="center" valign="top">
+<strong>同一批检测框为何有四个 AP？</strong><br>
+<a href="examples/previews/ap_ties.png"><img src="examples/previews/ap_ties.png" alt="同一批检测框为何有四个 AP？" width="100%"></a><br>
+<code>ap_ties</code> · <sub><a href="https://mauricioreyes.me/Publications/ReinkeNatureMethods2024.pdf#page=8">Reinke et al. · Fig. 6(a)</a></sub><br>
+固定匹配，分别改变同分处理与积分方法。
+</td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top">
+<strong>每张图等权和每位患者等权一样吗？</strong><br>
+<a href="examples/previews/patient_means.png"><img src="examples/previews/patient_means.png" alt="每张图等权和每位患者等权一样吗？" width="100%"></a><br>
+<code>patient_means</code> · <sub><a href="https://mauricioreyes.me/Publications/ReinkeNatureMethods2024.pdf#page=8">Reinke et al. · Fig. 6(b)</a></sub><br>
+图像多的患者对两种均值的影响不同。
+</td>
+<td width="50%" align="center" valign="top">
+<strong>同一位置上谁漏掉了小区域？</strong><br>
+<a href="examples/previews/mask_overlay.png"><img src="examples/previews/mask_overlay.png" alt="同一位置上谁漏掉了小区域？" width="100%"></a><br>
+<code>mask_overlay</code> · <sub><a href="https://arxiv.org/pdf/2104.08717#page=17">Liu et al. · Fig. 5</a></sub><br>
+用模拟切片对齐轮廓与掩膜，分数只针对这张二维切片。
+</td>
+</tr>
+</table>
+
+</details>
+
+<details>
+<summary><strong>分割：小区域为何难学，缩减训练量后怎样？</strong></summary>
+
+<table width="100%">
+<tr>
+<td width="50%" align="center" valign="top">
+<strong>不同任务上哪种损失更合适？</strong><br>
+<a href="examples/previews/region_radar.png"><img src="examples/previews/region_radar.png" alt="不同任务上哪种损失更合适？" width="100%"></a><br>
+<code>region_radar</code> · <sub><a href="https://arxiv.org/pdf/2104.08717#page=3">Liu et al. · Fig. 1</a></sub><br>
+每根轴标出自己的范围。读轴上的分数，不比较多边形面积。
+</td>
+<td width="50%" align="center" valign="top">
+<strong>前景比例估错会受多大惩罚？</strong><br>
+<a href="examples/previews/region_penalties.png"><img src="examples/previews/region_penalties.png" alt="前景比例估错会受多大惩罚？" width="100%"></a><br>
+<code>region_penalties</code> · <sub><a href="https://arxiv.org/pdf/2104.08717#page=10">Liu et al. · Fig. 2</a></sub><br>
+固定目标比例，比较四种区域项，检查按类求和与平均的区别。
+</td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top">
+<strong>训练量变小时，前景分数往哪移？</strong><br>
+<a href="examples/previews/voxel_shift.png"><img src="examples/previews/voxel_shift.png" alt="训练量变小时，前景分数往哪移？" width="100%"></a><br>
+<code>voxel_shift</code> · <sub><a href="https://arxiv.org/pdf/2102.10365#page=5">Li et al. · Fig. 3</a></sub><br>
+按真实类别分组，右图显示测试均值减训练均值。
+</td>
+<td width="50%" align="center" valign="top">
+<strong>哪些通道上前景与背景重叠？</strong><br>
+<a href="examples/previews/voxel_intensity.png"><img src="examples/previews/voxel_intensity.png" alt="哪些通道上前景与背景重叠？" width="100%"></a><br>
+<code>voxel_intensity</code> · <sub><a href="https://arxiv.org/pdf/2102.10365#page=16">Li et al. · Fig. 10</a></sub><br>
+每类在相同箱边界内归一化，不能据单通道判断联合可分性。
+</td>
+</tr>
+</table>
+
+</details>
+
+<details>
 <summary><strong>连续目标、时间漂移与推荐偏差</strong></summary>
 
 <table width="100%">
@@ -471,6 +543,8 @@ python skills/paperfig-skill/scripts/gallery.py out/gallery
 | 各数据集的完整方法与消融结果 | `ablation` | 对照名称、指标方向、是否缺配对 |
 | 两个分类器在同一批样本上的硬预测 | `cost_difference` | 两张独立混淆矩阵不足以确定配对误差 |
 | 两个检测器的逐点得分与真实事件 | `pa_sweep` | 阈值需事先固定，整段补齐只用于事后评价 |
+| 逐患者图像数和平均 Dice | `patient_means` | 图像平均与患者平均不同，均值不能还原病例散点 |
+| 已对齐的脱敏背景、参考与预测掩膜 | `mask_overlay` | 需用户有权使用，打包表包含图像像素；二维分数不能替代三维评估 |
 | 同一批序列上每个方法的 VUS-PR | `series_ranks` | 分开显示均分与逐序列平均秩，不能只给总体均分 |
 | 只有类别计数或训练记录 | `instance_ranks`、`validation_dice` | 正图数、实例数、像素数及轮次不能混用 |
 
@@ -517,6 +591,9 @@ python skills/paperfig-skill/scripts/figures.py sensitivity examples/sensitivity
 | [SMOTE 距离实验](https://proceedings.mlr.press/v300/sakho26a.html) | 独立运行均匀分布和 Phoneme 实验，比较 216 个图上读数 | 没有作者随机状态，距离比不代表分类性能 |
 | [MC-CCR](https://arxiv.org/pdf/2004.03406#page=14) | 核对 720 个噪声曲线点，其中 120 个零噪声点可与表 5 交叉检查 | 作者发布的五次二折不能当作正文的十次十折 |
 | [RBU](https://arxiv.org/pdf/1906.00452#page=12) | 从 31,200 条作者记录整理图 4 至 6；核对表 3 中对应图 6 的 48 个系数 | 其他未核对的表项和独立重训练 |
+| [Nature Methods 图 3、6](https://mauricioreyes.me/Publications/ReinkeNatureMethods2024.pdf#page=5) | 图 3 中 Dice 较高的预测仅覆盖 1/3 个目标；图 6a 的四种 AP 均能复算 | 同分处理和积分规则不同；没有恢复病例记录 |
+| [区域大小与分割损失](https://arxiv.org/pdf/2104.08717) | 复核表 2 至 5 的 30 个均值；图 2 的绝对差曲线更符合按类取平均 | 逐病例分布、被截断的权重点及网络训练记录 |
+| [分割过拟合](https://arxiv.org/pdf/2102.10365#page=5) | 图 1 可读 123/132 处；图 3、5 的跨零读数更符合测试均值减训练均值 | 保留 9 处断点；不能由均值反推体素点云 |
 | [LVIS v0.5](https://arxiv.org/pdf/1908.03195#page=9) | 公开验证标注中出现 830 类，125 类属训练稀有组，约 15.1% | 质控前的 977 类及双轮原始标注 |
 | [ACSL](https://arxiv.org/pdf/2104.00885#page=4) | 比较两个训练词表的实例频次，区分框数与不同图像数 | 从训练频次推断逐类 AP |
 | [SubpopBench](https://proceedings.mlr.press/v202/yang23s/yang23s.pdf#page=5) | 从表中计算方法相对 ERM 的变化 | 未说明的配对误差区间或逐种子轨迹 |
@@ -535,7 +612,7 @@ python skills/paperfig-skill/scripts/figures.py nb_outcomes out/rbu-input/nb_out
 
 </details>
 
-[五组表格实验的命令、来源与差异](skills/paperfig-skill/references/tabular.md) · [按版本整理 LVIS 与 Open Images](skills/paperfig-skill/references/guide.md#检测与分割) · [从四份指定 PDF 读表](skills/paperfig-skill/references/guide.md#没有训练记录时) · [RBU 复算说明](skills/paperfig-skill/references/guide.md#近邻采样与训练预算) · [时序异常数据和核验范围](skills/paperfig-skill/references/guide.md#时序异常检测)
+[医学图像的三组核验与脱敏切片输入](skills/paperfig-skill/references/imaging.md) · [五组表格实验的命令、来源与差异](skills/paperfig-skill/references/tabular.md) · [按版本整理 LVIS 与 Open Images](skills/paperfig-skill/references/guide.md#检测与分割) · [从四份指定 PDF 读表](skills/paperfig-skill/references/guide.md#没有训练记录时) · [RBU 复算说明](skills/paperfig-skill/references/guide.md#近邻采样与训练预算) · [时序异常数据和核验范围](skills/paperfig-skill/references/guide.md#时序异常检测)
 
 ## 输出文件
 

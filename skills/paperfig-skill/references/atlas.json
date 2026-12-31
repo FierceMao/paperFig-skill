@@ -1,5 +1,37 @@
 {
   "papers": {
+    "voxelbias": {
+      "author": "Li et al.",
+      "year": 2021,
+      "venue": "IEEE Transactions on Medical Imaging",
+      "title": "Analyzing Overfitting Under Class Imbalance in Neural Networks for Image Segmentation",
+      "url": "https://arxiv.org/pdf/2102.10365",
+      "alternate": "https://doi.org/10.1109/TMI.2020.3046692",
+      "implementation": "https://github.com/ZerojumpLine/OverfittingUnderClassImbalance/tree/1d4e4fe0c4303d4330d5538364b22e097137dec5",
+      "version": "图号按 arXiv:2102.10365v1 正文及合并补充材料。对照作者 DeepMedic 和 nnU-Net 源码；仓库未提供此处所需的原始逐体素 logit 表。",
+      "check": "核对图 1、3–5、7–11，§III、§IV-B、§V、§§XI–XIII，式 (10)–(13)，表 I–IV、IX–XII。单独校验读图量、绝对值符号、逐类均值与后处理。"
+    },
+    "regionsize": {
+      "author": "Liu et al.",
+      "venue": "Medical Image Analysis",
+      "year": 2024,
+      "title": "Do we really need dice? The hidden region-size biases of segmentation losses",
+      "url": "https://arxiv.org/pdf/2104.08717",
+      "alternate": "https://doi.org/10.1016/j.media.2023.103015",
+      "implementation": "https://github.com/by-liu/SegLossBias/tree/81fb0a47748f3151f656b40b92f93cf27801f289",
+      "version": "Medical Image Analysis 91, 103015。位置按作者版 arXiv:2104.08717v4。作者仓库早期标题不同；对照 compound_losses.py 和 evaluation/metric.py。",
+      "check": "逐图核对 Figs. 1–5 与 Fig. C.6，表 1–5、E.8，§§3.2、3.6、4.1–4.2，附录 B/C；分开记录网络、数据划分和统计口径。"
+    },
+    "pitfalls": {
+      "author": "Reinke et al.",
+      "venue": "Nature Methods",
+      "year": 2024,
+      "title": "Understanding metric-related pitfalls in image analysis validation",
+      "url": "https://mauricioreyes.me/Publications/ReinkeNatureMethods2024.pdf",
+      "alternate": "https://doi.org/10.1038/s41592-023-02150-0",
+      "version": "Nature Methods 21, 182–194，作者托管的期刊 PDF，含 Extended Data。另参考原团队示例集 arXiv:2104.05642 的图 63、82、86；不把它另计一篇。",
+      "check": "图 3–6、Extended Data 图 1–2、P1/P2/P3 正文与图注；独立检查像素、框、并列分数和病例权重。"
+    },
     "mcccr": {
       "author": "Koziarski et al.",
       "venue": "Knowledge-Based Systems",
@@ -863,6 +895,670 @@
     }
   },
   "styles": {
+    "voxel_budget": {
+      "name": "训练量下降时的分割过拟合",
+      "group": "检测与分割",
+      "domains": [
+        "医学图像不平衡",
+        "检测与语义分割",
+        "训练与计算预算"
+      ],
+      "question": "缩减训练病例时，分割退化来自敏感度还是精确率？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "voxelbias",
+          "Fig. 1"
+        ]
+      ],
+      "page": 4,
+      "section": "§III，§V-A/B，表 II–IV 与无后处理表 X–XII",
+      "visual": "每个模型与目标单独成格，横轴训练比例连续递减；蓝、橙红、黄为空心圆，灰色空心方块表示训练 DSC。",
+      "mapping": "每格使用一套协议，输入实际训练病例数及标称比例；测试集三项指标和训练集 DSC 均按比例。记录泛化差距及汇总 DSC 与两个均值调和平均的差。",
+      "convention": "原图十格横排，超过五格时折行。protocol 区分后处理条件，仅 digitized 允许将被遮挡的标记写作 occluded，绘为缺口。训练比例按原图标称值。",
+      "risk": "各表不含训练 DSC。不能以训练曲线或测试表倒填缺项；需分开逐例均值和总体计数，区分是否保留最大连通域。",
+      "fields": "dataset model target protocol fraction n_train test_dsc sensitivity precision train_dsc"
+    },
+    "voxel_shift": {
+      "name": "二分类前景和背景的 logit 位移",
+      "group": "检测与分割",
+      "domains": [
+        "医学图像不平衡",
+        "检测与语义分割",
+        "概率校准与错误诊断"
+      ],
+      "question": "测试前景是否跨过判别边界，背景是否发生相似位移？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "voxelbias",
+          "Fig. 3"
+        ]
+      ],
+      "page": 5,
+      "section": "§III-A，BRATS，DeepMedic；另对照图 3 右轴",
+      "visual": "上排前景、下排背景，按训练量从大到小。两阶段散点、星号和均值短线共用坐标，右侧叠加折线。",
+      "mapping": "按真实类别和阶段分组，星形为原始 logit 均值。训练和测试按 subject 隔离，测试体素按 subject、voxel 和标签在所有训练量间配对。按真类分数计算测试均值减训练均值。",
+      "convention": "图注写两均值绝对值之差，坐标轴与跨零点的星号更支持有符号差；两者均保留。所有输入参与统计；每个点云至多显示固定抽样的 2500 个点。未从论文图反推散点。",
+      "risk": "训练量不是类别比例。logit 整体平移不会改变判别，却可改变单坐标均值，另存真类相对最强竞争类的平均差。不能把体素当独立患者。",
+      "fields": "subject voxel phase fraction label class_name z0 z1"
+    },
+    "organ_shift": {
+      "name": "三类体素的联合 logit 位移",
+      "group": "检测与分割",
+      "domains": [
+        "医学图像不平衡",
+        "检测与语义分割",
+        "长尾多分类"
+      ],
+      "question": "稀有器官目标的激活偏移是否不同于常见前景和背景？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "voxelbias",
+          "Fig. 4"
+        ]
+      ],
+      "page": 5,
+      "section": "§III-A，§V-A.4，KiTS，3D U-Net",
+      "visual": "每列对应训练量，上至下为类 2、类 1 和背景。三维散点使用统一正交视角，右侧为三组有符号均值差。",
+      "mapping": "按真实类别和阶段分组，星形为原始 logit 均值。训练和测试按 subject 隔离，测试体素按 subject、voxel 和标签在所有训练量间配对。按真类分数计算测试均值减训练均值。",
+      "convention": "类别 0 为背景，1、2 是两类前景。只勾出最高分并列面的边缘，不能把被第三类超过的等值面也画作决策边界。所有输入参与统计；每个点云至多显示固定抽样的 2500 个点。未从论文图反推散点。",
+      "risk": "训练量不是类别比例。logit 整体平移不会改变判别，却可改变单坐标均值，另存真类相对最强竞争类的平均差。不能把体素当独立患者。",
+      "fields": "subject voxel phase fraction label class_name z0 z1 z2"
+    },
+    "lesion_shift": {
+      "name": "四档训练量的病灶激活",
+      "group": "检测与分割",
+      "domains": [
+        "医学图像不平衡",
+        "检测与语义分割"
+      ],
+      "question": "同一批病灶在四档训练量下，测试分数如何相对训练分数移动？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "voxelbias",
+          "Fig. 5"
+        ]
+      ],
+      "page": 6,
+      "section": "§III-A、§V-A.2，ATLAS，DeepMedic",
+      "visual": "左侧二乘二仅显示前景；右侧仍对照前景和背景。原论文训练比例为 100%、50%、40%、30%。",
+      "mapping": "按真实类别和阶段分组，星形为原始 logit 均值。训练和测试按 subject 隔离，测试体素按 subject、voxel 和标签在所有训练量间配对。按真类分数计算测试均值减训练均值。",
+      "convention": "仍须两类输入。右图保留方向；不能用绝对值替换跨零点的有符号位移。所有输入参与统计；每个点云至多显示固定抽样的 2500 个点。未从论文图反推散点。",
+      "risk": "训练量不是类别比例。logit 整体平移不会改变判别，却可改变单坐标均值，另存真类相对最强竞争类的平均差。不能把体素当独立患者。",
+      "fields": "subject voxel phase fraction label class_name z0 z1"
+    },
+    "voxel_methods": {
+      "name": "不同正则化下的双类激活网格",
+      "group": "检测与分割",
+      "domains": [
+        "医学图像不平衡",
+        "检测与语义分割"
+      ],
+      "question": "固定训练量后，各策略对二类样本的分布和判别间隔有什么影响？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "voxelbias",
+          "Fig. 7"
+        ]
+      ],
+      "page": 11,
+      "section": "§V-C，BRATS，5% 训练量，DeepMedic",
+      "visual": "两行为前景与背景，各列为基线和成对的对称、非对称策略。对角线是等分边界。",
+      "mapping": "同一方法、病例和体素唯一。各方法对照使用相同的训练和测试体素 ID、同一真实标签与同一训练比例，方法按 CSV 初次出现顺序并列。",
+      "convention": "方法名沿用输入，最多十三列，原图分组虚线改为单列直接标名。所有输入参与统计；每个点云至多显示固定抽样的 2500 个点。未从论文图反推散点。",
+      "risk": "不能把不同抽样集合当成方法效应。固定分割、模型、输入归一化及量纲，避免跨网络比较未校准的绝对 logit 尺度。",
+      "fields": "subject voxel phase fraction label class_name z0 z1 method"
+    },
+    "organ_methods": {
+      "name": "固定训练量的多类激活对照",
+      "group": "检测与分割",
+      "domains": [
+        "医学图像不平衡",
+        "检测与语义分割"
+      ],
+      "question": "固定训练量后，各策略对三类样本的分布和判别间隔有什么影响？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "voxelbias",
+          "Fig. 8"
+        ]
+      ],
+      "page": 11,
+      "section": "§V-C，KiTS，10% 训练量，3D U-Net",
+      "visual": "三行对应肿瘤、肾脏、背景，列为增强和正则方案。三维散点与均值星号共用尺度。",
+      "mapping": "同一方法、病例和体素唯一。各方法对照使用相同的训练和测试体素 ID、同一真实标签与同一训练比例，方法按 CSV 初次出现顺序并列。",
+      "convention": "方法名沿用输入，最多十三列，原图分组虚线改为单列直接标名。所有输入参与统计；每个点云至多显示固定抽样的 2500 个点。未从论文图反推散点。",
+      "risk": "不能把不同抽样集合当成方法效应。固定分割、模型、输入归一化及量纲，避免跨网络比较未校准的绝对 logit 尺度。",
+      "fields": "subject voxel phase fraction label class_name z0 z1 z2 method"
+    },
+    "voxel_delta": {
+      "name": "只给类均值偏移时的训练量比较",
+      "group": "检测与分割",
+      "domains": [
+        "医学图像不平衡",
+        "检测与语义分割"
+      ],
+      "question": "没有散点日志时，能从训练量曲线核验哪些有符号差值？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "voxelbias",
+          "Fig. 3–5"
+        ]
+      ],
+      "page": 5,
+      "section": "§III-A；作者版图 3、4、5 右侧分图",
+      "visual": "各任务横排独立纵轴，保留连续递减的训练比例和原有类别配色。仅画右侧的折线。",
+      "mapping": "逐数据集与训练比例分别给出两类或三类真类 logit 的有符号差。标签从零起，组内比例网格相同，颜色按类别固定。",
+      "convention": "图中横轴公式与图 3 图注存在分歧。BRATS 5% 和 ATLAS 30% 的前景均值跨零，依据原图短线与右侧圆点对照，本模板采用测试减训练。",
+      "risk": "图中位移不能唯一决定分布、点数或训练均值。读图时按各面板分别标定坐标，明确只是近似值。",
+      "fields": "dataset fraction label class_name shift",
+      "figure_pages": {
+        "3": 5,
+        "4": 5,
+        "5": 6
+      }
+    },
+    "voxel_focal": {
+      "name": "焦点交叉熵与 DSC 的真类分量",
+      "group": "检测与分割",
+      "domains": [
+        "医学图像不平衡",
+        "检测与语义分割"
+      ],
+      "question": "相同聚焦指数在交叉熵与 DSC 的真类项上如何改变损失？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "voxelbias",
+          "Fig. 9"
+        ]
+      ],
+      "page": 14,
+      "section": "§IV-B，式 (10)、(12)，补充图 9，作者 dice_loss.py",
+      "visual": "两幅共用横轴的损失曲线，左侧为交叉熵，右侧为 DSC。蓝色为原损失，橙、黄、紫为不同指数。",
+      "mapping": "输入真类概率网格。取真类指示为 1，按式 (10) 与 (12) 分别计算基准曲线和 γ 为 1、2、4 的分量。DSC 只对分子的假阴性贡献衰减。",
+      "convention": "原始对数在零概率处发散；不接受 p=0，不把极小概率剪到统一值。图示无平滑；作者训练代码有掩膜、批内聚合与平滑项。",
+      "risk": "这是单真类的解析对照，不是多类全损失，也不是非对称式 (11)、(13) 的训练增益或预测校准。",
+      "fields": "probability"
+    },
+    "voxel_intensity": {
+      "name": "各通道的条件强度直方图",
+      "group": "检测与分割",
+      "domains": [
+        "医学图像不平衡",
+        "检测与语义分割",
+        "采样与类重叠"
+      ],
+      "question": "在固定强度分箱下，稀有类和背景的边缘分布重合到什么程度？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "voxelbias",
+          "Fig. 10"
+        ]
+      ],
+      "page": 16,
+      "section": "§XI，BRATS 四通道，ATLAS、KiTS 各一通道",
+      "visual": "两列三行按通道展示重叠直方图，蓝、黄、橙区分类别，灰阶使用纹理。",
+      "mapping": "提供每个强度箱的像素数，包括空箱。各通道内类别共用连续等宽分箱，各类除以本类总数。审计额外列出各箱概率较小值的和。",
+      "convention": "原文没有明确箱宽和归一化。按条件概率解释，不据纵轴反推原始计数。channel 给明序列、窗宽与单位，取值范围写入说明。",
+      "risk": "单通道重叠不能推导联合可分性或混合增强的因果效果。分箱和标准化应在训练范围确定。",
+      "fields": "dataset channel label left right count"
+    },
+    "voxel_counts": {
+      "name": "极端前景稀疏的像素计数",
+      "group": "检测与分割",
+      "domains": [
+        "医学图像不平衡",
+        "检测与语义分割",
+        "长尾多分类"
+      ],
+      "question": "如何同时看清远多于前景的背景和各个小类的实际数量？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "voxelbias",
+          "Fig. 11"
+        ]
+      ],
+      "page": 16,
+      "section": "§XII、表 I、表 IX。作者版补充材料图 11",
+      "visual": "按类别编号排列单色柱，单位为一万像素。背景过高时断柱并标实数，稀有类使用粗体刻度。",
+      "mapping": "背景编号为 0，前景连续编号，直接输入原始计数和预设的 rare 标记。高于最常见前景 2.2 倍才使用断柱；原值进入审计。",
+      "convention": "图 11 的稀有集合是 4、5、8 至 13。图内计数经舍入，不等于精确像素清单；断点位置及判据是本库实现选择。",
+      "risk": "表 I 是逐图背景前景比的平均，不是总像素比。稀有类别须由既定任务或训练数据定义，不能用测试性能反选。",
+      "fields": "index label count rare"
+    },
+    "region_radar": {
+      "name": "按任务独立刻度的分割雷达图",
+      "group": "检测与分割",
+      "domains": [
+        "医学图像不平衡",
+        "检测与语义分割",
+        "跨数据集统计"
+      ],
+      "question": "同一方法在六个任务上是否都领先，还是由某个较窄的量程放大优势？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "regionsize",
+          "Fig. 1"
+        ]
+      ],
+      "page": 3,
+      "section": "§4.1、表 2–5、附录表 E.8",
+      "visual": "六个等角辐轴从右向逆时针排列。百分制刻度分别标注，五种损失用细线和透明填充叠加。",
+      "mapping": "每一行是某数据集和方法的 DSC 比例。显式提供该数据集的上下界，只在本轴线性缩放。输入顺序决定轴序，原始得分和界限同时写入审计。",
+      "convention": "phase 为 validation、test 或 published。原图注统称 R50FPN 测试结果，正文 3D 说明为 nnUNet，表 4、5 为验证集；表格重绘按各表记，不冒充图上同一次运行。",
+      "risk": "AMOS 的 Dice 表值远低于原辐轴可读范围。禁止把越界值截到中心；更换范围后注明。面积或跨轴距离不对应平均提升。",
+      "fields": "dataset method phase network dsc low high"
+    },
+    "region_penalties": {
+      "name": "区域大小的四种偏置曲线",
+      "group": "检测与分割",
+      "domains": [
+        "医学图像不平衡",
+        "检测与语义分割"
+      ],
+      "question": "真实前景只占少数时，哪一种区域项在真实比例处最小？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "regionsize",
+          "Fig. 2"
+        ]
+      ],
+      "page": 10,
+      "section": "表 1、式 (2)、§3.6、式 (B.3) 和 compound_losses.py",
+      "visual": "以预测比例为横轴，点划线标真实比例。蓝、橙实线表示前景绝对差和 KL；绿、红虚线表示前景及两类对数项。",
+      "mapping": "给出从 0 到 1 的一维比例网格和固定的内部目标，包含目标点。按二分类互补背景逐点计算，KL 方向为真实至预测。记录非有限端点和超出显示上限的有限点数。",
+      "convention": "图 2 蓝线符合单个前景绝对差，也对应二类平均；表 1 各类求和是其两倍。DB 按式 (2) 求和，作者实现有取均值及数值平滑的版本。曲线不添加任意平滑常数。",
+      "risk": "不含标签匹配项或 λ，不是损失全貌。不能据单一分量的极小值推断模型输出。两端 KL 无穷，不应标成零。",
+      "fields": "predicted target"
+    },
+    "region_lambda": {
+      "name": "分割复合损失的权重敏感性",
+      "group": "检测与分割",
+      "domains": [
+        "医学图像不平衡",
+        "检测与语义分割",
+        "训练与计算预算"
+      ],
+      "question": "不同数据集的分割方法对正则权重是否同样敏感？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "regionsize",
+          "Fig. 3"
+        ]
+      ],
+      "page": 15,
+      "section": "§4.2.3、§4.1、表 2–4",
+      "visual": "三个数据集横排，横轴使用十进制对数坐标。保留折线、方块、三角和点划线区分，合用一个图例。",
+      "mapping": "每个数据集与损失在同一组正权重下各有一条观测；DSC 按比例输入。phase 为 validation、test 或 published，网络及划分在同一数据集内不变。",
+      "convention": "原图部分 DBCE 点低于纵轴下限。模板按真实记录自动展开各轴。原文 §4.2.3 和图例用于区分 L1 与 KL，正文中一处权重表述有歧义。",
+      "risk": "原图图注标作测试集。新实验在内层验证集选权重，锁定后仅在留出集评价。没有逐点记录时禁止从图外延长线补值。",
+      "fields": "dataset method phase network weight dsc"
+    },
+    "dsc_violin": {
+      "name": "配对病例的分割分数小提琴图",
+      "group": "检测与分割",
+      "domains": [
+        "医学图像不平衡",
+        "检测与语义分割",
+        "跨数据集统计"
+      ],
+      "question": "平均 DSC 接近时，病例级失败和离散程度是否相同？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "regionsize",
+          "Fig. 4"
+        ]
+      ],
+      "page": 16,
+      "section": "§4.2.2、表 2–5，注意正文与图注的范围",
+      "visual": "五组分布横排，浅色琴身、端帽、均值短横线与数字，纵轴统一为百分数。",
+      "mapping": "每个任务注明 phase、network 与观测单位 unit；同一任务内按 case 一一配对，不跨病例或类别混合。原始比例算均值和极值，在观测范围内以 Scott 高斯核绘制。",
+      "convention": "核宽、透明度、常数列为单点是本库约定。原图注称 R50FPN，§4.1 对三维任务另列 nnUNet；图上数字不等同于表 2–5 的三次运行均值。",
+      "risk": "只有均值与标准差不能反推出分布。不能将切片当独立患者；小样本的密度外形受带宽影响，颜色或宽度不表示显著性。",
+      "fields": "dataset method phase network unit case dsc"
+    },
+    "mask_overlay": {
+      "name": "同一图像的分割轮廓与区域对照",
+      "group": "检测与分割",
+      "domains": [
+        "医学图像不平衡",
+        "检测与语义分割"
+      ],
+      "question": "在相同切片和视野下，方法在哪些小区域漏分或多分？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "regionsize",
+          "Fig. 5"
+        ]
+      ],
+      "page": 17,
+      "section": "§4.2.5、图 5、作者评价代码 metric.py",
+      "visual": "真值在首列，各方法按列对齐；上两行轮廓，下三行填充。分数置于图下，粗体标出行内最高值。",
+      "mapping": "prepare_overlays.py 读取已脱敏、已对齐的 PNG，按 case 整理 image、reference 和 prediction。display 为 outline 或 fill。每个预测依据同一二维硬掩膜计算 DSC。",
+      "convention": "作者图注说四个数据集但列出 (a)–(e) 五行。本库不把切片得分当体积结果，未加平滑，双空为 NA。示例只含数学仿体；不得以原图上的分数反推掩膜。",
+      "risk": "CSV 内嵌像素，移除元数据仍不等同于脱敏。核查配准、类别、方向、窗宽及公开许可；预先固定选例标准并保留失败案例。",
+      "fields": "case label display role method png"
+    },
+    "region_temperature": {
+      "name": "前景概率的温度锐化",
+      "group": "检测与分割",
+      "domains": [
+        "医学图像不平衡",
+        "检测与语义分割",
+        "概率校准与错误诊断"
+      ],
+      "question": "区域估计使用乘法温度时，概率对同一个 logit 差有多敏感？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "regionsize",
+          "Fig. C.6"
+        ]
+      ],
+      "page": 29,
+      "section": "附录 C，式 (C.1) 和 compound_losses.py 的 get_pred_proportion",
+      "visual": "以有符号的二类 logit 差作横轴，四条共用中心点的概率曲线；第一条蓝色虚线，另外三条实线。",
+      "mapping": "给出正乘数 tau 及完整共用的 gap 网格，包含零和两侧。对差值乘 tau 后取 sigmoid，并保存零点导数与区间两端概率。",
+      "convention": "论文 τ 乘 logit，正文实验设为 10，不能照搬类构造器的缺省值 1。图示按二分类切片计算，并非把多类概率直接取 sigmoid。",
+      "risk": "这是估计区域比例时的锐化，不是用测试标签拟合温度，不能据曲线陡度声称校准改善。",
+      "fields": "tau gap"
+    },
+    "mask_hits": {
+      "name": "掩膜重叠与小目标漏检",
+      "group": "检测与分割",
+      "domains": [
+        "医学图像不平衡",
+        "检测与语义分割"
+      ],
+      "question": "像素级 Dice 较高时，会不会仍然漏掉独立的小目标？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "pitfalls",
+          "Fig. 3"
+        ]
+      ],
+      "page": 5,
+      "section": "P1，pp. 186–187",
+      "visual": "参考、预测一、预测二横排在等大网格；蓝色轮廓表示参考，橙色与青色编码预测。下方并列命中目标数与 DSC。",
+      "mapping": "逐格记录参考和两幅预测的前景。按四连通拆分参考，统计与预测有交集的分量，再以两倍交集除以两个前景面积之和。",
+      "convention": "从原图的三个孤立分量和两幅预测核对命中数。四连通及任意重叠是本库明确约定，原图未给通用检测分配规则。",
+      "risk": "一个连通预测可能命中多个分量。不能称为目标级一一匹配，也不能把 DSC 当作小病灶检出率。",
+      "fields": "row col reference first second"
+    },
+    "mask_edges": {
+      "name": "相同 Dice 下的边界差异",
+      "group": "检测与分割",
+      "domains": [
+        "医学图像不平衡",
+        "检测与语义分割"
+      ],
+      "question": "重叠面积相同时，模型保留的是目标轮廓还是内部？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "pitfalls",
+          "Fig. 4(a)"
+        ]
+      ],
+      "page": 6,
+      "section": "P2.1，p. 187",
+      "visual": "三个同尺度像素网格，蓝色参考轮廓覆盖于橙色、青色预测；下方报告两项 DSC。",
+      "mapping": "逐个预测从同一参考掩膜重新计算像素交叠、Dice 和 IoU。两图数值相同不是输入要求。",
+      "convention": "论文使用 5 × 5 方块及两个面积为 16 的内部预测，均得到约 0.78。模拟数据改变几何尺寸，保留可比较的相同面积。",
+      "risk": "只展示等面积误差在位置上的差异，不自动给出轮廓质量结论；位置敏感主张需要独立的边界指标。",
+      "fields": "row col reference first second"
+    },
+    "mask_size": {
+      "name": "单像素改变的尺度效应",
+      "group": "检测与分割",
+      "domains": [
+        "医学图像不平衡",
+        "检测与语义分割"
+      ],
+      "question": "两个预测只差一个像素时，目标尺寸会怎样改变 DSC 差距？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "pitfalls",
+          "Extended Data Fig. 1(a)"
+        ]
+      ],
+      "page": 14,
+      "section": "Extended Data，P2.2(a)",
+      "visual": "两行三列，左为参考，右侧两个彩色预测沿用参考轮廓。每行都展示两项 Dice。",
+      "mapping": "large 和 small 两组各有一对只相差一个像素的预测。逐组计算原始面积和交集，保留各组不同的绝对分母。",
+      "convention": "大小由参考的前景像素数定义，两个网格按相同实际像素间距解释。示例不沿用原文点阵。",
+      "risk": "不是跨个体显著性分析。若像素间距或重采样尺度不同，不能把像素数差异解释为实际尺寸差异。",
+      "fields": "size row col reference first second"
+    },
+    "mask_artifact": {
+      "name": "离群标注与边界距离",
+      "group": "检测与分割",
+      "domains": [
+        "医学图像不平衡",
+        "检测与语义分割"
+      ],
+      "question": "少量位置异常的参考点对 HD 与 HD95 有多大影响？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "pitfalls",
+          "Fig. 5(c)"
+        ]
+      ],
+      "page": 7,
+      "section": "P2.3(c)，p. 188；示例集 Fig. 63",
+      "visual": "并排的方形网格和参考轮廓；箭头指向一个显式标记的参考像素，右边分别列出 HD 和 HD95。",
+      "mapping": "以四邻域腐蚀提取内部边界，像素中心间欧氏距离，按两个方向的最近表面距离求最大值和第 95 百分位。",
+      "convention": "分别求线性插值分位数再取较大者，可对上示例的 11.31 和 6.79。统计文件也给出合并距离后求分位数的值。flag 只是用户提供的定位。",
+      "risk": "非空二维像素、等距、单位 px。不同边界提取、分位数实现和物理间距均可改变结果。不自动纠正标注。",
+      "fields": "row col reference prediction flag"
+    },
+    "rare_matrix": {
+      "name": "稀有正类的混淆计数与三个分数",
+      "group": "预测与误差",
+      "domains": [
+        "医学图像不平衡",
+        "概率校准与错误诊断"
+      ],
+      "question": "极低基率下，准确率和平均召回都不低时为什么仍有大量误报？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "pitfalls",
+          "Fig. 5(a)"
+        ]
+      ],
+      "page": 7,
+      "section": "P2.3(a)，p. 188",
+      "visual": "实际类别为行、预测为列，均为正类在前。四格固定角色底色，显示 TP、FN、FP、TN 及计数，下面对照 Accuracy、BA、MCC。",
+      "mapping": "按同一阈值的一张矩阵计算准确率、平衡准确率、MCC、阳性预测值、召回率、F1 和基率；分母为零保留缺测。",
+      "convention": "色块区分类别角色，不按计数深浅映射。只允许两类真实样本都存在，计数不能是归一化比例。",
+      "risk": "BA 不直接衡量阳性预测值。MCC 也不能替代给定误报预算下的精度和召回或完整 PR 曲线。",
+      "fields": "tp fn fp tn"
+    },
+    "ece_size": {
+      "name": "样本量与经验校准误差",
+      "group": "预测与误差",
+      "domains": [
+        "医学图像不平衡",
+        "概率校准与错误诊断"
+      ],
+      "question": "校准机制不变时，有限样本上测得的 ECE 是否会变化？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "pitfalls",
+          "Fig. 5(b)"
+        ]
+      ],
+      "page": 7,
+      "section": "P2.3(b)，p. 188",
+      "visual": "三档规模上下排列，计数框内以蓝点示意相对样本规模，右侧列出当档 ECE。",
+      "mapping": "每个规模对应一组独立编号，按预测类别置信度划分十个等宽右闭箱；以各箱样本占比加权箱内正确率与平均置信度的绝对差。",
+      "convention": "原图只给三个 ECE 和样本量。十箱、模拟置信度和抽样方式是本库选择；原文三个读数不能反推逐例预测。",
+      "risk": "圆点并非样本逐个映射；一次小样本波动不是模型失准的证明。输入最大预测置信度，不能混用阳性概率。",
+      "fields": "n id confidence correct"
+    },
+    "patient_means": {
+      "name": "病例等权与图像等权的层级汇总",
+      "group": "预测与误差",
+      "domains": [
+        "医学图像不平衡",
+        "子群不平衡"
+      ],
+      "question": "样本数量不同的病例中，图像多的病例会在均值中占多大权重？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "pitfalls",
+          "Fig. 6(b)"
+        ]
+      ],
+      "page": 8,
+      "section": "P3(b)，p. 189；示例集 Fig. 86",
+      "visual": "顶层评估集连接病例，第二层给出图像数与块阵。按病例和按图像得到的两个分数置于下方与右侧。",
+      "mapping": "每行是一幅图像的 DSC，count 为 1。每个病例先取均值，再按病例等权或按图像数加权平均。整表 image=aggregate 时各病例只允许一行汇总和真实计数。",
+      "convention": "方块按计数缩放，不展开病例均值。以图 6(b) 的一位小数重算得到 0.737、0.620，原图为 0.8、0.6；保留舍入区间，不能据此断言计算错误。",
+      "risk": "图像等权和病例等权是不同估计目标，都不等于汇总像素级混淆矩阵再算 Dice。训练与测试需按病例隔离。",
+      "fields": "patient image count dice"
+    },
+    "patient_dots": {
+      "name": "按病例着色的箱线与原始点",
+      "group": "预测与误差",
+      "domains": [
+        "医学图像不平衡",
+        "子群不平衡"
+      ],
+      "question": "汇总箱线图是否遮住了特定病例的成簇低分？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "pitfalls",
+          "Fig. 6(c)"
+        ]
+      ],
+      "page": 8,
+      "section": "P3(c)，p. 189",
+      "visual": "左右使用相同箱线图。右侧叠加按病例着色的抖动点与图外图例，两个纵轴共用 0 至 1 范围。",
+      "mapping": "每行对应一个病例的一张图像，同一批原始分数取合并四分位数和 1.5 倍四分位距箱须；仅横坐标加入可复现的微小扰动。",
+      "convention": "原刊 PDF 右图可近读 550 个标记，右图四分位与其吻合，左图四分位最大偏差约 0.0121。本模板两图都用同一批输入，右图保留所有点；抖动和 1.5 倍箱须为本库约定。",
+      "risk": "同一患者的多幅图像不独立。不同患者的点数不表示发病率；统计检验以真实抽样单位为准。",
+      "fields": "patient image value"
+    },
+    "empty_cases": {
+      "name": "空参考或空预测的八种匹配情形",
+      "group": "检测与分割",
+      "domains": [
+        "医学图像不平衡",
+        "检测与语义分割",
+        "概率校准与错误诊断"
+      ],
+      "question": "当这一幅图没有真目标或没有预测时，哪些指标没有定义？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "pitfalls",
+          "Extended Data Fig. 2(b)"
+        ]
+      ],
+      "page": 15,
+      "section": "Extended Data，P2.4(b)",
+      "visual": "八列按 TP、FP、FN 是否出现分组，上两行用小网格编码参考与预测，下面列出召回、PPV 与 F1。未定义单元显式标 NA。",
+      "mapping": "输入匹配完成的三项计数。逐列独立求敏感性、阳性预测值和按计数直接计算的 F1。只有正分母才相除。",
+      "convention": "每种出现模式恰好一行。小图块只表示是否存在，数字按实际个数计算；空分母在审计中为 null。",
+      "risk": "不要把未定义自动改成 0、1 或直接删掉。全空病例的汇总政策必须在比较前固定，并给出数量。",
+      "fields": "tp fp fn"
+    },
+    "ap_ties": {
+      "name": "同分检测对平均精度的影响",
+      "group": "检测与分割",
+      "domains": [
+        "医学图像不平衡",
+        "检测与语义分割",
+        "概率校准与错误诊断"
+      ],
+      "question": "相同置信度逐项处理还是合并处理，会改变多少面积？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "pitfalls",
+          "Fig. 6(a)"
+        ]
+      ],
+      "page": 8,
+      "section": "P3(a)，p. 189；示例集 §6、Fig. 82(a)",
+      "visual": "左侧叠加参考框和预测框，标记对应分数及命中状态。右侧两行比较同分策略，两列比较面积计算。",
+      "mapping": "同一份外部一对一匹配，按置信度降序。先按输入顺序或同分合并取 PR 节点，分别对单调精度上包络做阶梯求和、对原始精度作梯形积分，另存原始右端阶梯面积。",
+      "convention": "框为单位方窗内左上角 xy 与宽高。参考行 score=0、match=-；预测的 match 是参考 ID 或 -。梯形首点为零召回、第一次出现的精度；末尾不外推。此解释匹配原图四个数。",
+      "risk": "不能把该算例当作整套 COCO 或 Cityscapes AP。IoU 阈值、匹配、排序和类别平均规则必须另报，输入顺序对同分有影响。",
+      "fields": "role id x y width height score match"
+    },
+    "grade_cost": {
+      "name": "有序误判与预设代价",
+      "group": "代价与评估",
+      "domains": [
+        "代价敏感与阈值",
+        "医学图像不平衡"
+      ],
+      "question": "同样数量的误判跨越不同等级时，准确率和代价是否一致？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "pitfalls",
+          "Fig. 4(b)"
+        ]
+      ],
+      "page": 6,
+      "section": "P2.1(b)，p. 187",
+      "visual": "按个体逐行显示真实等级与两种预测，等级 0、1、2 分别着色。底部列出准确率和平均代价。",
+      "mapping": "每个样本给出两个预测和外部确定的损失，逐项求平均。正确代价为零，相同的真实类别与预测类别组合必须使用同一代价。",
+      "convention": "原图没有给出完整代价矩阵。演示取跨两级为 4、跨一级为 1，不按论文中平均值反推全矩阵。",
+      "risk": "只供有序分类评价演示，不给出临床代价建议。必须事先给出代价来源，不能从测试分数反向选择损失。",
+      "fields": "id truth first second cost_first cost_second"
+    },
     "mc_orbits": {
       "name": "单中心清洗球的扩展与径向平移",
       "group": "采样与重叠",

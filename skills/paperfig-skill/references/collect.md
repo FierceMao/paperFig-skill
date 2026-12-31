@@ -16,6 +16,7 @@
 | 训练代价 | training budget, training instances, sample efficiency | 横轴为 epoch、处理样本数、耗时还是资源开销 |
 | 主动学习与增量回放 | annotation budget, query yield, rehearsal, replay buffer | 样本池与独立测试集、每批与累计量、旧类与新类、训练阶段 |
 | 时序异常 | range-based recall, point adjustment, anomaly ratio, VUS-PR | 逐点、逐事件还是逐序列，阈值来源、时间隔离及是否用了测试真值 |
+| 医学图像 | lesion detection, region-size bias, small structures, logit shift | 病例与切片是否混用，体素归约、后处理、空掩膜及边界距离的定义 |
 
 ## 核对与归档
 

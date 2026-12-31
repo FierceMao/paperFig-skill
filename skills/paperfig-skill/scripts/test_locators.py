@@ -58,6 +58,22 @@ class LocatorTests(unittest.TestCase):
         for line in ("Fig. 1. Caption", "Figure 1: Caption", "FIG.\n1: Caption"):
             self.assertEqual(audit.classify(line, 1), "caption_pattern")
 
+    def test_extended_and_main_captions_are_not_interchangeable(self) -> None:
+        """The same number can occur in the main text and Extended Data."""
+        self.assertEqual(audit.classify("Fig. 1 | A", 1, extended=True), "not_found")
+        self.assertEqual(audit.classify("Extended Data Fig. 1 | B", 1), "not_found")
+        self.assertEqual(audit.classify("Fig. 1 | A", 1), "caption_pattern")
+        self.assertEqual(
+            audit.classify("Extended Data Fig. 1 | B", 1, extended=True), "caption_pattern"
+        )
+
+    def test_lettered_appendix(self) -> None:
+        """Do not accept an unrelated unprefixed figure in place of a lettered one."""
+        self.assertEqual(figure_pages(self.atlas["styles"]["region_temperature"]), {6: 29})
+        self.assertEqual(audit.classify("Figure C.6: Panel", 6, prefix="C."), "caption_pattern")
+        self.assertEqual(audit.classify("Figure C.6: Panel", 6), "not_found")
+        self.assertEqual(audit.classify("Figure 6: Panel", 6, prefix="C."), "not_found")
+
     def test_one_extract_for_two_figures_on_the_same_page(self) -> None:
         """Search both boundaries and expose different results on one physical page."""
         with tempfile.TemporaryDirectory() as directory:

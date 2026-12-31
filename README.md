@@ -26,7 +26,7 @@
 
 [Examples](#examples) · [More previews](#more-previews) · [Quick start](#quick-start) · [Your data](#your-data) · [Styling](#styling) · [Source checks](#source-checks) · [Development](#development)
 
-[**Browse all 192 previews**](examples/previews/README.md) · [Find a paper or a question](skills/paperfig-skill/references/catalogue.md)
+[**Browse all 219 previews**](examples/previews/README.md) · [Find a paper or a question](skills/paperfig-skill/references/catalogue.md)
 
 </div>
 
@@ -69,9 +69,9 @@ The top compares all pairs; the bottom uses one fixed control.
 
 ## More previews
 
-**192 recipes, 27 overlapping topics, 92 public papers.** There are 170 journal or conference recipes, one workshop recipe, four local manuscript layouts and 17 adaptations. The sources include statistical methodology. Each source-specific entry records the figure, measurement and layout, separating implementation choices from reported details.
+**219 recipes, 27 overlapping topics, 95 public papers.** There are 197 journal or conference recipes, one workshop recipe, four local manuscript layouts and 17 adaptations. The sources include statistical methodology. Each source-specific entry records the figure, measurement and layout, separating implementation choices from reported details.
 
-Expand a question to see the other 36 examples. Click an image for full size or follow its source. **All previews use synthetic data, not published results.**
+Expand a question to see the other 44 examples. Click an image for full size or follow its source. **All previews use synthetic data, not published results.**
 
 <details>
 <summary><strong>Oversampling: which points move and which must stay fixed?</strong></summary>
@@ -290,6 +290,78 @@ Accumulate new discoveries within each run before aligning labeling budgets.
 </details>
 
 <details>
+<summary><strong>Imaging: what changes when the metric changes?</strong></summary>
+
+<table width="100%">
+<tr>
+<td width="50%" align="center" valign="top">
+<strong>Can a high Dice score hide missed objects?</strong><br>
+<a href="examples/previews/mask_hits.png"><img src="examples/previews/mask_hits.png" alt="Can a high Dice score hide missed objects?" width="100%"></a><br>
+<code>mask_hits</code> · <sub><a href="https://mauricioreyes.me/Publications/ReinkeNatureMethods2024.pdf#page=5">Reinke et al. · Fig. 3</a></sub><br>
+Compare pixel overlap with the number of distinct objects hit.
+</td>
+<td width="50%" align="center" valign="top">
+<strong>Why can one set of boxes yield four AP values?</strong><br>
+<a href="examples/previews/ap_ties.png"><img src="examples/previews/ap_ties.png" alt="Why can one set of boxes yield four AP values?" width="100%"></a><br>
+<code>ap_ties</code> · <sub><a href="https://mauricioreyes.me/Publications/ReinkeNatureMethods2024.pdf#page=8">Reinke et al. · Fig. 6(a)</a></sub><br>
+Keep matches fixed. Vary tie handling and integration separately.
+</td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top">
+<strong>Should each image or each patient count equally?</strong><br>
+<a href="examples/previews/patient_means.png"><img src="examples/previews/patient_means.png" alt="Should each image or each patient count equally?" width="100%"></a><br>
+<code>patient_means</code> · <sub><a href="https://mauricioreyes.me/Publications/ReinkeNatureMethods2024.pdf#page=8">Reinke et al. · Fig. 6(b)</a></sub><br>
+Patients with more scans receive more weight in the image average.
+</td>
+<td width="50%" align="center" valign="top">
+<strong>Which small regions were missed?</strong><br>
+<a href="examples/previews/mask_overlay.png"><img src="examples/previews/mask_overlay.png" alt="Which small regions were missed?" width="100%"></a><br>
+<code>mask_overlay</code> · <sub><a href="https://arxiv.org/pdf/2104.08717#page=17">Liu et al. · Fig. 5</a></sub><br>
+Align masks and outlines on synthetic slices. Scores describe only the displayed slice.
+</td>
+</tr>
+</table>
+
+</details>
+
+<details>
+<summary><strong>Segmentation: small regions and shrinking training sets</strong></summary>
+
+<table width="100%">
+<tr>
+<td width="50%" align="center" valign="top">
+<strong>Which loss works well on each task?</strong><br>
+<a href="examples/previews/region_radar.png"><img src="examples/previews/region_radar.png" alt="Which loss works well on each task?" width="100%"></a><br>
+<code>region_radar</code> · <sub><a href="https://arxiv.org/pdf/2104.08717#page=3">Liu et al. · Fig. 1</a></sub><br>
+Read the scores on each labeled scale, not the polygon areas.
+</td>
+<td width="50%" align="center" valign="top">
+<strong>What does a wrong foreground fraction cost?</strong><br>
+<a href="examples/previews/region_penalties.png"><img src="examples/previews/region_penalties.png" alt="What does a wrong foreground fraction cost?" width="100%"></a><br>
+<code>region_penalties</code> · <sub><a href="https://arxiv.org/pdf/2104.08717#page=10">Liu et al. · Fig. 2</a></sub><br>
+Fix the target fraction. Compare four terms and check sums versus means.
+</td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top">
+<strong>How do foreground scores move with less training data?</strong><br>
+<a href="examples/previews/voxel_shift.png"><img src="examples/previews/voxel_shift.png" alt="How do foreground scores move with less training data?" width="100%"></a><br>
+<code>voxel_shift</code> · <sub><a href="https://arxiv.org/pdf/2102.10365#page=5">Li et al. · Fig. 3</a></sub><br>
+Group by true class. The right panel plots test minus training means.
+</td>
+<td width="50%" align="center" valign="top">
+<strong>Where do foreground and background overlap?</strong><br>
+<a href="examples/previews/voxel_intensity.png"><img src="examples/previews/voxel_intensity.png" alt="Where do foreground and background overlap?" width="100%"></a><br>
+<code>voxel_intensity</code> · <sub><a href="https://arxiv.org/pdf/2102.10365#page=16">Li et al. · Fig. 10</a></sub><br>
+Normalize each class on shared bins. A single channel cannot establish joint separability.
+</td>
+</tr>
+</table>
+
+</details>
+
+<details>
 <summary><strong>Continuous targets, changing streams and exposure</strong></summary>
 
 <table width="100%">
@@ -472,6 +544,8 @@ The last command builds every example and can take several minutes or more. Afte
 | Full and ablated methods on multiple datasets | `ablation` | Control name, direction of improvement and complete pairs |
 | Two hard predictions per test item | `cost_difference` | Two independent confusion matrices cannot recover joint errors. |
 | Two score tracks and event labels | `pa_sweep` | Fix each threshold first. Filling events is evaluation only. |
+| Image count and mean Dice per patient | `patient_means` | Image and patient averages can differ. Means cannot recover case-level points. |
+| Aligned, de-identified slices, reference masks and predictions | `mask_overlay` | Use permitted inputs only. The packed CSV contains pixels. Slice scores are not volume scores. |
 | VUS-PR for every method on the same series | `series_ranks` | Mean score and mean rank need paired series, not just overall means. |
 | Class counts or training logs | `instance_ranks`, `validation_dice` | Distinguish images, instances, pixels and epochs. |
 
@@ -518,6 +592,9 @@ Share a [project style](skills/paperfig-skill/references/project-style.json) or 
 | [SMOTE distances](https://proceedings.mlr.press/v300/sakho26a.html) | Independently run uniform and Phoneme experiments and compare 216 plotted values | No original random state. Distance ratios do not measure classification performance |
 | [MC-CCR](https://arxiv.org/pdf/2004.03406#page=14) | Inspect 720 curve markers, including 120 zero-noise values checked against Table 5 | Five runs of two-fold CV are not the paper’s ten runs of ten-fold CV |
 | [RBU](https://arxiv.org/pdf/1906.00452#page=12) | Prepare Figures 4–6 from 31,200 published records; check the 48 Table 3 coefficients used for Figure 6 | The rest of the table and independent retraining |
+| [Nature Methods, Figs. 3 and 6](https://mauricioreyes.me/Publications/ReinkeNatureMethods2024.pdf#page=5) | The higher Dice prediction hits only one of three objects. The four AP values in Fig. 6a can be recalculated | Tie handling and integration differ. No patient records recovered |
+| [Region-size biases](https://arxiv.org/pdf/2104.08717) | Check 30 means in Tables 2–5. Fig. 2 follows a class mean more closely than a sum for the absolute penalty | No case distributions, clipped weight points or training logs recovered |
+| [Segmentation overfitting](https://arxiv.org/pdf/2102.10365#page=5) | Read 123/132 positions in Fig. 1. Zero crossings in Figs. 3 and 5 support signed test minus training means | Leave nine gaps. Aggregate shifts cannot recover voxel clouds |
 | [LVIS v0.5](https://arxiv.org/pdf/1908.03195#page=9) | Of 830 classes in the released validation split, 125 (15.1%) are rare in training | All 977 pre-pruning classes and the original two annotation passes |
 | [ACSL](https://arxiv.org/pdf/2104.00885#page=4) | Compare training vocabularies, counting boxes separately from images | Class AP from counts alone |
 | [SubpopBench](https://proceedings.mlr.press/v202/yang23s/yang23s.pdf#page=5) | Compute changes relative to ERM from the published means | Paired intervals or per-seed runs from marginal errors |
@@ -536,7 +613,7 @@ python skills/paperfig-skill/scripts/figures.py nb_outcomes out/rbu-input/nb_out
 
 </details>
 
-[Five tabular studies: inputs, commands and discrepancies](skills/paperfig-skill/references/tabular.md) · [LVIS and Open Images inputs](skills/paperfig-skill/references/guide.md#检测与分割) · [Four supported PDFs](skills/paperfig-skill/references/guide.md#没有训练记录时) · [RBU checks](skills/paperfig-skill/references/guide.md#近邻采样与训练预算) · [Event and benchmark data](skills/paperfig-skill/references/guide.md#时序异常检测)
+[Three imaging audits and de-identified slice inputs](skills/paperfig-skill/references/imaging.md) · [Five tabular studies: inputs, commands and discrepancies](skills/paperfig-skill/references/tabular.md) · [LVIS and Open Images inputs](skills/paperfig-skill/references/guide.md#检测与分割) · [Four supported PDFs](skills/paperfig-skill/references/guide.md#没有训练记录时) · [RBU checks](skills/paperfig-skill/references/guide.md#近邻采样与训练预算) · [Event and benchmark data](skills/paperfig-skill/references/guide.md#时序异常检测)
 
 ## Outputs
 

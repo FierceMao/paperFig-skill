@@ -42,6 +42,9 @@ from paperfig.series_examples import time_series_examples
 from paperfig.tabular_examples import tabular_examples
 from paperfig.simplicial_examples import simplicial_examples
 from paperfig.mc_examples import mc_examples
+from paperfig.imaging_examples import imaging_examples
+from paperfig.region_examples import region_examples
+from paperfig.voxel_examples import voxel_examples
 from paperfig.style import add_style_args, download_href, read_style, resolve
 
 SEED = 173
@@ -189,6 +192,9 @@ def examples(selected: set[str] | None = None) -> dict:
         tabular_examples: "rb_scores rb_space climb",
         simplicial_examples: "simplicial",
         mc_examples: "mc_geometry mc_noise",
+        imaging_examples: "mask_checks patient_checks metric_conventions",
+        region_examples: "region_terms region_compare region_overlay",
+        voxel_examples: "voxel_metrics voxel_logits",
         general_examples: "spatial comparison trends predictions tail",
         paper_examples: "pblo_density pblo_stats resampling benchmark robustness diagnostics recognition factorial",
         domain_examples: "multilabel evaluation vision shift regression streams",

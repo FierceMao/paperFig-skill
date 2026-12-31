@@ -15,6 +15,33 @@ MODES = ("source", "manuscript", "adapted")
 
 # Search vocabulary is not a promise to compute each related metric.
 RELATED = {
+    "voxel_budget": "sample complexity training amount train test sensitivity precision gap 训练量 过拟合",
+    "voxel_shift": "binary logit shift overfitting BRATS 前景 背景 真类 边界",
+    "organ_shift": "KiTS 3D logit activations class imbalance 三维 器官",
+    "lesion_shift": "ATLAS lesion shift limited data 四档 小样本 病灶",
+    "voxel_methods": "asymmetric regularization logits 二类 非对称 过拟合 成对对照",
+    "organ_methods": "asymmetric regularization logits 三类 非对称 过拟合 成对对照",
+    "voxel_delta": "mean activation shift digitized aggregate 有符号差 类均值 读图",
+    "voxel_focal": "Focal DSC loss CE attenuation probability 指数 焦点损失 假阴性",
+    "voxel_intensity": "voxel intensity conditional histogram marginal overlap CT MRI 灰度 强度 重合",
+    "voxel_counts": "class imbalance pixel count broken bar distribution rare class 微小前景 断柱 稀有类",
+    "region_radar": "Dice DSC radar per-axis ranges 跨库 雷达 局部坐标",
+    "region_penalties": "regularizer DB1 marginal size L1 KL 先验 偏置 前景比例",
+    "region_lambda": "lambda hyperparameter RCE DBCE DiceCE 正则权重 λ",
+    "dsc_violin": "violin KDE DSC case paired 分布 琴身 跨任务",
+    "mask_overlay": "medical segmentation overlay contour panel mask qualitative CT 定性 轮廓 掩膜 切片",
+    "region_temperature": "temperature sharpening sigmoid softmax 温度 缩放 概率",
+    "mask_hits": "object sensitivity lesion TP component Dice DSC 漏检 小病灶",
+    "mask_edges": "shape overlap boundary segmentation DSC 边缘 轮廓",
+    "mask_size": "small structure size sensitivity DSC IoU 小结构 小目标",
+    "mask_artifact": "Hausdorff HD95 annotation artifact mask distance 标注误差 表面距离",
+    "rare_matrix": "rare event prevalence PPV MCC BA sensitivity 极端失衡 误报",
+    "ece_size": "expected calibration error finite sample size reliability 置信度 有限样本",
+    "patient_means": "hierarchical aggregation nonindependent patient level DSC clustering 患者 层次 伪重复",
+    "patient_dots": "patient coded jitter dot box plot clusters subject metric 分层 抖动",
+    "empty_cases": "undefined NaN empty positive recall precision F1 zero division 空掩膜 无正例",
+    "ap_ties": "AP ties precision recall envelope trapezoid interpolation 同置信度 PR曲线",
+    "grade_cost": "ordinal classification expected cost confusion 有序标签 代价矩阵",
     "mc_orbits": "MC-CCR CCR 径向平移 作用球 单中心 cost energy sphere",
     "mc_binary": "CCR translation 清洗前后 半径 合成点 二分类",
     "mc_decomposition": "multiclass decomposition 一对多 OVA 逐类采样",
@@ -161,7 +188,7 @@ def figure_pages(style: dict) -> dict[int, int]:
     require(style["mode"] != "adapted", "An adaptation need not have a primary figure")
     loc = style["sources"][0][1]
     match = re.fullmatch(
-        r"(?:(?:Appendix|Supplement) )?Figs?\. (\d+)(?:\s*[–-]\s*(\d+))?(?:\([^()]+\)|（[^（）]+）)?",
+        r"(?:(?:Appendix|Supplement|Extended Data) )?Figs?\. (?:[A-Z]\.)?(\d+)(?:\s*[–-]\s*(\d+))?(?:\([^()]+\)|（[^（）]+）)?",
         loc,
     )
     require(match is not None, f"Unsupported figure locator: {loc}")

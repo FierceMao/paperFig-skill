@@ -1,4 +1,160 @@
 {
+  "voxel_budget": [
+    "#0072BD",
+    "#D95319",
+    "#EDB120",
+    "#838383"
+  ],
+  "voxel_shift": [
+    "#4DBEEE",
+    "#A2142F",
+    "#D95319",
+    "#0072BD",
+    "#EDB120"
+  ],
+  "organ_shift": [
+    "#4DBEEE",
+    "#A2142F",
+    "#D95319",
+    "#0072BD",
+    "#EDB120"
+  ],
+  "lesion_shift": [
+    "#4DBEEE",
+    "#A2142F",
+    "#D95319",
+    "#0072BD",
+    "#EDB120"
+  ],
+  "voxel_methods": [
+    "#4DBEEE",
+    "#A2142F",
+    "#D95319",
+    "#0072BD",
+    "#EDB120"
+  ],
+  "organ_methods": [
+    "#4DBEEE",
+    "#A2142F",
+    "#D95319",
+    "#0072BD",
+    "#EDB120"
+  ],
+  "voxel_delta": [
+    "#4DBEEE",
+    "#A2142F",
+    "#D95319",
+    "#0072BD",
+    "#EDB120"
+  ],
+  "voxel_focal": [
+    "#0072BD",
+    "#D95319",
+    "#EDB120",
+    "#7E2F8E"
+  ],
+  "voxel_intensity": [
+    "#0072BD",
+    "#D95319",
+    "#EDB120"
+  ],
+  "voxel_counts": [
+    "#0072BD",
+    "#0F486F"
+  ],
+  "region_radar": [
+    "#C23DC5",
+    "#969393",
+    "#37A347",
+    "#C44949",
+    "#4349DF"
+  ],
+  "region_penalties": [
+    "#1F77B4",
+    "#FF7F0E",
+    "#2CA02C",
+    "#D62728"
+  ],
+  "region_lambda": [
+    "#1F77B4",
+    "#FF7F0E",
+    "#2CA02C",
+    "#D62728",
+    "#17BECF"
+  ],
+  "dsc_violin": [
+    "#1F77B4",
+    "#FF7F0E",
+    "#2CA02C",
+    "#D62728"
+  ],
+  "mask_overlay": [
+    "#8BCA35",
+    "#94B1F3",
+    "#CC2326"
+  ],
+  "region_temperature": [
+    "#1F77B4",
+    "#FF7F0E",
+    "#2CA02C",
+    "#D62728"
+  ],
+  "mask_hits": [
+    "#354788",
+    "#ED8629",
+    "#9ABFC2"
+  ],
+  "mask_edges": [
+    "#364883",
+    "#ED872A",
+    "#A4C7C7"
+  ],
+  "mask_size": [
+    "#333A7D",
+    "#ED8128",
+    "#ABD4D5"
+  ],
+  "mask_artifact": [
+    "#354788",
+    "#ED8629",
+    "#BC4A41"
+  ],
+  "rare_matrix": [
+    "#97C572",
+    "#F8DEC3",
+    "#D68B88",
+    "#8FCFE6"
+  ],
+  "ece_size": [
+    "#466BA6",
+    "#979BA5"
+  ],
+  "patient_means": [
+    "#3A4982",
+    "#F08229",
+    "#9BBFC0",
+    "#429899"
+  ],
+  "patient_dots": [
+    "#3B4D83",
+    "#86B8B9",
+    "#EE8124",
+    "#D58ABE"
+  ],
+  "empty_cases": [
+    "#36437F",
+    "#E98228",
+    "#BE313B"
+  ],
+  "ap_ties": [
+    "#38518C",
+    "#E77C2D"
+  ],
+  "grade_cost": [
+    "#267E26",
+    "#786826",
+    "#BC3331"
+  ],
   "mc_orbits": [
     "#35478C",
     "#4E7AC7",

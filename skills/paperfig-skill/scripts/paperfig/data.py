@@ -58,6 +58,12 @@ def paired_scores(frame: pd.DataFrame) -> pd.DataFrame:
 # Only explicitly modeled design axes may cross the input isolation boundary.
 CROSSED = {
     "dataset": {
+        "voxel_delta",
+        "voxel_budget",
+        "voxel_intensity",
+        "region_radar",
+        "region_lambda",
+        "dsc_violin",
         "range_scores",
         "pa_correlation",
         "window_fone",

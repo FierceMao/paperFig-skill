@@ -1,6 +1,14 @@
 """Dispatch table for paper-specific visual and statistical recipes."""
 
 from .pblo_density import plot_density
+from .mask_checks import plot_overlap, plot_surface
+from .region_terms import plot_penalties, plot_sharpening
+from .region_compare import plot_radar as plot_region_radar, plot_lambda, plot_dsc_violin
+from .region_overlay import plot_overlays
+from .voxel_metrics import plot_voxel_budget, plot_voxel_counts, plot_voxel_focal, plot_intensity
+from .voxel_logits import plot_voxel_logits, plot_read_shift
+from .patient_checks import plot_rare, plot_ece, plot_patients, plot_patient_dots
+from .metric_conventions import plot_empty, plot_ties, plot_ordinal
 from .cost_envelopes import plot_roc_envelope, plot_sampling_cost
 from .cost_intervals import plot_cost_difference, plot_cost_interval
 from .continual import plot_exemplar_sweep, plot_lws_weights, plot_task_gradients
@@ -85,6 +93,33 @@ from .series_ranks import plot_series_leaders, plot_series_ranking
 from .rank_entropy import plot_rank_entropy
 
 SOURCE_PLOTS = {
+    "voxel_budget": plot_voxel_budget,
+    "voxel_shift": plot_voxel_logits,
+    "organ_shift": plot_voxel_logits,
+    "lesion_shift": plot_voxel_logits,
+    "voxel_methods": plot_voxel_logits,
+    "organ_methods": plot_voxel_logits,
+    "voxel_delta": plot_read_shift,
+    "voxel_focal": plot_voxel_focal,
+    "voxel_intensity": plot_intensity,
+    "voxel_counts": plot_voxel_counts,
+    "region_radar": plot_region_radar,
+    "region_penalties": plot_penalties,
+    "region_lambda": plot_lambda,
+    "dsc_violin": plot_dsc_violin,
+    "mask_overlay": plot_overlays,
+    "region_temperature": plot_sharpening,
+    "mask_hits": plot_overlap,
+    "mask_edges": plot_overlap,
+    "mask_size": plot_overlap,
+    "mask_artifact": plot_surface,
+    "rare_matrix": plot_rare,
+    "ece_size": plot_ece,
+    "patient_means": plot_patients,
+    "patient_dots": plot_patient_dots,
+    "empty_cases": plot_empty,
+    "ap_ties": plot_ties,
+    "grade_cost": plot_ordinal,
     "range_scores": plot_range_scores,
     "pa_trace": plot_pa_trace,
     "pa_sweep": plot_pa_sweep,

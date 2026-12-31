@@ -2,7 +2,7 @@
 
 [English](../../README.md) · [简体中文](../../README.zh-CN.md)
 
-**192 DEMOs.** All values are synthetic. Choose a question, open the preview at full size, then use its ID to generate a local CSV, caption and editable figure.
+**219 DEMOs.** All values are synthetic. Choose a question, open the preview at full size, then use its ID to generate a local CSV, caption and editable figure.
 
 所有预览使用模拟数据，不能当作论文结果。点击图片放大，点击出处核对原文。将命令中的图型编号换成任一缩略图下的编号。在仓库根目录运行：
 
@@ -198,9 +198,17 @@ python skills/paperfig-skill/scripts/gallery.py out/demo --only minority_types
 </details>
 
 <details>
-<summary><strong>Predictions and errors / 预测与误差 (8)</strong></summary>
+<summary><strong>Predictions and errors / 预测与误差 (12)</strong></summary>
 
 <table width="100%">
+<tr>
+<td width="50%" align="center" valign="top"><a href="rare_matrix.png"><img src="rare_matrix.png" alt="稀有正类的混淆计数与三个分数" width="100%"></a><br><strong>稀有正类的混淆计数与三个分数</strong><br><code>rare_matrix</code><br><sub><a href="https://mauricioreyes.me/Publications/ReinkeNatureMethods2024.pdf#page=7">pitfalls · Fig. 5(a)</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="ece_size.png"><img src="ece_size.png" alt="样本量与经验校准误差" width="100%"></a><br><strong>样本量与经验校准误差</strong><br><code>ece_size</code><br><sub><a href="https://mauricioreyes.me/Publications/ReinkeNatureMethods2024.pdf#page=7">pitfalls · Fig. 5(b)</a></sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="patient_means.png"><img src="patient_means.png" alt="病例等权与图像等权的层级汇总" width="100%"></a><br><strong>病例等权与图像等权的层级汇总</strong><br><code>patient_means</code><br><sub><a href="https://mauricioreyes.me/Publications/ReinkeNatureMethods2024.pdf#page=8">pitfalls · Fig. 6(b)</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="patient_dots.png"><img src="patient_dots.png" alt="按病例着色的箱线与原始点" width="100%"></a><br><strong>按病例着色的箱线与原始点</strong><br><code>patient_dots</code><br><sub><a href="https://mauricioreyes.me/Publications/ReinkeNatureMethods2024.pdf#page=8">pitfalls · Fig. 6(c)</a></sub></td>
+</tr>
 <tr>
 <td width="50%" align="center" valign="top"><a href="loss_cdf.png"><img src="loss_cdf.png" alt="Focal Loss 累计损失份额" width="100%"></a><br><strong>Focal Loss 累计损失份额</strong><br><code>loss_cdf</code><br><sub><a href="https://arxiv.org/pdf/1708.02002#page=7">focal · Fig. 4</a></sub></td>
 <td width="50%" align="center" valign="top"><a href="reliability.png"><img src="reliability.png" alt="置信度直方图与可靠性图" width="100%"></a><br><strong>置信度直方图与可靠性图</strong><br><code>reliability</code><br><sub><a href="https://proceedings.mlr.press/v70/guo17a/guo17a.pdf#page=1">cal · Fig. 1</a></sub></td>
@@ -274,24 +282,24 @@ python skills/paperfig-skill/scripts/gallery.py out/demo --only minority_types
 </details>
 
 <details>
-<summary><strong>Costs and metrics / 代价与评估 (7)</strong></summary>
+<summary><strong>Costs and metrics / 代价与评估 (8)</strong></summary>
 
 <table width="100%">
 <tr>
+<td width="50%" align="center" valign="top"><a href="grade_cost.png"><img src="grade_cost.png" alt="有序误判与预设代价" width="100%"></a><br><strong>有序误判与预设代价</strong><br><code>grade_cost</code><br><sub><a href="https://mauricioreyes.me/Publications/ReinkeNatureMethods2024.pdf#page=6">pitfalls · Fig. 4(b)</a></sub></td>
 <td width="50%" align="center" valign="top"><a href="cost_curve.png"><img src="cost_curve.png" alt="归一化误判代价曲线" width="100%"></a><br><strong>归一化误判代价曲线</strong><br><code>cost_curve</code><br><sub><a href="https://www.lamda.nju.edu.cn/publication/tkde06.pdf#page=8">cost · Fig. 2</a></sub></td>
+</tr>
+<tr>
 <td width="50%" align="center" valign="top"><a href="pr_gain.png"><img src="pr_gain.png" alt="PR 与精确率召回率增益" width="100%"></a><br><strong>PR 与精确率召回率增益</strong><br><code>pr_gain</code><br><sub><a href="https://proceedings.neurips.cc/paper/2015/file/33e8075e9970de0cfea955afd4644bb2-Paper.pdf#page=5">prg · Fig. 2</a></sub></td>
-</tr>
-<tr>
 <td width="50%" align="center" valign="top"><a href="metric_paths.png"><img src="metric_paths.png" alt="优化目标与不同阳性率子群的 AUROC" width="100%"></a><br><strong>优化目标与不同阳性率子群的 AUROC</strong><br><code>metric_paths</code><br><sub><a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/4df3510ad02a86d69dc32388d91606f8-Paper-Conference.pdf#page=6">aurocn · Fig. 2</a></sub></td>
+</tr>
+<tr>
 <td width="50%" align="center" valign="top"><a href="roc_envelope.png"><img src="roc_envelope.png" alt="ROC 上凸包与错误率下包络" width="100%"></a><br><strong>ROC 上凸包与错误率下包络</strong><br><code>roc_envelope</code><br><sub><a href="https://nrc-publications.canada.ca/eng/view/accepted/?id=b5356640-4abf-4fb7-b55b-1ee4e7765a5b#page=12">pcf_nrc · Fig. 4</a></sub></td>
-</tr>
-<tr>
 <td width="50%" align="center" valign="top"><a href="sampling_cost.png"><img src="sampling_cost.png" alt="过采样与欠采样的代价适用区间" width="100%"></a><br><strong>过采样与欠采样的代价适用区间</strong><br><code>sampling_cost</code><br><sub><a href="https://nrc-publications.canada.ca/eng/view/accepted/?id=b5356640-4abf-4fb7-b55b-1ee4e7765a5b#page=23">pcf_nrc · Fig. 10</a></sub></td>
-<td width="50%" align="center" valign="top"><a href="cost_interval.png"><img src="cost_interval.png" alt="单一分类器代价的条件抽样区间" width="100%"></a><br><strong>单一分类器代价的条件抽样区间</strong><br><code>cost_interval</code><br><sub><a href="https://nrc-publications.canada.ca/eng/view/accepted/?id=b5356640-4abf-4fb7-b55b-1ee4e7765a5b#page=31">pcf_nrc · Fig. 16</a></sub></td>
 </tr>
 <tr>
+<td width="50%" align="center" valign="top"><a href="cost_interval.png"><img src="cost_interval.png" alt="单一分类器代价的条件抽样区间" width="100%"></a><br><strong>单一分类器代价的条件抽样区间</strong><br><code>cost_interval</code><br><sub><a href="https://nrc-publications.canada.ca/eng/view/accepted/?id=b5356640-4abf-4fb7-b55b-1ee4e7765a5b#page=31">pcf_nrc · Fig. 16</a></sub></td>
 <td width="50%" align="center" valign="top"><a href="cost_difference.png"><img src="cost_difference.png" alt="两个分类器的配对代价差与区间" width="100%"></a><br><strong>两个分类器的配对代价差与区间</strong><br><code>cost_difference</code><br><sub><a href="https://nrc-publications.canada.ca/eng/view/accepted/?id=b5356640-4abf-4fb7-b55b-1ee4e7765a5b#page=35">pcf_nrc · Figs. 19–20</a></sub></td>
-<td width="50%"></td>
 </tr>
 </table>
 
@@ -522,9 +530,53 @@ python skills/paperfig-skill/scripts/gallery.py out/demo --only minority_types
 </details>
 
 <details>
-<summary><strong>Detection and segmentation / 检测与分割 (21)</strong></summary>
+<summary><strong>Detection and segmentation / 检测与分割 (43)</strong></summary>
 
 <table width="100%">
+<tr>
+<td width="50%" align="center" valign="top"><a href="voxel_budget.png"><img src="voxel_budget.png" alt="训练量下降时的分割过拟合" width="100%"></a><br><strong>训练量下降时的分割过拟合</strong><br><code>voxel_budget</code><br><sub><a href="https://arxiv.org/pdf/2102.10365#page=4">voxelbias · Fig. 1</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="voxel_shift.png"><img src="voxel_shift.png" alt="二分类前景和背景的 logit 位移" width="100%"></a><br><strong>二分类前景和背景的 logit 位移</strong><br><code>voxel_shift</code><br><sub><a href="https://arxiv.org/pdf/2102.10365#page=5">voxelbias · Fig. 3</a></sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="organ_shift.png"><img src="organ_shift.png" alt="三类体素的联合 logit 位移" width="100%"></a><br><strong>三类体素的联合 logit 位移</strong><br><code>organ_shift</code><br><sub><a href="https://arxiv.org/pdf/2102.10365#page=5">voxelbias · Fig. 4</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="lesion_shift.png"><img src="lesion_shift.png" alt="四档训练量的病灶激活" width="100%"></a><br><strong>四档训练量的病灶激活</strong><br><code>lesion_shift</code><br><sub><a href="https://arxiv.org/pdf/2102.10365#page=6">voxelbias · Fig. 5</a></sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="voxel_methods.png"><img src="voxel_methods.png" alt="不同正则化下的双类激活网格" width="100%"></a><br><strong>不同正则化下的双类激活网格</strong><br><code>voxel_methods</code><br><sub><a href="https://arxiv.org/pdf/2102.10365#page=11">voxelbias · Fig. 7</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="organ_methods.png"><img src="organ_methods.png" alt="固定训练量的多类激活对照" width="100%"></a><br><strong>固定训练量的多类激活对照</strong><br><code>organ_methods</code><br><sub><a href="https://arxiv.org/pdf/2102.10365#page=11">voxelbias · Fig. 8</a></sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="voxel_delta.png"><img src="voxel_delta.png" alt="只给类均值偏移时的训练量比较" width="100%"></a><br><strong>只给类均值偏移时的训练量比较</strong><br><code>voxel_delta</code><br><sub><a href="https://arxiv.org/pdf/2102.10365#page=5">voxelbias · Fig. 3</a> · <a href="https://arxiv.org/pdf/2102.10365#page=5">voxelbias · Fig. 4</a> · <a href="https://arxiv.org/pdf/2102.10365#page=6">voxelbias · Fig. 5</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="voxel_focal.png"><img src="voxel_focal.png" alt="焦点交叉熵与 DSC 的真类分量" width="100%"></a><br><strong>焦点交叉熵与 DSC 的真类分量</strong><br><code>voxel_focal</code><br><sub><a href="https://arxiv.org/pdf/2102.10365#page=14">voxelbias · Fig. 9</a></sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="voxel_intensity.png"><img src="voxel_intensity.png" alt="各通道的条件强度直方图" width="100%"></a><br><strong>各通道的条件强度直方图</strong><br><code>voxel_intensity</code><br><sub><a href="https://arxiv.org/pdf/2102.10365#page=16">voxelbias · Fig. 10</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="voxel_counts.png"><img src="voxel_counts.png" alt="极端前景稀疏的像素计数" width="100%"></a><br><strong>极端前景稀疏的像素计数</strong><br><code>voxel_counts</code><br><sub><a href="https://arxiv.org/pdf/2102.10365#page=16">voxelbias · Fig. 11</a></sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="region_radar.png"><img src="region_radar.png" alt="按任务独立刻度的分割雷达图" width="100%"></a><br><strong>按任务独立刻度的分割雷达图</strong><br><code>region_radar</code><br><sub><a href="https://arxiv.org/pdf/2104.08717#page=3">regionsize · Fig. 1</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="region_penalties.png"><img src="region_penalties.png" alt="区域大小的四种偏置曲线" width="100%"></a><br><strong>区域大小的四种偏置曲线</strong><br><code>region_penalties</code><br><sub><a href="https://arxiv.org/pdf/2104.08717#page=10">regionsize · Fig. 2</a></sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="region_lambda.png"><img src="region_lambda.png" alt="分割复合损失的权重敏感性" width="100%"></a><br><strong>分割复合损失的权重敏感性</strong><br><code>region_lambda</code><br><sub><a href="https://arxiv.org/pdf/2104.08717#page=15">regionsize · Fig. 3</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="dsc_violin.png"><img src="dsc_violin.png" alt="配对病例的分割分数小提琴图" width="100%"></a><br><strong>配对病例的分割分数小提琴图</strong><br><code>dsc_violin</code><br><sub><a href="https://arxiv.org/pdf/2104.08717#page=16">regionsize · Fig. 4</a></sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="mask_overlay.png"><img src="mask_overlay.png" alt="同一图像的分割轮廓与区域对照" width="100%"></a><br><strong>同一图像的分割轮廓与区域对照</strong><br><code>mask_overlay</code><br><sub><a href="https://arxiv.org/pdf/2104.08717#page=17">regionsize · Fig. 5</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="region_temperature.png"><img src="region_temperature.png" alt="前景概率的温度锐化" width="100%"></a><br><strong>前景概率的温度锐化</strong><br><code>region_temperature</code><br><sub><a href="https://arxiv.org/pdf/2104.08717#page=29">regionsize · Fig. C.6</a></sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="mask_hits.png"><img src="mask_hits.png" alt="掩膜重叠与小目标漏检" width="100%"></a><br><strong>掩膜重叠与小目标漏检</strong><br><code>mask_hits</code><br><sub><a href="https://mauricioreyes.me/Publications/ReinkeNatureMethods2024.pdf#page=5">pitfalls · Fig. 3</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="mask_edges.png"><img src="mask_edges.png" alt="相同 Dice 下的边界差异" width="100%"></a><br><strong>相同 Dice 下的边界差异</strong><br><code>mask_edges</code><br><sub><a href="https://mauricioreyes.me/Publications/ReinkeNatureMethods2024.pdf#page=6">pitfalls · Fig. 4(a)</a></sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="mask_size.png"><img src="mask_size.png" alt="单像素改变的尺度效应" width="100%"></a><br><strong>单像素改变的尺度效应</strong><br><code>mask_size</code><br><sub><a href="https://mauricioreyes.me/Publications/ReinkeNatureMethods2024.pdf#page=14">pitfalls · Extended Data Fig. 1(a)</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="mask_artifact.png"><img src="mask_artifact.png" alt="离群标注与边界距离" width="100%"></a><br><strong>离群标注与边界距离</strong><br><code>mask_artifact</code><br><sub><a href="https://mauricioreyes.me/Publications/ReinkeNatureMethods2024.pdf#page=7">pitfalls · Fig. 5(c)</a></sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="empty_cases.png"><img src="empty_cases.png" alt="空参考或空预测的八种匹配情形" width="100%"></a><br><strong>空参考或空预测的八种匹配情形</strong><br><code>empty_cases</code><br><sub><a href="https://mauricioreyes.me/Publications/ReinkeNatureMethods2024.pdf#page=15">pitfalls · Extended Data Fig. 2(b)</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="ap_ties.png"><img src="ap_ties.png" alt="同分检测对平均精度的影响" width="100%"></a><br><strong>同分检测对平均精度的影响</strong><br><code>ap_ties</code><br><sub><a href="https://mauricioreyes.me/Publications/ReinkeNatureMethods2024.pdf#page=8">pitfalls · Fig. 6(a)</a></sub></td>
+</tr>
 <tr>
 <td width="50%" align="center" valign="top"><a href="object_centers.png"><img src="object_centers.png" alt="归一化实例中心密度" width="100%"></a><br><strong>归一化实例中心密度</strong><br><code>object_centers</code><br><sub><a href="https://arxiv.org/pdf/1908.03195#page=6">lvis · Fig. 5</a></sub></td>
 <td width="50%" align="center" valign="top"><a href="image_cardinality.png"><img src="image_cardinality.png" alt="单图标注类别数分布" width="100%"></a><br><strong>单图标注类别数分布</strong><br><code>image_cardinality</code><br><sub><a href="https://arxiv.org/pdf/1908.03195#page=7">lvis · Fig. 6(a)</a></sub></td>

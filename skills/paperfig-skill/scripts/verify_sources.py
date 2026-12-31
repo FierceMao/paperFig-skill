@@ -15,12 +15,19 @@ from paperfig.data import require
 from paperfig.style import unique_keys
 
 
-def classify(text: str, number: int) -> str:
-    """Separate caption-like punctuation from a bare figure mention."""
-    token = rf"\bfig(?:ures?|s)?\.?\s*{number}(?![0-9]|\.\d)"
-    if re.search(token + r"\s*[:.](?!\d)", text, flags=re.IGNORECASE):
-        return "caption_pattern"
-    return "mention_only" if re.search(token, text, flags=re.IGNORECASE) else "not_found"
+def classify(text: str, number: int, *, extended: bool = False, prefix: str = "") -> str:
+    """Distinguish captions from mentions and extended data from main figures."""
+    token = (
+        rf"\b(extended\s+data\s+)?fig(?:ures?|s)?\.?\s*{re.escape(prefix)}{number}(?![0-9]|\.\d)"
+    )
+    status = "not_found"
+    for match in re.finditer(token, text, flags=re.IGNORECASE):
+        if bool(match[1]) != extended:
+            continue
+        if re.match(r"\s*[:.|](?!\d)", text[match.end() :]):
+            return "caption_pattern"
+        status = "mention_only"
+    return status
 
 
 def pdf_text(path: Path, page: int) -> str:
@@ -108,7 +115,15 @@ def verify(atlas: dict, location: Path, keys: list[str] | None = None) -> dict:
                         except (OSError, subprocess.SubprocessError):
                             cache[page] = None
                     page_text = cache[page]
-                    status = "read_error" if page_text is None else classify(page_text, number)
+                    extended = style["sources"][0][1].startswith("Extended Data ")
+                    letter = re.search(r"Figs?\. ([A-Z]\.)\d+", style["sources"][0][1])
+                    status = (
+                        "read_error"
+                        if page_text is None
+                        else classify(
+                            page_text, number, extended=extended, prefix=letter[1] if letter else ""
+                        )
+                    )
                 entries.append(
                     {
                         "paper": key,
