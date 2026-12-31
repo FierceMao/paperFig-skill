@@ -2,17 +2,17 @@
   "theme": "paper",
   "palette": "ocean",
   "series": {
-    "PBLO": {
+    "Full": {
       "color": "#A13832",
       "marker": "D",
       "linestyle": "-"
     },
-    "PBLO(O)": {
+    "Variant A": {
       "color": "#235994",
       "marker": "o",
       "linestyle": "--"
     },
-    "PBLO(U)": {
+    "Variant B": {
       "color": "#007769",
       "marker": "s",
       "linestyle": ":"

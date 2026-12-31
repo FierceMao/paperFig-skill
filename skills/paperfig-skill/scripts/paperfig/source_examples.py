@@ -37,24 +37,8 @@ def demo_points(rng: np.random.Generator) -> dict:
         moons,
         "双月形训练集，原始 800 个多数类、100 个少数类，变体仅作布局示意",
     )
-    # Preserve a fixed original cloud across PBLO-style panels.
-    cloud = rng.normal([-0.48, 0], [0.57, 0.84], (225, 2))
-    minority = rng.normal([0.74, 0.15], [0.41, 0.68], (32, 2))
-    blocks = []
-    for j in range(9):
-        extra = rng.choice(minority, size=165 if j else 0) + rng.normal(
-            0, 0.05 + j * 0.016, (165 if j else 0, 2)
-        )
-        block = pd.DataFrame(np.vstack((cloud, minority, extra)), columns=["x", "y"])
-        block["role"] = (
-            ["majority"] * len(cloud) + ["minority"] * len(minority) + ["synthetic"] * len(extra)
-        )
-        blocks.append(
-            block.assign(method=f"Variant {j}" if j else "Raw", gmean=0.62 + 0.23 * rng.random())
-        )
-    points = pd.concat(blocks, ignore_index=True)
-    result["pblo_density"] = (points, "模拟训练平面及示例 G-mean，各变体不对应实际算法")
-    result["pblo_marginal"] = (points.drop(columns="gmean"), "同一模拟坐标系，不含分类器结果")
+    # Preserve the published PCG64 stream offset for the independent difficulty scenes.
+    rng.bit_generator.advance(3897)
     # A moderate imbalance keeps both retained classes visible after equalizing.
     spiral, role = make_moons(n_samples=(435, 285), noise=0.29, random_state=236)
     raw = pd.DataFrame(spiral * 12, columns=["x", "y"]).assign(
@@ -91,7 +75,6 @@ def demo_benchmarks(rng: np.random.Generator) -> dict:
         for i, m in enumerate(methods)
     ]
     values = pd.DataFrame(rows, columns=["dataset", "method", "value"])
-    result["pblo_significance"] = (values, "20 个模拟数据集和 20 个方法，G-mean 为 0 至 1 的比例")
     result["pairwise"] = (
         values[values.method.isin(methods[-13:])],
         "20 个模拟测试集，MLP，配对 G-mean",
@@ -111,28 +94,8 @@ def demo_benchmarks(rng: np.random.Generator) -> dict:
         pd.DataFrame(rows, columns=["dataset", "method", "classifier", "metric", "value"]),
         "每种分类器和方法在每个模拟测试集上各提供一项交叉验证汇总",
     )
-    rows = []
-    for i, ds in enumerate(DATASETS):
-        for metric, base, slope in [
-            ("AUC", 0.913, -0.001),
-            ("G-mean", 0.827, 0.00025),
-            ("F1", 0.65, -0.005),
-        ]:
-            level = base + rng.normal(0, {"AUC": 0.065, "G-mean": 0.11, "F1": 0.22}[metric])
-            for t in (1, 3, 5, 10):
-                change = 0.009 if t == 3 and metric == "G-mean" else 0
-                rows.append(
-                    (
-                        ds,
-                        t,
-                        metric,
-                        np.clip(level + t * slope + change + rng.normal(0, 0.006), 0, 1),
-                    )
-                )
-    result["pblo_sensitivity"] = (
-        pd.DataFrame(rows, columns=["dataset", "target_ir", "metric", "value"]),
-        "20 个模拟测试集，按数据集配对，目标不平衡率为 1、3、5 和 10",
-    )
+    # Keep the cost and runtime examples identical to their published seed-173 CSVs.
+    rng.bit_generator.advance(313)
     rows = []
     for j, name in enumerate(methods[-7:]):
         for i, ds in enumerate(DATASETS):

@@ -58,7 +58,6 @@ def render(
     """Validate a table and isolate the caller's figures and Matplotlib settings."""
     require(kind in PLOTS, f"Unknown figure type: {kind}")
     if kind not in (
-        "pblo_significance",
         "pairwise",
         "climb_runtime",
         "diversity",

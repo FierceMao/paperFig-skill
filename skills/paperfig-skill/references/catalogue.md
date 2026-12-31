@@ -1,6 +1,6 @@
 # 从实验问题选图
 
-235 种画法，27 个可交叉筛选的方向，97 篇公开来源。本地稿不计入公开论文。研讨会、改编和原图对照分别标注。公开来源包括通用统计方法论文。
+231 种画法，27 个可交叉筛选的方向，97 篇公开来源。研讨会、改编和原图对照分别标注。公开来源包括通用统计方法论文。
 
 先按问题找模板，再在技能根目录运行 `python scripts/gallery.py --describe 图型` 查看版本、计算、近似和限制。用 `python scripts/gallery.py out/sample --only 图型` 查看模拟 CSV 和绘图示例。方括号表示可选字段。页码按核对的 PDF 版本从 1 起计，链接可能指向出版页。不同协议不能直接比较。
 
@@ -32,8 +32,8 @@
 - **类增量学习**：`incremental`、`replay_gradients`、`exemplar_sweep`、`lws_weights`、`task_gradients`
 - **联邦学习**：`grab_trace`、`grab_matrix`、`grab_clients`、`grab_prior`、`grab_scope`、`grab_class`、`grab_suffix`、`grab_target`、`grab_pid`、`grab_sweep`、`fal_selectors`、`fal_groups`、`fal_clients`、`fal_benchmark`、`fal_optimizer`、`fal_population`、`federated_mix`、`client_counts`、`aggregate_accuracy`
 - **训练与计算预算**：`fal_optimizer`、`fal_population`、`voxel_budget`、`region_lambda`、`climb_fone_time`、`climb_bac_time`、`window_fone`、`series_runtime`、`mask_budget`、`cost_tradeoff`、`climb_runtime`、`phase_error`、`smote_tree`、`mesa_budget`、`group_penalty`、`group_adjustment`、`pu_f1`、`query_accuracy`、`query_yield`、`overlap_auc`、`diffusion_weight`、`guidance_curve`、`fid_progress`、`rbu_sweep`、`budget_prior`、`exemplar_sweep`、`learning`、`budget`
-- **跨数据集统计**：`fal_benchmark`、`region_radar`、`dsc_violin`、`mc_clean_counts`、`mc_noisy_counts`、`simple_fone`、`simple_mcc`、`simple_sweep`、`climb_inventory`、`climb_robust`、`rb_radar`、`rb_energy`、`pa_correlation`、`series_leaders`、`series_ranks`、`series_groups`、`vus_pair`、`rank_entropy`、`pblo_significance`、`chre_box`、`pairwise`、`win_matrix`、`win_stack`、`posthoc_pair`、`nb_outcomes`、`type_ranks`、`ablation`、`rankmap`、`cd`、`holm`
-- **采样与类重叠**：`voxel_intensity`、`mc_orbits`、`mc_binary`、`mc_decomposition`、`mc_comparison`、`mc_clean_counts`、`mc_noise`、`mc_noisy_counts`、`simple_shapes`、`simple_fone`、`simple_mcc`、`simple_sweep`、`phoneme_diversity`、`absolute_distance`、`rb_radar`、`rb_energy`、`rb_spheres`、`rb_regions`、`rb_methods`、`pblo_density`、`pblo_marginal`、`pblo_sensitivity`、`rbu_field`、`difficulty`、`chre_samples`、`diversity`、`minority_field`、`smote_tree`、`smote_recall`、`sampler_panels`、`am_risk`、`hardness_bins`、`overlap_auc`、`minority_types`、`rbu_sweep`、`nb_outcomes`、`type_ranks`、`budget_prior`、`sampling_cost`、`stage_balance`、`samples`、`boundary`、`marginal`、`overlap`、`sensitivity`
+- **跨数据集统计**：`fal_benchmark`、`region_radar`、`dsc_violin`、`mc_clean_counts`、`mc_noisy_counts`、`simple_fone`、`simple_mcc`、`simple_sweep`、`climb_inventory`、`climb_robust`、`rb_radar`、`rb_energy`、`pa_correlation`、`series_leaders`、`series_ranks`、`series_groups`、`vus_pair`、`rank_entropy`、`chre_box`、`pairwise`、`win_matrix`、`win_stack`、`posthoc_pair`、`nb_outcomes`、`type_ranks`、`ablation`、`rankmap`、`cd`、`holm`
+- **采样与类重叠**：`voxel_intensity`、`mc_orbits`、`mc_binary`、`mc_decomposition`、`mc_comparison`、`mc_clean_counts`、`mc_noise`、`mc_noisy_counts`、`simple_shapes`、`simple_fone`、`simple_mcc`、`simple_sweep`、`phoneme_diversity`、`absolute_distance`、`rb_radar`、`rb_energy`、`rb_spheres`、`rb_regions`、`rb_methods`、`rbu_field`、`difficulty`、`chre_samples`、`diversity`、`minority_field`、`smote_tree`、`smote_recall`、`sampler_panels`、`am_risk`、`hardness_bins`、`overlap_auc`、`minority_types`、`rbu_sweep`、`nb_outcomes`、`type_ranks`、`budget_prior`、`sampling_cost`、`stage_balance`、`samples`、`boundary`、`marginal`、`overlap`、`sensitivity`
 - **长尾多分类**：`grab_trace`、`grab_matrix`、`grab_clients`、`grab_prior`、`grab_scope`、`grab_class`、`grab_suffix`、`grab_target`、`grab_pid`、`grab_sweep`、`fal_groups`、`organ_shift`、`voxel_counts`、`mc_decomposition`、`mc_affected`、`climb_inventory`、`instance_ranks`、`image_tail`、`instance_thresholds`、`ap_windows`、`weight_gradients`、`logit_balance`、`effective_n`、`phase_error`、`weight_norm`、`class_confusion`、`lt_grid`、`lt_average`、`expert_usage`、`class_mass`、`class_accuracy`、`incremental`、`head_sampler`、`graph_margin`、`ood_errors`、`ood_adapt`、`aggregate_accuracy`、`query_tail`、`replay_gradients`、`fid_gain`、`fid_by_class`、`exemplar_sweep`、`lws_weights`、`tail`、`shot`
 - **长尾生成模型**：`generated_mix`、`diffusion_field`、`fid_gain`、`diffusion_weight`、`guidance_curve`、`fid_by_class`、`fid_progress`
 - **集成与专家模型**：`climb_robust`、`climb_fone_time`、`climb_bac_time`、`pairwise`、`cost_tradeoff`、`win_matrix`、`climb_runtime`、`expert_usage`、`win_stack`、`kappa_plane`、`mesa_budget`、`hardness_bins`、`overlap_auc`、`budget`
@@ -104,7 +104,6 @@
 | `nnpu` | [Positive-Unlabeled Learning with Non-Negative Risk Estimator](https://proceedings.neurips.cc/paper/2017/file/7cce53cf90577442771720a370c3c723-Paper.pdf)<br>Kiryo et al. · NeurIPS 2017 | `pu_risk` | 无 |
 | `noda` | [Long-Tailed Out-of-Distribution Detection via Normalized Outlier Distribution Adaptation](https://proceedings.neurips.cc/paper_files/paper/2024/file/ee657707107aa886da19ef6c4b311975-Paper-Conference.pdf)<br>Miao et al. · NeurIPS 2024 | `ood_adapt` | 无 |
 | `oltr` | [Large-Scale Long-Tailed Recognition in an Open World](https://arxiv.org/pdf/1904.05160)<br>Liu et al. · CVPR 2019 | `open_gain` | 无 |
-| `pblo` | PBLO · 研究者提供的实验图与绘图记录<br>PBLO · 本地研究稿 | `pblo_density`、`pblo_marginal`、`pblo_significance`、`pblo_sensitivity` | 无 |
 | `pcf_nrc` | [Cost Curves: An Improved Method for Visualizing Classifier Performance](https://nrc-publications.canada.ca/eng/view/accepted/?id=b5356640-4abf-4fb7-b55b-1ee4e7765a5b)<br>Drummond & Holte · Machine Learning 2006 | `roc_envelope`、`sampling_cost`、`cost_interval`、`cost_difference` | 无 |
 | `pda` | [Causal Intervention for Leveraging Popularity Bias in Recommendation](https://hexiangnan.github.io/papers/sigir21-PDA.pdf)<br>Zhang et al. · SIGIR 2021 | `item_drift`、`recommendation_rate` | 无 |
 | `pitfalls` | [Understanding metric-related pitfalls in image analysis validation](https://mauricioreyes.me/Publications/ReinkeNatureMethods2024.pdf)<br>Reinke et al. · Nature Methods 2024 | `mask_hits`、`mask_edges`、`mask_size`、`mask_artifact`、`rare_matrix`、`ece_size`、`patient_means`、`patient_dots`、`empty_cases`、`ap_ties`、`grade_cost` | 无 |
@@ -262,8 +261,6 @@
 | 种子附近的多数类移动后，作用半径与新增点覆盖如何变化？<br>`rb_spheres` | 正式论文对照<br>[Koziarski et al. · Machine Learning 2021 · Fig. 4 · PDF p. 8](https://arxiv.org/pdf/2105.04009#page=8) | `energy id role x y radius` |
 | 作用半径不变时，按少数类势高低限定候选点会改变哪些填充区域？<br>`rb_regions` | 正式论文对照<br>[Koziarski et al. · Machine Learning 2021 · Fig. 5 · PDF p. 8](https://arxiv.org/pdf/2105.04009#page=8) | `region id role x y radius` |
 | 插值、局部势引导与联合清洗各自在少数簇之间留下哪些合成点？<br>`rb_methods` | 正式论文对照<br>[Koziarski et al. · Machine Learning 2021 · Fig. 7 · PDF p. 9](https://arxiv.org/pdf/2105.04009#page=9) | `method id role x y` |
-| 合成点落在原少数类附近，还是扩展到两类交界？<br>`pblo_density` | 本地稿件<br>PBLO · Fig. 4 · PDF p. 11 | `method role x y [gmean]` |
-| 哪些差异只沿某个投影方向出现？<br>`pblo_marginal` | 本地稿件<br>PBLO · Fig. 6 · PDF p. 17 | `method role x y` |
 | 不同核宽度下，哪些多数类样本会被优先删除？<br>`rbu_field` | 正式论文对照<br>[Koziarski · Pattern Recognition 2020 · Fig. 3 · PDF p. 6](https://arxiv.org/pdf/1906.00452#page=6) | `id role x y` |
 | 全局类别比例相近时，局部邻域有多难？<br>`difficulty` | 正式论文对照<br>[Koziarski · Pattern Recognition 2021 · Fig. 4 · PDF p. 7](https://arxiv.org/pdf/2104.08548#page=7) | `scenario id role x y` |
 | 哪些原始点保留下来，哪些是新生成的？<br>`chre_samples` | 正式论文对照<br>[Zhao et al. · Pattern Recognition 2025 · Fig. 4 · PDF p. 8](https://doi.org/10.1016/j.patcog.2025.111553) | `method role x y` |
@@ -292,7 +289,6 @@
 | 换成同时考虑混淆矩阵四个单元的 MCC，哪些方法仍排在前面？<br>`simple_mcc` | 正式论文对照<br>[Kachan et al. · KDD 2025 · Figs. 9–10 · PDF p. 14](https://arxiv.org/pdf/2503.03418#page=14) | `dataset method metric value` |
 | 一套基准究竟覆盖哪些样本规模、特征维度、偏斜程度和任务类型？<br>`climb_inventory` | 正式论文对照<br>[Liu et al. · NeurIPS · Datasets and Benchmarks 2025 · Fig. 2 · PDF p. 4](https://proceedings.neurips.cc/paper_files/paper/2025/file/45ee52e746c65e5e60205bedf2d18386-Paper-Datasets_and_Benchmarks_Track.pdf#page=4) | `dataset samples features ir target` |
 | 方法在召回、特异度和综合指标上的排名如何随分类器变化？<br>`rb_radar` | 正式论文对照<br>[Koziarski et al. · Machine Learning 2021 · Fig. 8 · PDF p. 17](https://arxiv.org/pdf/2105.04009#page=17) | `dataset fold classifier method metric value` |
-| 整体排序和相对指定方法的比较是否一致？<br>`pblo_significance` | 本地稿件<br>PBLO · Fig. 5(a,b) · PDF p. 16 | `dataset method value` |
 | 改善跨越了多少种数据集和分类器？<br>`chre_box` | 正式论文对照<br>[Zhao et al. · Pattern Recognition 2025 · Fig. 5 · PDF p. 12](https://doi.org/10.1016/j.patcog.2025.111553) | `dataset classifier method metric value` |
 | 哪些数据集上目标方法落后，差距有多大？<br>`pairwise` | 正式论文对照<br>[Zhao et al. · Pattern Recognition 2027 · Fig. 3 · PDF p. 7](https://doi.org/10.1016/j.patcog.2026.115232) | `dataset method value` |
 | 哪一类方法在更多数据集上严格胜过另一类？<br>`win_matrix` | 正式论文对照<br>[Liu et al. · NeurIPS · Datasets and Benchmarks 2025 · Fig. 5 · PDF p. 17](https://proceedings.neurips.cc/paper_files/paper/2025/file/45ee52e746c65e5e60205bedf2d18386-Paper-Datasets_and_Benchmarks_Track.pdf#page=17) | `dataset method family auprc` |
@@ -320,7 +316,6 @@
 |---|---|---|
 | 相对同一邻居数的 SMOTE，改变最大团大小会如何影响验证 F1？<br>`simple_sweep` | 正式论文对照<br>[Kachan et al. · KDD 2025 · Fig. 6 · PDF p. 10](https://arxiv.org/pdf/2503.03418#page=10)<br>[Kachan et al. · KDD 2025 · Fig. 7 · PDF p. 11](https://arxiv.org/pdf/2503.03418#page=11) | `dataset k p f1 smote_f1` |
 | 清洗能量提高时，哪类分类器的召回和特异度发生相反变化？<br>`rb_energy` | 正式论文对照<br>[Koziarski et al. · Machine Learning 2021 · Fig. 9 · PDF p. 25](https://arxiv.org/pdf/2105.04009#page=25) | `dataset fold classifier energy metric value` |
-| 目标不平衡率改变，三项指标分别变动多少？<br>`pblo_sensitivity` | 本地稿件<br>PBLO · Fig. 7 · PDF p. 18 | `dataset target_ir metric value` |
 | 去掉一个模块后，哪些数据集表现更好或更差？<br>`ablation` | 通用改编<br>[Ahmad et al. · NeurIPS 2025 · Fig. 4](https://proceedings.neurips.cc/paper_files/paper/2025/file/e715ad3d527e246af3ab286c3f3d367c-Paper-Conference.pdf) | `dataset method metric value` |
 | 不同目标比例下，性能相对基准变化多少？<br>`sensitivity` | 通用改编<br>[Cui et al. · CVPR 2019 · Fig. 5](https://arxiv.org/pdf/1901.05555)<br>[Avela & Ilmonen · JMLR 2026 · Fig. 2](https://jmlr.org/papers/volume27/24-0428/24-0428.pdf) | `unit series x value` |
 

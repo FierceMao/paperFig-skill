@@ -52,7 +52,7 @@ python -B scripts/verify_sources.py local.json --paper mltext fedlc --output che
 python -B scripts/verify_sources.py papers --output public.json
 ```
 
-- 默认只查公开论文的直接对照，包含研讨会；不查通用改编。指定 `--paper pblo` 才会检查私稿。报告不含本机路径或正文，不写入私稿指纹，不覆盖已有文件。
+- 默认只查公开论文的直接对照，包含研讨会；不查通用改编。公开图册不收录私稿。若自行在本地扩展，须用 `--paper` 显式指定其编号才会检查私稿。报告不含本机路径或正文，不写入私稿指纹，不覆盖已有文件。
 - 图号用 `Fig. 2`、`Fig. 1(a,b)` 或 `Figs. 2–3`。跨页时明确登记 `"page": 2, "figure_pages": {"2": 2, "3": 8}`，逐号填写。未指定时，多图共用同一物理页。页码从 1 开始，版本可能带有额外封面。一个子图编号不代表其所有分面已经核过。
 - `caption_pattern` 表示目标页检测到图号及冒号或句点，可能误中正文；`mention_only` 只有图号；`not_found` 无可匹配文字；`missing_pdf`、`read_error` 表示文件缺失或读页失败。全部命中图注格式时退出码 0，有待复核项为 1，参数或依赖错误为 2。扫描件、图注未加标点和多栏排版可能漏检。
 - 对照原题名与版本，核实每一页的图像、标签和方法。用公开 PDF 的 SHA-256 比对是否仍为同一文件；同号图可出现在完全不同的论文中。切勿凭该工具宣称已核对配色、实验或结论。例：[Huang 等，图 2](https://aclanthology.org/2021.emnlp-main.643.pdf#page=2) 与[图 3](https://aclanthology.org/2021.emnlp-main.643.pdf#page=8) 的频数轴、热图着色变换均不同。

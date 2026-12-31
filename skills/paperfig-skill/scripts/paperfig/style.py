@@ -284,8 +284,6 @@ def resolve(
                     if palette is not None or "color" not in local.get(group, {}).get(label, {}):
                         cleaned[label].pop("color", None)
                 merged[group] = cleaned
-    if chosen == "paper" and kind == "pblo_sensitivity":
-        defaults["font_size"] = 10
     if scheme == "source":
         defaults.update(ink="#171717", muted="#777777", grid_color="#d9d9d9")
     if scheme == "mono":

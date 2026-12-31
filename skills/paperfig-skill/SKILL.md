@@ -1,6 +1,6 @@
 ---
 name: paperfig-skill
-description: "为不平衡学习、PBLO、过采样、代价敏感与集成、长尾识别、目标检测、图像分割、图学习、小析取项、主动学习、联邦与子群、多标签、回归、漂移、时序异常事件及分布外检测选择并绘制有论文出处的实验图。按研究问题检索原图与统计逻辑，生成可筛选的离线图册，用 CSV 绘制可编辑图、切换配色与版式、核对分组和误差。Use for literature-grounded experiment figures, event detection metrics, paper figure curation and Matplotlib styling; not manuscript writing or full model reproduction."
+description: "为不平衡学习、过采样、代价敏感与集成、长尾识别、目标检测、图像分割、图学习、小析取项、主动学习、联邦与子群、多标签、回归、漂移、时序异常事件及分布外检测选择并绘制有论文出处的实验图。按研究问题检索原图与统计逻辑，生成可筛选的离线图册，用 CSV 绘制可编辑图、切换配色与版式、核对分组和误差。Use for literature-grounded experiment figures, event detection metrics, paper figure curation and Matplotlib styling; not manuscript writing or full model reproduction."
 ---
 
 # PaperFig
@@ -9,9 +9,9 @@ description: "为不平衡学习、PBLO、过采样、代价敏感与集成、�
 
 ## 按任务使用
 
-- **选图**。先用 scripts/gallery.py --list --query 关键词 做全文检索，按论文编号精确筛选用 --list --paper 编号。或查 [选图目录](references/catalogue.md)，再用 --describe 图型 获取原始图号、版本、字段、计算、约定与风险。完整机器索引见 [atlas.json](references/atlas.json)。优先给一张主图和必要的互补图，说明比常见画法多看到了什么、不能推断什么。区分 source（期刊或会议原图对照）、workshop（研讨会补充）、manuscript（本地稿件）和 adapted（通用改编）。原图对照不保证像素一致，稿件与通用模板不可当作外部验证。引文给原论文链接、发表场合、年份和图号。
+- **选图**。先用 scripts/gallery.py --list --query 关键词 做全文检索，按论文编号精确筛选用 --list --paper 编号。或查 [选图目录](references/catalogue.md)，再用 --describe 图型 获取原始图号、版本、字段、计算、约定与风险。完整机器索引见 [atlas.json](references/atlas.json)。优先给一张主图和必要的互补图，说明比常见画法多看到了什么、不能推断什么。区分 source（期刊或会议原图对照）、workshop（研讨会补充）和 adapted（通用改编）。原图对照不保证像素一致，通用模板不可当作外部验证。引文给原论文链接、发表场合、年份和图号。
 - **收集新样式**。遵循 [收集与扩展规则](references/collect.md)。用户给定论文、期刊、会议或年份时以其范围为准。检索时打开原始来源查看图注和图像，不能凭标题、图片搜索或模型记忆认定某篇论文使用了某种画法。持有对应版本 PDF 时用 scripts/verify_sources.py 检查每个图号的物理页，再逐图对照正文、图注、色值与坐标变换。文字命中不是视觉核验。
-- **做图册**。用 scripts/gallery.py 生成离线目录，打开 index.html。用 --only 选择图型，--domain 指定方向，--mode source 排除研讨会、本地稿和改编。只收录模拟样例。正文和补充材料要区分，来源链接需要联网。不要把用户的稿件数值、路径或论文截图放进公共图册。生成中断时，先核对原指令、清单和目标目录，使用原参数加 --resume 续画；校验失败换新目录，不自动覆盖成品。
+- **做图册**。用 scripts/gallery.py 生成离线目录，打开 index.html。用 --only 选择图型，--domain 指定方向，--mode source 排除研讨会和改编。只收录模拟样例。正文和补充材料要区分，来源链接需要联网。不要把用户的稿件数值、路径或论文截图放进公共图册。生成中断时，先核对原指令、清单和目标目录，使用原参数加 --resume 续画；校验失败换新目录，不自动覆盖成品。
 - **画正式图**。查 [字段与统计口径](references/guide.md)，检查原始表头、数据单位、划分及主张。保留原表，另存规范化 CSV 并记录转换。用 scripts/figures.py 绘制。没有所需数据时列出缺项和最小字段示例，不能造点、补齐基线或倒推每折结果。确实只需示意时开启 --demo。
 - **重绘作者结果**。仅在有相应版本的数据时使用专用转换器。RBU 见[可执行核验示例](references/guide.md#近邻采样与训练预算)，可用 scripts/prepare_rbu.py 从作者 CSV 准备图 4、5，另有原论文 PDF 时才生成图 6 和系数对照。不要把整份数据的事后描述送回建模。
 - **表格不平衡**。按[输入与证据等级](references/tabular.md)选择 CLIMB、RB-CCR、Simplicial SMOTE、SMOTE 距离实验或 MC-CCR。分开处理原始折记录、印刷值、读图坐标和模拟。复刻原图横线不能替代对自有数据重做检验；先确认硬预测 AUC、比值平均次序和训练标签噪声的分母。
@@ -44,9 +44,9 @@ description: "为不平衡学习、PBLO、过采样、代价敏感与集成、�
 ```powershell
 py -3.10 -B scripts/gallery.py --list --query "过采样"
 py -3.10 -B scripts/gallery.py --list --paper galaxy --mode source
-py -3.10 -B scripts/gallery.py --describe pblo_density
-py -3.10 -B scripts/gallery.py D:/work/figure-gallery --only pblo_density boundary paired_roc_pr
-py -3.10 -B scripts/figures.py ablation D:/work/ablation.csv D:/work/fig-ablation --reference PBLO --context "18 个数据集，每个值为同一评估协议下的测试集均值，指标以比例输入"
+py -3.10 -B scripts/gallery.py --describe chre_samples
+py -3.10 -B scripts/gallery.py D:/work/figure-gallery --only chre_samples boundary paired_roc_pr
+py -3.10 -B scripts/figures.py ablation D:/work/ablation.csv D:/work/fig-ablation --reference Full --context "18 个数据集，每个值为同一评估协议下的测试集均值，指标以比例输入"
 py -3.10 -B scripts/figures.py pr D:/work/scores.csv D:/work/fig-pr --context "外部测试集，标签 1 表示少数类，得分为正类概率"
 ```
 

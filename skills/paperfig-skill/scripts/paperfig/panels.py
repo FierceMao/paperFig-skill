@@ -89,7 +89,7 @@ def legend(ax: plt.Axes, **options) -> None:
 
 
 def limits(values: Iterable[float]) -> tuple[float, float]:
-    """Compute the PBLO shared extent with a lower bound on padding."""
+    """Compute the shared plotting extent with a lower bound on padding."""
     a, b = float(np.min(values)), float(np.max(values))
     pad = max(0.2, (b - a) * 0.08)
     return a - pad, b + pad

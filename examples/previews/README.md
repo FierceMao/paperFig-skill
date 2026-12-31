@@ -2,7 +2,7 @@
 
 [English](../../README.md) · [简体中文](../../README.zh-CN.md)
 
-**235 DEMOs.** All values are synthetic. Choose a question, open the preview at full size, then use its ID to generate a local CSV, caption and editable figure.
+**231 DEMOs.** All values are synthetic. Choose a question, open the preview at full size, then use its ID to generate a local CSV, caption and editable figure.
 
 所有预览使用模拟数据，不能当作论文结果。点击图片放大，点击出处核对原文。将命令中的图型编号换成任一缩略图下的编号。在仓库根目录运行：
 
@@ -14,7 +14,7 @@ python skills/paperfig-skill/scripts/gallery.py out/demo --only minority_types
 [Catalogue / 图号与字段](../../skills/paperfig-skill/references/catalogue.md) · [Input guide / 数据口径](../../skills/paperfig-skill/references/guide.md)
 
 <details open>
-<summary><strong>Sampling and overlap / 采样与重叠 (29)</strong></summary>
+<summary><strong>Sampling and overlap / 采样与重叠 (27)</strong></summary>
 
 <table width="100%">
 <tr>
@@ -36,10 +36,6 @@ python skills/paperfig-skill/scripts/gallery.py out/demo --only minority_types
 <tr>
 <td width="50%" align="center" valign="top"><a href="rb_regions.png"><img src="rb_regions.png" alt="低、等、高势区域采样" width="100%"></a><br><strong>低、等、高势区域采样</strong><br><code>rb_regions</code><br><sub><a href="https://arxiv.org/pdf/2105.04009#page=8">rbccr · Fig. 5</a></sub></td>
 <td width="50%" align="center" valign="top"><a href="rb_methods.png"><img src="rb_methods.png" alt="分离少数簇上的六种采样点云" width="100%"></a><br><strong>分离少数簇上的六种采样点云</strong><br><code>rb_methods</code><br><sub><a href="https://arxiv.org/pdf/2105.04009#page=9">rbccr · Fig. 7</a></sub></td>
-</tr>
-<tr>
-<td width="50%" align="center" valign="top"><a href="pblo_density.png"><img src="pblo_density.png" alt="PBLO 采样与局部密度" width="100%"></a><br><strong>PBLO 采样与局部密度</strong><br><code>pblo_density</code><br><sub>Local layout / 本地模板</sub></td>
-<td width="50%" align="center" valign="top"><a href="pblo_marginal.png"><img src="pblo_marginal.png" alt="PBLO 二维密度与边缘分布" width="100%"></a><br><strong>PBLO 二维密度与边缘分布</strong><br><code>pblo_marginal</code><br><sub>Local layout / 本地模板</sub></td>
 </tr>
 <tr>
 <td width="50%" align="center" valign="top"><a href="rbu_field.png"><img src="rbu_field.png" alt="径向欠采样与势场更新" width="100%"></a><br><strong>径向欠采样与势场更新</strong><br><code>rbu_field</code><br><sub><a href="https://arxiv.org/pdf/1906.00452#page=6">rbu · Fig. 3</a></sub></td>
@@ -82,7 +78,7 @@ python skills/paperfig-skill/scripts/gallery.py out/demo --only minority_types
 </details>
 
 <details>
-<summary><strong>Across datasets / 跨数据集比较 (16)</strong></summary>
+<summary><strong>Across datasets / 跨数据集比较 (15)</strong></summary>
 
 <table width="100%">
 <tr>
@@ -98,31 +94,31 @@ python skills/paperfig-skill/scripts/gallery.py out/demo --only minority_types
 <td width="50%" align="center" valign="top"><a href="rb_radar.png"><img src="rb_radar.png" alt="按分类器分面的六指标平均秩" width="100%"></a><br><strong>按分类器分面的六指标平均秩</strong><br><code>rb_radar</code><br><sub><a href="https://arxiv.org/pdf/2105.04009#page=17">rbccr · Fig. 8</a></sub></td>
 </tr>
 <tr>
-<td width="50%" align="center" valign="top"><a href="pblo_significance.png"><img src="pblo_significance.png" alt="PBLO 平均秩与 Holm 联图" width="100%"></a><br><strong>PBLO 平均秩与 Holm 联图</strong><br><code>pblo_significance</code><br><sub>Local layout / 本地模板</sub></td>
 <td width="50%" align="center" valign="top"><a href="chre_box.png"><img src="chre_box.png" alt="多分类器跨数据集箱线图" width="100%"></a><br><strong>多分类器跨数据集箱线图</strong><br><code>chre_box</code><br><sub><a href="https://doi.org/10.1016/j.patcog.2025.111553">chre · Fig. 5</a></sub></td>
-</tr>
-<tr>
 <td width="50%" align="center" valign="top"><a href="pairwise.png"><img src="pairwise.png" alt="逐数据集配对胜平负散点" width="100%"></a><br><strong>逐数据集配对胜平负散点</strong><br><code>pairwise</code><br><sub><a href="https://doi.org/10.1016/j.patcog.2026.115232">kcue · Fig. 3</a></sub></td>
+</tr>
+<tr>
 <td width="50%" align="center" valign="top"><a href="win_matrix.png"><img src="win_matrix.png" alt="方法族分组的严格胜率矩阵" width="100%"></a><br><strong>方法族分组的严格胜率矩阵</strong><br><code>win_matrix</code><br><sub><a href="https://proceedings.neurips.cc/paper_files/paper/2025/file/45ee52e746c65e5e60205bedf2d18386-Paper-Datasets_and_Benchmarks_Track.pdf#page=17">climb · Fig. 5</a></sub></td>
-</tr>
-<tr>
 <td width="50%" align="center" valign="top"><a href="win_stack.png"><img src="win_stack.png" alt="多分类器胜平负堆叠图" width="100%"></a><br><strong>多分类器胜平负堆叠图</strong><br><code>win_stack</code><br><sub><a href="https://doi.org/10.1016/j.neucom.2026.133891">disj · Fig. 6</a></sub></td>
+</tr>
+<tr>
 <td width="50%" align="center" valign="top"><a href="posthoc_pair.png"><img src="posthoc_pair.png" alt="两种检验族的临界差联图" width="100%"></a><br><strong>两种检验族的临界差联图</strong><br><code>posthoc_pair</code><br><sub><a href="https://www.jmlr.org/papers/volume7/demsar06a/demsar06a.pdf#page=16">dem · Fig. 1(a,b)</a></sub></td>
-</tr>
-<tr>
 <td width="50%" align="center" valign="top"><a href="nb_outcomes.png"><img src="nb_outcomes.png" alt="固定分类器下的逐指标胜平负" width="100%"></a><br><strong>固定分类器下的逐指标胜平负</strong><br><code>nb_outcomes</code><br><sub><a href="https://arxiv.org/pdf/1906.00452#page=10">rbu · Fig. 5</a></sub></td>
-<td width="50%" align="center" valign="top"><a href="rankmap.png"><img src="rankmap.png" alt="各数据集上的方法排名" width="100%"></a><br><strong>各数据集上的方法排名</strong><br><code>rankmap</code><br><sub><a href="https://www.jmlr.org/papers/volume7/demsar06a/demsar06a.pdf">dem · §3.2.2, Fig. 1</a> · <a href="https://www.jmlr.org/papers/volume16/pourhabib15a/pourhabib15a.pdf">adg · Fig. 2</a></sub></td>
 </tr>
 <tr>
+<td width="50%" align="center" valign="top"><a href="rankmap.png"><img src="rankmap.png" alt="各数据集上的方法排名" width="100%"></a><br><strong>各数据集上的方法排名</strong><br><code>rankmap</code><br><sub><a href="https://www.jmlr.org/papers/volume7/demsar06a/demsar06a.pdf">dem · §3.2.2, Fig. 1</a> · <a href="https://www.jmlr.org/papers/volume16/pourhabib15a/pourhabib15a.pdf">adg · Fig. 2</a></sub></td>
 <td width="50%" align="center" valign="top"><a href="cd.png"><img src="cd.png" alt="平均秩与 Nemenyi 临界差" width="100%"></a><br><strong>平均秩与 Nemenyi 临界差</strong><br><code>cd</code><br><sub><a href="https://www.jmlr.org/papers/volume7/demsar06a/demsar06a.pdf">dem · Fig. 1(a), §3.2.4</a></sub></td>
+</tr>
+<tr>
 <td width="50%" align="center" valign="top"><a href="holm.png"><img src="holm.png" alt="相对固定对照的秩差与 Holm 校正" width="100%"></a><br><strong>相对固定对照的秩差与 Holm 校正</strong><br><code>holm</code><br><sub><a href="https://www.jmlr.org/papers/volume7/demsar06a/demsar06a.pdf">dem · §3.2.2, Fig. 1(b)</a></sub></td>
+<td width="50%"></td>
 </tr>
 </table>
 
 </details>
 
 <details>
-<summary><strong>Ablations / 消融与参数 (5)</strong></summary>
+<summary><strong>Ablations / 消融与参数 (4)</strong></summary>
 
 <table width="100%">
 <tr>
@@ -130,12 +126,8 @@ python skills/paperfig-skill/scripts/gallery.py out/demo --only minority_types
 <td width="50%" align="center" valign="top"><a href="rb_energy.png"><img src="rb_energy.png" alt="能量扫描的分类器与指标矩阵" width="100%"></a><br><strong>能量扫描的分类器与指标矩阵</strong><br><code>rb_energy</code><br><sub><a href="https://arxiv.org/pdf/2105.04009#page=25">rbccr · Fig. 9</a></sub></td>
 </tr>
 <tr>
-<td width="50%" align="center" valign="top"><a href="pblo_sensitivity.png"><img src="pblo_sensitivity.png" alt="PBLO 目标比例与百分点变化" width="100%"></a><br><strong>PBLO 目标比例与百分点变化</strong><br><code>pblo_sensitivity</code><br><sub>Local layout / 本地模板</sub></td>
 <td width="50%" align="center" valign="top"><a href="ablation.png"><img src="ablation.png" alt="完整方法与消融版本的逐数据集差值" width="100%"></a><br><strong>完整方法与消融版本的逐数据集差值</strong><br><code>ablation</code><br><sub><a href="https://proceedings.neurips.cc/paper_files/paper/2025/file/e715ad3d527e246af3ab286c3f3d367c-Paper-Conference.pdf">syn · Fig. 4</a></sub></td>
-</tr>
-<tr>
 <td width="50%" align="center" valign="top"><a href="sensitivity.png"><img src="sensitivity.png" alt="目标不平衡比的敏感性" width="100%"></a><br><strong>目标不平衡比的敏感性</strong><br><code>sensitivity</code><br><sub><a href="https://arxiv.org/pdf/1901.05555">cb · Fig. 5</a> · <a href="https://jmlr.org/papers/volume27/24-0428/24-0428.pdf">emc · Fig. 2</a></sub></td>
-<td width="50%"></td>
 </tr>
 </table>
 

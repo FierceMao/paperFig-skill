@@ -26,7 +26,7 @@
 
 [选图示例](#选图示例) · [更多预览](#更多预览) · [快速开始](#快速开始) · [使用自己的数据](#使用自己的数据) · [换样式](#换样式) · [公开数据核验](#公开数据核验) · [开发与验证](#开发与验证)
 
-[**浏览全部 235 张示例图**](examples/previews/README.md) · [按论文和问题查找](skills/paperfig-skill/references/catalogue.md)
+[**浏览全部 231 张示例图**](examples/previews/README.md) · [按论文和问题查找](skills/paperfig-skill/references/catalogue.md)
 
 </div>
 
@@ -37,10 +37,10 @@
 <table width="100%">
 <tr>
 <td width="50%" align="center" valign="top">
-<strong>合成点落在什么位置？</strong><br>
-<a href="examples/previews/pblo_density.png"><img src="examples/previews/pblo_density.png" alt="合成点落在什么位置？" width="100%"></a><br>
-<code>pblo_density</code> · <sub>本地稿件版式</sub><br>
-底色是两个样本群的相对密度，生成点叠加在上面。
+<strong>哪些点是新生成的？</strong><br>
+<a href="examples/previews/chre_samples.png"><img src="examples/previews/chre_samples.png" alt="哪些点是新生成的？" width="100%"></a><br>
+<code>chre_samples</code> · <sub><a href="https://doi.org/10.1016/j.patcog.2025.111553">Zhao et al. · Fig. 4</a></sub><br>
+在同一坐标系对照原始样本和重采样结果，深蓝星号表示合成点。
 </td>
 <td width="50%" align="center" valign="top">
 <strong>分类器的判断变了吗？</strong><br>
@@ -65,11 +65,11 @@
 </tr>
 </table>
 
-*图 1. 采样、决策、预测与跨数据集比较。密度图不能证明边界变好，平均排名也不能代替逐数据集结果。临界差示例沿用原文的两种检验及不同显著性水平。*
+*图 1. 采样、决策、预测与跨数据集比较。散点分布不能证明分类边界改善，平均排名也不能代替逐数据集结果。临界差示例沿用原文的两种检验及不同显著性水平。*
 
 ## 更多预览
 
-**235 种画法，27 个可交叉选择的方向，97 篇公开来源。** 其中 213 种对照期刊或会议论文，1 种对照研讨会论文，4 种来自本地稿件版式，17 种为通用改编。来源也包括统计方法论文。原图对照保留问题、主要布局和计算口径；无法确认的细节单独列出。
+**231 种画法，27 个可交叉选择的方向，97 篇公开来源。** 其中 213 种对照期刊或会议论文，1 种对照研讨会论文，17 种为通用改编。来源也包括统计方法论文。原图对照保留问题、主要布局和计算口径；无法确认的细节单独列出。
 
 展开任一问题查看另外 52 张代表图。点击图片可放大，点击出处可查原文。**这里所有图都是模拟示例，不是作者实验结果。**
 
@@ -554,7 +554,7 @@ python -m pip install -r skills/paperfig-skill/scripts/requirements.txt
 **2. 先画四张图。** 不用准备数据，也不需要安装 Codex。
 
 ```powershell
-python skills/paperfig-skill/scripts/gallery.py out/quick --only pblo_density boundary paired_roc_pr posthoc_pair
+python skills/paperfig-skill/scripts/gallery.py out/quick --only chre_samples boundary paired_roc_pr posthoc_pair
 ```
 
 打开 `out/quick/index.html`，点击“论文出处与绘制方法”。每张卡片都有来源、所需列、计算方法和重绘命令。生成后的图册离线可用，打开论文链接需要联网。图册说明和默认图注为中文，图内主要用英文短标签。
@@ -610,7 +610,7 @@ python skills/paperfig-skill/scripts/gallery.py out/gallery
 
 | 你手头有什么 | 先选哪张图 | 要核对什么 |
 |---|---|---|
-| 训练样本与合成点坐标 | `pblo_density` | 类别、生成来源、同一投影；密度不等于预测 |
+| 训练样本与合成点坐标 | `chre_samples` | 原始类别、样本来源和共同坐标系；用训练记录区分原始点与合成点 |
 | 逐样本测试分数 | `pr`、`paired_roc_pr` | 正类方向、样本 ID、是否同一测试集 |
 | 各数据集的完整方法与消融结果 | `ablation` | 对照名称、指标方向、是否缺配对 |
 | 两个分类器在同一批样本上的硬预测 | `cost_difference` | 两张独立混淆矩阵不足以确定配对误差 |

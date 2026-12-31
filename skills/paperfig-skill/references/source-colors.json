@@ -612,26 +612,6 @@
     "#329735",
     "#173AFD"
   ],
-  "pblo_density": [
-    "#5B7FCA",
-    "#D9544D",
-    "#7A923C"
-  ],
-  "pblo_marginal": [
-    "#5B7FCA",
-    "#D9544D",
-    "#7A923C"
-  ],
-  "pblo_significance": [
-    "#0000FF",
-    "#BF0000",
-    "#8A8A8A"
-  ],
-  "pblo_sensitivity": [
-    "#F0110B",
-    "#0A11F1",
-    "#006400"
-  ],
   "rbu_field": [
     "#D54343",
     "#466FA9"

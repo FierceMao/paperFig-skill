@@ -26,7 +26,7 @@
 
 [Examples](#examples) · [More previews](#more-previews) · [Quick start](#quick-start) · [Your data](#your-data) · [Styling](#styling) · [Source checks](#source-checks) · [Development](#development)
 
-[**Browse all 235 previews**](examples/previews/README.md) · [Find a paper or a question](skills/paperfig-skill/references/catalogue.md)
+[**Browse all 231 previews**](examples/previews/README.md) · [Find a paper or a question](skills/paperfig-skill/references/catalogue.md)
 
 </div>
 
@@ -37,10 +37,10 @@
 <table width="100%">
 <tr>
 <td width="50%" align="center" valign="top">
-<strong>Where did the synthetic points land?</strong><br>
-<a href="examples/previews/pblo_density.png"><img src="examples/previews/pblo_density.png" alt="Where did the synthetic points land?" width="100%"></a><br>
-<code>pblo_density</code> · <sub>Local manuscript layout</sub><br>
-The background compares two local densities. Symbols show where new points landed.
+<strong>Which points were generated?</strong><br>
+<a href="examples/previews/chre_samples.png"><img src="examples/previews/chre_samples.png" alt="Which points were generated?" width="100%"></a><br>
+<code>chre_samples</code> · <sub><a href="https://doi.org/10.1016/j.patcog.2025.111553">Zhao et al. · Fig. 4</a></sub><br>
+Compare the original and resampled sets on shared axes. Dark blue stars mark synthetic points.
 </td>
 <td width="50%" align="center" valign="top">
 <strong>Did the classifier change its decisions?</strong><br>
@@ -65,11 +65,11 @@ The top compares all pairs; the bottom uses one fixed control.
 </tr>
 </table>
 
-*Figure 1. Sampling, decisions, predictions and ranks. Density does not establish a better boundary. A mean rank can hide losses on individual datasets. The two critical-difference diagrams follow the paper’s different tests and significance levels.*
+*Figure 1. Sampling, decisions, predictions and ranks. Point locations alone cannot establish a better decision boundary. A mean rank can hide losses on individual datasets. The two critical-difference diagrams follow the paper’s different tests and significance levels.*
 
 ## More previews
 
-**235 recipes, 27 overlapping topics, 97 public papers.** There are 213 journal or conference recipes, one workshop recipe, four local manuscript layouts and 17 adaptations. The sources include statistical methodology. Each source-specific entry records the figure, measurement and layout, separating implementation choices from reported details.
+**231 recipes, 27 overlapping topics, 97 public papers.** There are 213 journal or conference recipes, one workshop recipe, and 17 adaptations. The sources include statistical methodology. Each source-specific entry records the figure, measurement and layout, separating implementation choices from reported details.
 
 Expand a question to see the other 52 examples. Click an image for full size or follow its source. **All previews use synthetic data, not published results.**
 
@@ -554,7 +554,7 @@ python -m pip install -r skills/paperfig-skill/scripts/requirements.txt
 **2. Generate four examples.** No dataset or Codex installation is required.
 
 ```powershell
-python skills/paperfig-skill/scripts/gallery.py out/quick --only pblo_density boundary paired_roc_pr posthoc_pair
+python skills/paperfig-skill/scripts/gallery.py out/quick --only chre_samples boundary paired_roc_pr posthoc_pair
 ```
 
 Open `out/quick/index.html`. Expand **论文出处与绘制方法** under a figure to see the source, fields, calculation and redraw command. The gallery works offline; paper links need a connection. Gallery notes and default captions are in Chinese. Most plot labels are in English.
@@ -611,7 +611,7 @@ The last command builds every example and can take several minutes or more. Afte
 
 | Available data | Start with | Check first |
 |---|---|---|
-| Training samples and synthetic coordinates | `pblo_density` | Class, origin and common projection. Density is not a prediction. |
+| Training samples and synthetic coordinates | `chre_samples` | Class, sample origin and shared coordinates. Use training records to identify synthetic points. |
 | Held-out scores | `pr`, `paired_roc_pr` | Positive label, sample IDs and identical evaluation sets |
 | Full and ablated methods on multiple datasets | `ablation` | Control name, direction of improvement and complete pairs |
 | Two hard predictions per test item | `cost_difference` | Two independent confusion matrices cannot recover joint errors. |

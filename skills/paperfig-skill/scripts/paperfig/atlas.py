@@ -145,7 +145,6 @@ RELATED = {
     "pu_f1": "PU ImbalancednnPU CIFAR10 nnPU SMOTE PU-AUC SSImbalance",
     "pu_meta_f1": "PU ImbalancedSelfPU Self-PU CIFAR10",
     "posthoc_pair": "CD diagram Nemenyi Bonferroni Dunn Demsar",
-    "pblo_significance": "CD diagram Nemenyi Holm Friedman",
     "online_recall": "prequential concept drift 概念漂移",
     "pu_risk": "PU nnPU uPU positive unlabeled",
     "topology_sweep": "Totoro weighted F1",

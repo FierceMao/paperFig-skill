@@ -96,7 +96,7 @@ class LocatorTests(unittest.TestCase):
             path.write_bytes(b"content")
             mapping = folder / "private.json"
             mapping.write_text(
-                json.dumps({"mltext": path.name, "pblo": path.name}), encoding="utf-8"
+                json.dumps({"mltext": path.name, "draft": path.name}), encoding="utf-8"
             )
             with patch.object(
                 audit,
@@ -112,12 +112,23 @@ class LocatorTests(unittest.TestCase):
             )
             self.assertNotIn("personal copy", json.dumps(result))
             self.assertEqual(len(result["papers"]["mltext"]["pdf_sha256"]), 64)
-            with patch.object(audit, "pdf_text", return_value="Fig. 4 Private"):
-                private = audit.verify(self.atlas, mapping, ["pblo"])
-                public = audit.verify(self.atlas, mapping)
-            self.assertNotIn("pblo", public["papers"])
-            self.assertNotIn("pdf_sha256", private["papers"]["pblo"])
-            self.assertEqual(private["counts"]["plots"], 4)
+            atlas = {
+                "papers": {
+                    **self.atlas["papers"],
+                    "draft": {"kind": "manuscript", "title": "Test draft", "url": None},
+                },
+                "styles": {
+                    **self.atlas["styles"],
+                    "local": {"mode": "manuscript", "sources": [["draft", "Fig. 4"]], "page": 1},
+                },
+            }
+            with patch.object(audit, "pdf_text", return_value="Fig. 4: Private"):
+                private = audit.verify(atlas, mapping, ["draft"])
+                public = audit.verify(atlas, mapping)
+            self.assertNotIn("draft", public["papers"])
+            self.assertNotIn("pdf_sha256", private["papers"]["draft"])
+            self.assertEqual(private["counts"]["plots"], 1)
+            self.assertNotIn("personal copy", json.dumps(private))
             self.assertTrue(all(row["plot"] != "samples" for row in public["locators"]))
             with self.assertRaisesRegex(ValueError, "Unknown paper"):
                 audit.verify(self.atlas, mapping, ["no_such_paper"])

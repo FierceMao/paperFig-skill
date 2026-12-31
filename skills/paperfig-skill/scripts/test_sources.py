@@ -12,7 +12,6 @@ from unittest.mock import patch
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from sklearn.neighbors import KernelDensity
 
 import catalogue
 import figures
@@ -25,8 +24,6 @@ from paperfig.evaluation import cost_points, gain_segments
 from paperfig.incremental import pu_risks
 from paperfig.locality import coverage_curves
 from paperfig.multilabel import cooccurrence, text_matrix
-from paperfig.pblo_density import surface
-from paperfig.pblo_stats import inference
 from paperfig.posthoc import rank_comparisons
 from paperfig.recognition import effective_number
 from paperfig.recommendation import popularity_groups, stage_divergence
@@ -71,7 +68,7 @@ class SourceChecks(unittest.TestCase):
                 elif fault == "columns":
                     atlas["styles"]["pr_gain"]["fields"] = "truth"
                 elif fault == "public_link":
-                    atlas["papers"]["pblo"]["url"] = "https://example.org"
+                    atlas["papers"]["adg"]["kind"] = "manuscript"
                 else:
                     atlas["papers"]["new"] = dict(
                         atlas["papers"]["adg"], title="new", url="https://example.org"
@@ -97,7 +94,7 @@ class SourceChecks(unittest.TestCase):
         self.assertEqual(set(select(self.atlas, mode="workshop")), {"stream_gmean"})
         published = select(self.atlas, mode="source")
         self.assertNotIn("stream_gmean", published)
-        self.assertNotIn("pblo_density", published)
+        self.assertTrue(all(s["mode"] == "source" for s in published.values()))
         self.assertEqual(
             list(select(self.atlas, domain="图学习", query="ReNode")), ["topology_sweep"]
         )
@@ -113,7 +110,7 @@ class SourceChecks(unittest.TestCase):
         self.assertIn("#page=16", page)
         self.assertIn("conflict weighted_f1", page)
         self.assertIn("约定", page)
-        self.assertNotIn("https://", gallery.describe_plot(self.atlas, "pblo_density"))
+        self.assertIn("https://doi.org/", gallery.describe_plot(self.atlas, "chre_samples"))
         self.assertIn("--reference Full", gallery.describe_plot(self.atlas, "ablation"))
         self.assertIn("adapted", gallery.describe_plot(self.atlas, "boundary"))
 
@@ -124,7 +121,7 @@ class SourceChecks(unittest.TestCase):
         self.assertEqual(set(plots), {"query_yield", "query_accuracy"})
         self.assertIn("samples", select(self.atlas, paper="smote", mode="adapted"))
         self.assertNotIn("samples", select(self.atlas, paper="smote", mode="source"))
-        self.assertEqual(len(select(self.atlas, paper="pblo", mode="manuscript")), 4)
+        self.assertIn("chre_samples", select(self.atlas, paper="chre", mode="source"))
         with self.assertRaisesRegex(ValueError, "Unknown paper"):
             select(self.atlas, paper="not_a_paper")
         with self.assertRaisesRegex(ValueError, "No matching"):
@@ -143,6 +140,7 @@ class SourceChecks(unittest.TestCase):
             self.assertNotIn('option value="adg"', html)
             self.assertIn("1 篇公开论文", html)
             self.assertNotIn("份本地稿", html)
+            self.assertNotIn('value="manuscript"', html)
             self.assertIn("#page=11", html)
             self.assertNotIn("@@", html)
             self.assertTrue((out / "smote_recall" / "preview.png").is_file())
@@ -228,19 +226,14 @@ class SourceChecks(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "training"):
                 load_csv(file, "sampler_panels", False)
 
-    def test_gaussian_field_matches_sklearn(self) -> None:
-        """Independent kernel implementation on non-square grids and >1 chunk."""
-        rng = np.random.default_rng(839)
-        points = rng.normal(size=(1040, 2))
-        x, y = np.linspace(-1, 2, 13), np.linspace(-2, 1, 7)
-        grid = np.stack(np.meshgrid(x, y), axis=-1).reshape(-1, 2)
-        for h in (0.135, 0.19):
-            actual = surface(points, x, y, h)
-            expected = np.exp(KernelDensity(bandwidth=h).fit(points).score_samples(grid)).reshape(
-                len(y), len(x)
-            )
-            expected -= expected.min()
-            np.testing.assert_allclose(actual, expected / expected.max(), rtol=1e-11, atol=1e-12)
+    def test_published_atlas_is_public_only(self) -> None:
+        """Keep local projects out of the distributed source and demo registries."""
+        self.assertTrue(all(p["url"] for p in self.atlas["papers"].values()))
+        self.assertTrue(all(s["mode"] != "manuscript" for s in self.atlas["styles"].values()))
+        self.assertLessEqual(gallery.REFERENCES.keys(), self.atlas["styles"].keys())
+        self.assertEqual(self.samples.keys(), self.atlas["styles"].keys())
+        with self.assertRaisesRegex(ValueError, "No matching"):
+            select(self.atlas, mode="manuscript")
 
     def test_rbu_after_each_removal(self) -> None:
         """Recompute all scores in a tiny reference loop, not a one-shot ranking."""
@@ -308,22 +301,27 @@ class SourceChecks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "ranks"):
             rank_comparisons(frame, "A")
 
-    def test_paired_rank_degenerate_order(self) -> None:
-        """A perfect rank order has an infinite F statistic, never an invalid JSON NaN."""
-        d = pd.DataFrame(
-            {
-                "dataset": list("aaabbb"),
-                "method": list("ABCABC"),
-                "value": [0.8, 0.6, 0.4, 0.7, 0.5, 0.3],
-            }
+    def test_private_source_uses_its_own_local_label(self) -> None:
+        """Custom local cards must not be attributed to any fixed paper or URL."""
+        item = dict(
+            self.atlas["styles"]["chre_samples"], mode="manuscript", sources=[["draft", "Fig. 1"]]
         )
-        info = inference(d, "A")
-        self.assertTrue(info["perfect_order"])
-        self.assertIsNone(info["iman_davenport"])
-        json.dumps(info, allow_nan=False)
-        tied = inference(d.assign(value=0.5), "A")
-        self.assertEqual(tied["friedman"], 0)
-        self.assertEqual(tied["posthoc"]["B"]["holm"], 1)
+        draft = {
+            "author": "Local A",
+            "title": "Working example",
+            "venue": "Draft",
+            "check": "Local test",
+            "kind": "manuscript",
+            "year": None,
+            "url": None,
+        }
+        example = {"papers": {"draft": draft}, "styles": {"example": item}}
+        self.assertEqual(list(select(example, mode="manuscript")), ["example"])
+        self.assertNotIn("https://", gallery.describe_plot(example, "example"))
+        self.assertIn("Local A", catalogue.markdown(example))
+        card = gallery.card("example", item, example["papers"], 1, "style.json")
+        self.assertIn("Local A", card)
+        self.assertNotIn("https://", card)
 
     def test_climb_reference_crossing(self) -> None:
         """The two dashed lines must intersect at a nonzero baseline runtime."""

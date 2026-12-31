@@ -54,7 +54,6 @@ REFERENCES = {
     "sensitivity": "1",
     "holm": "Full",
     "ablation": "Full",
-    "pblo_significance": "Full",
     "pairwise": "Full",
     "climb_runtime": "Base",
     "climb_fone_time": "Base",
@@ -200,7 +199,7 @@ def examples(selected: set[str] | None = None) -> dict:
         fal_examples: "fal_panels fal_compare",
         grab_examples: "grab_dynamics grab_comparison",
         general_examples: "spatial comparison trends predictions tail",
-        paper_examples: "pblo_density pblo_stats resampling benchmark robustness diagnostics recognition factorial",
+        paper_examples: "resampling benchmark robustness diagnostics recognition factorial",
         domain_examples: "multilabel evaluation vision shift regression streams",
         further_examples: "locality incremental generation",
         classic_examples: "classic_sampling posthoc semi_tail",
@@ -287,7 +286,7 @@ def card(kind: str, style: dict, papers: dict, index: int, href: str) -> str:
     first, location = style["sources"][0]
     paper = papers[first]
     short = (
-        "PBLO 本地稿"
+        f"{paper['author']} · 本地稿"
         if not paper["url"]
         else f"{paper['author']} · {paper['venue']} {paper['year']}"
     )
@@ -453,6 +452,11 @@ def write_index(out: Path, styles: dict, papers: dict, summary: str, stage: Path
     groups = sorted({item["group"] for item in styles.values()})
     template = (STYLE_FILE.parent / "gallery.html").read_text(encoding="utf-8")
     filters = {
+        "MANUSCRIPTS": (
+            '<option value="manuscript">本地稿件对照</option>'
+            if any(item["mode"] == "manuscript" for item in styles.values())
+            else ""
+        ),
         "PAPERS": "".join(
             f'<option value="{escape(key)}">{escape(key)} · {p["year"] or "本地稿"} · '
             f"{escape(p['title'])}</option>"

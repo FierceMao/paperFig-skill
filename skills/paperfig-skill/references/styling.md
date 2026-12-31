@@ -6,7 +6,7 @@
 
 | 需要 | 附加到现有命令的参数 |
 |---|---|
-| 恢复对应论文或稿件的近似色板 | `--palette source` |
+| 恢复对应论文的近似色板 | `--palette source` |
 | 保留同一套设计 | `--style path/to/style.json` |
 | 不改字体，仅换黑白 | `--style path/to/style.json --palette mono` |
 | 固定配色，仅换报告版式 | `--style path/to/style.json --theme talk` |
@@ -16,7 +16,7 @@
 
 `--compare` 仅供 figures.py。不能同时指定正在比较的维度。输出的每一版都能独立使用，index.html 并排显示。图册里的“样式 JSON”下载名带图型前缀，重用时指向实际文件。
 
-原图对照、稿件及研讨会模板默认用 [source 专色表](source-colors.json)，参考所核对版本中的主要色相和系列次序。通用改编没有专色表，指定 source 时会回退到 classic。`--compare palettes` 只比较四种通用配色；要看原色请另输出一份 source。颜色、字体和边距是可重复的近似，不能视为出版方的原始色值或逐像素复刻。
+原图对照及研讨会模板默认用 [source 专色表](source-colors.json)，参考所核对版本中的主要色相和系列次序。通用改编没有专色表，指定 source 时会回退到 classic。`--compare palettes` 只比较四种通用配色；要看原色请另输出一份 source。颜色、字体和边距是可重复的近似，不能视为出版方的原始色值或逐像素复刻。
 
 版式有 paper（Times New Roman、8.5 pt）、compact（Times New Roman、8 pt、无网格）与 talk（Arial、11 pt，图例在上）。调色板有 classic（蓝橙绿）、ocean（青紫红）、contrast（深蓝与赭橙）和 mono（灰度）。这些是本项目自定义方案，没有期刊官方认证。版式 scale 是相对原图尺寸的缩放比例，精确印刷栏宽仍需排版后复核。
 

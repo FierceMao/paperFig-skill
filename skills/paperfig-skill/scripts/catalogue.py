@@ -19,7 +19,7 @@ def _source(paper: dict, loc: str, page: int | None) -> str:
     """Keep private sources local and public URLs tied to the correct version."""
     suffix = f" · PDF p. {page}" if page else ""
     if paper["url"] is None:
-        return f"PBLO · {loc}{suffix}"
+        return f"{paper['author']} · {loc}{suffix}"
     label = f"{paper['author']} · {paper['venue']} {paper['year']} · {loc}{suffix}"
     url = paper_url(paper, page)
     return f"[{label}]({url})"
@@ -35,7 +35,7 @@ def markdown(atlas: dict) -> str:
         "# 从实验问题选图",
         "",
         f"{len(styles)} 种画法，{len(domains)} 个可交叉筛选的方向，{public} 篇公开来源。"
-        "本地稿不计入公开论文。研讨会、改编和原图对照分别标注。公开来源包括通用统计方法论文。",
+        "研讨会、改编和原图对照分别标注。公开来源包括通用统计方法论文。",
         "",
         "先按问题找模板，再在技能根目录运行 `python scripts/gallery.py --describe 图型`"
         " 查看版本、计算、近似和限制。用 `python scripts/gallery.py out/sample --only 图型`"

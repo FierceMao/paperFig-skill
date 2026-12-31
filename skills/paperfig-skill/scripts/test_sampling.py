@@ -178,8 +178,8 @@ class SamplingTests(unittest.TestCase):
             patch.object(gallery, "longitudinal_examples", side_effect=AssertionError("unrelated")),
             patch.object(gallery, "budget_examples", side_effect=AssertionError("unrelated")),
         ):
-            small = gallery.examples({"pblo_density", "pr"})
-        self.assertEqual(set(small), {"pblo_density", "pr"})
+            small = gallery.examples({"chre_samples", "pr"})
+        self.assertEqual(set(small), {"chre_samples", "pr"})
         isolated = gallery.examples({"rbu_sweep", "budget_prior"})
         for name, (data, _) in isolated.items():
             self.assertEqual(data.to_csv(index=False), self.data[name].to_csv(index=False))

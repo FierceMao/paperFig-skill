@@ -1,4 +1,4 @@
-"""Small synthetic tables illustrating data contracts outside PBLO."""
+"""Small synthetic tables illustrating domain-specific data contracts."""
 
 from __future__ import annotations
 

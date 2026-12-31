@@ -7,7 +7,7 @@ UTF-8 CSV 首行为字段名。命令用法为 `python scripts/figures.py 图型
 1. 在 [完整目录](catalogue.md) 按研究问题找图，或运行 `python scripts/gallery.py --list --query "多标签"`。再用 `python scripts/gallery.py --describe 图型` 查看原论文、统计单位、字段、假设和风险；`python scripts/gallery.py out/example --only 图型` 会给出可打开的 CSV 示例和图形。
 2. 审核数据来自训练、验证、测试还是正式论文的汇总表。保留样本、划分、数据集和重复 ID，不从均值或图片倒推出虚构的观测值。先固定模型或数据版本、类别编码、估计目标和阈值，不能反复在测试集选图调参。
 3. `--context` 写明来源、对象、样本量、版本、单位、评估范围和预先规定的统计协议。输出图注需复核。正式 CSV 不能由示例删去 demo 标志冒充。原图有误差带但新数据没有重复记录时，换用可支持的图，不能补造不确定性。
-4. 命令行中只有下列模板接受 `--reference`：sensitivity 用基准 x；ablation、holm、pairwise、pblo_significance、posthoc_pair、nb_outcomes、type_ranks 用完整方法或固定对照；climb_runtime、climb_fone_time、climb_bac_time 用未修改的基准方法（例如 Base）；diversity 的 author-bars 与 phoneme_diversity 的 paper 指定不同的原文对照口径。方法名须与 CSV 对应，示例参数不可直接代入另一项实验。
+4. 命令行中只有下列模板接受 `--reference`：sensitivity 用基准 x；ablation、holm、pairwise、posthoc_pair、nb_outcomes、type_ranks 用完整方法或固定对照；climb_runtime、climb_fone_time、climb_bac_time 用未修改的基准方法（例如 Base）；diversity 的 author-bars 与 phoneme_diversity 的 paper 指定不同的原文对照口径。方法名须与 CSV 对应，示例参数不可直接代入另一项实验。
 
 ## 先按论文查，还是按关键词查
 
@@ -15,35 +15,22 @@ UTF-8 CSV 首行为字段名。命令用法为 `python scripts/figures.py 图型
 - 图册首次生成必须用新目录。若生成被打断，保持选择范围、程序、依赖版本和样式不变，按原命令加 `--resume`。如 `python scripts/gallery.py out/sample --only query_yield hardness_bins --resume`。无清单、现存文件有修改或输入不一致时会停止。正在写入的临时目录不属于成品，不要手动把其中的文件补入图册。请勿同时向同一目录运行两个任务。
 - 续画只恢复图册生成，不是模型训练断点，也不能使会话自动启动。全量生成时 `manifest.json` 记录页和文件的 SHA-256，单张图仍以 `audit.json` 说明统计口径。正式实验用 `figures.py`，始终使用新目录。
 
-## PBLO 稿件专用
-
-| 图型 | 必要字段 | 与本地稿的关系 |
-|---|---|---|
-| pblo_density | method role x y [gmean] | 图 4：双组高斯核密度底色叠加散点，没有分类器。可选 gmean 须来自同一协议，每方法内唯一。 |
-| pblo_significance | dataset method value | 图 5：同一测试指标的平均秩与固定对照 Holm 联图。传 `--reference PBLO` 或实际对照名。 |
-| pblo_marginal | method role x y | 图 6：图 4 的密度底色加两轴按角色分开的峰值归一化 KDE，峰高不表示样本量。 |
-| pblo_sensitivity | dataset target_ir metric value | 图 7：AUC、G-mean、F1 跨数据集等权均值和样本标准差，及相对 target_ir=1 的百分点变化。 |
-
-- 图 4、6 只接受 majority、minority、synthetic。每个方法都要有原始多数、少数两种角色；含合成点的正组和负组各自归一。共享 180×180 网格，局部核 0.135、视觉核 0.19、正组比较除数 0.76、边缘带宽 0.18 是稿件项目的作图约定，**不是**跨数据集可直接解释的算法超参数。每种方法单独做 PCA 会破坏可比性。输入必须已经对齐，对展示块共同投影也不可回流建模。
-- 图 5 沿用稿件脚本的未作并列修正的 Friedman 统计量、Iman–Davenport、Nemenyi 和 Holm。通用比较图的并列处理可能不同；posthoc_pair 按 Demšar 原图采用两个检验族与不同演示水平，不能互换。拒绝与未拒绝必须结合预先指定的检验族解释。
-- 图 7 的离散程度来自数据集间差异，不是重复实验的标准误或置信区间。图 4、6 的观察只能解释二维投影，不能证明高维边界安全。稿件模板不包含私人数据、图片或路径。
-
 ## 通用画法与过采样
 
 | 图型 | 必要字段 | 用途 |
 |---|---|---|
 | samples | method,role,x,y | 比较原始样本、合成样本、删除点和原型 |
-| boundary | method,role,x,y,score | 根据模型在共同网格上的真实分数绘制决策区域，不对应 PBLO 图 4 |
-| marginal | method,role,x,y | 二维散点与两轴分组密度直方图，不是稿件图 6 的 KDE |
-| overlap | dataset,ir_before,ir_after,r_before,r_after | 对应表 5，IR 为正，增广重叠率以比例输入 |
+| boundary | method,role,x,y,score | 根据模型在共同网格上的真实分数绘制决策区域，不以局部密度代替模型分数 |
+| marginal | method,role,x,y | 二维散点与两轴分组密度直方图，各组按相同的分箱边界比较 |
+| overlap | dataset,ir_before,ir_after,r_before,r_after | 比较采样前后，IR 为正，增广重叠率以比例输入 |
 | sensitivity | unit,series,x,value | 通用参数模板，unit 为数据集，series 为指标，x 为目标 IR。用 --reference 1 指定实测基准 |
-| ablation | dataset,metric,method,value | 对应表 6，用 --reference PBLO 指定完整方法，保留 PBLO(O) 和 PBLO(U) |
+| ablation | dataset,metric,method,value | 用 --reference Full 指定完整方法，按实际列名提供各消融版本 |
 
 上述通用图的每个空间面板都需要 majority 和 minority。附加角色可用 synthetic、rejected、removed、majority_proto、minority_proto。被删点与保留点不要重复计数。各方法固定坐标系，预处理、训练投影、邻域、合成、清洗均在训练折内拟合。高维投影要说明方法、随机种子、嵌入的拟合范围与局限。不能把每种方法单独拟合的降维图直接对齐，也不能将二维图上的现象当成原空间证据。
 
 boundary 另加 role 为 grid 的完整矩形网格，每个坐标一个少数类得分，范围 0 到 1，其他行的 score 可空。请用同一网格和同一分类器训练协议。阈值固定为 0.5，若论文采用其他阈值则修改绘图和注释，不能伪造得分。没有分类器输出时选 samples。
 
-表 5 的增广指标与 IR 有数学关联，要说明其定义。表 6 的正值表示完整方法得分更高。以百分数值相减时单位是百分点，不能写成相对提升百分比。原始表只有四舍五入结果时，秩、并列、均值和差值均按显示精度解释。
+overlap 的增广指标与 IR 有数学关联，要说明其定义。ablation 的正值表示完整方法得分更高。以百分数值相减时单位是百分点，不能写成相对提升百分比。原始表只有四舍五入结果时，秩、并列、均值和差值均按显示精度解释。
 
 ## 分任务核对
 
@@ -310,4 +297,4 @@ python scripts/figures.py range_scores out/event-input/range_scores_lstmad.csv o
 
 代价包络对 M 条候选排序，计数位数有界时时间 O(M log M)，额外空间 O(M)；用有理数求交点，输出与绘制转为双精度。条件区间按 N 个测试样本计数并在 G=201 个横轴位置对 B 条抽样线选顺序统计量，数值时间 O(N + BG)，主要工作空间 O(BG)，另计输入、标识配对排序和绘图。双情景还要按样本标识对齐，排序时间 O(N log N)。
 
-对固定维数的输入，计数、分箱和按组求均值的数值阶段通常随行数线性增长，需排序的曲线及冲突分组通常为 O(N log N)。均值与方差余弦对 B 个箱、每箱 F 维需 O(BF) 数值运算和存储。PBLO 二维 KDE 对 N 个点、横纵分辨率 W、H 的直接计算为 O(NWH)，分块保存网格及横纵核矩阵，工作空间 O(WH + 1024(W+H))，另计输入和渲染。方法两两比较、邻域距离与稀疏共现运算可能远比单条曲线昂贵。先用 --only 输出目标模板；大规模正式实验先核查规模和内存，不静默抽样。
+对固定维数的输入，计数、分箱和按组求均值的数值阶段通常随行数线性增长，需排序的曲线及冲突分组通常为 O(N log N)。均值与方差余弦对 B 个箱、每箱 F 维需 O(BF) 数值运算和存储。方法两两比较、邻域距离与稀疏共现运算可能远比单条曲线昂贵。先用 --only 输出目标模板；大规模正式实验先核查规模和内存，不静默抽样。

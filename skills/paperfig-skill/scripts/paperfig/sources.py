@@ -1,6 +1,5 @@
 """Dispatch table for paper-specific visual and statistical recipes."""
 
-from .pblo_density import plot_density
 from .fal_panels import plot_fal_clients, plot_fal_factors
 from .fal_compare import plot_fal_comparison
 from .grab_dynamics import plot_grab_gradients, plot_grab_prior, plot_grab_matrix
@@ -21,7 +20,6 @@ from .continual import plot_exemplar_sweep, plot_lws_weights, plot_task_gradient
 from .rank_matrices import plot_rank_matrices
 from .subpopulation import plot_shift_profile, plot_stage_balance, plot_worst_gain
 from .zero_targets import plot_target_gains
-from .pblo_stats import plot_significance, plot_sensitivity
 from .resampling import plot_rbu, plot_difficulty, plot_chre_samples
 from .robustness import plot_box, plot_noise_auc, plot_noise_kde
 from .benchmark import plot_pairwise, plot_cost, plot_win_matrix, plot_runtime
@@ -177,10 +175,6 @@ SOURCE_PLOTS = {
     "pixel_tail": plot_pixel_tail,
     "validation_dice": plot_dice,
     "dice_schedule": plot_dice,
-    "pblo_density": plot_density,
-    "pblo_marginal": plot_density,
-    "pblo_significance": plot_significance,
-    "pblo_sensitivity": plot_sensitivity,
     "rbu_field": plot_rbu,
     "difficulty": plot_difficulty,
     "chre_samples": plot_chre_samples,
