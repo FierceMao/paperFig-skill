@@ -26,7 +26,7 @@
 
 [选图示例](#选图示例) · [更多预览](#更多预览) · [快速开始](#快速开始) · [使用自己的数据](#使用自己的数据) · [换样式](#换样式) · [公开数据核验](#公开数据核验) · [开发与验证](#开发与验证)
 
-[**浏览全部 219 张示例图**](examples/previews/README.md) · [按论文和问题查找](skills/paperfig-skill/references/catalogue.md)
+[**浏览全部 235 张示例图**](examples/previews/README.md) · [按论文和问题查找](skills/paperfig-skill/references/catalogue.md)
 
 </div>
 
@@ -69,9 +69,9 @@
 
 ## 更多预览
 
-**219 种画法，27 个可交叉选择的方向，95 篇公开来源。** 其中 197 种对照期刊或会议论文，1 种对照研讨会论文，4 种来自本地稿件版式，17 种为通用改编。来源也包括统计方法论文。原图对照保留问题、主要布局和计算口径；无法确认的细节单独列出。
+**235 种画法，27 个可交叉选择的方向，97 篇公开来源。** 其中 213 种对照期刊或会议论文，1 种对照研讨会论文，4 种来自本地稿件版式，17 种为通用改编。来源也包括统计方法论文。原图对照保留问题、主要布局和计算口径；无法确认的细节单独列出。
 
-展开任一问题查看另外 44 张代表图。点击图片可放大，点击出处可查原文。**这里所有图都是模拟示例，不是作者实验结果。**
+展开任一问题查看另外 52 张代表图。点击图片可放大，点击出处可查原文。**这里所有图都是模拟示例，不是作者实验结果。**
 
 <details>
 <summary><strong>过采样改变了哪些点，哪些点应该保持不动？</strong></summary>
@@ -469,6 +469,78 @@
 
 </details>
 
+<details>
+<summary><strong>联邦主动学习：同样的标注预算，选到了谁？</strong></summary>
+
+<table width="100%">
+<tr>
+<td width="50%" align="center" valign="top">
+<strong>全局均衡，每个客户端也均衡吗？</strong><br>
+<a href="examples/previews/fal_clients.png"><img src="examples/previews/fal_clients.png" alt="全局均衡，每个客户端也均衡吗？" width="100%"></a><br>
+<code>fal_clients</code> · <sub><a href="https://arxiv.org/pdf/2603.10341#page=13">Zong & Huang · Fig. 4</a></sub><br>
+按训练计数画圆，比较四种划分里的缺类。
+</td>
+<td width="50%" align="center" valign="top">
+<strong>全局还是本地模型负责选样？</strong><br>
+<a href="examples/previews/fal_selectors.png"><img src="examples/previews/fal_selectors.png" alt="全局还是本地模型负责选样？" width="100%"></a><br>
+<code>fal_selectors</code> · <sub><a href="https://arxiv.org/pdf/2603.10341#page=3">Zong & Huang · Fig. 1</a></sub><br>
+在同样的九档预算上比较两种查询策略。
+</td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top">
+<strong>尾类在累计标注中占多少？</strong><br>
+<a href="examples/previews/fal_groups.png"><img src="examples/previews/fal_groups.png" alt="尾类在累计标注中占多少？" width="100%"></a><br>
+<code>fal_groups</code> · <sub><a href="https://arxiv.org/pdf/2603.10341#page=4">Zong & Huang · Fig. 2</a></sub><br>
+先逐次累计，再对多次实验取平均。
+</td>
+<td width="50%" align="center" valign="top">
+<strong>更换联邦优化器后，结论还一样吗？</strong><br>
+<a href="examples/previews/fal_optimizer.png"><img src="examples/previews/fal_optimizer.png" alt="更换联邦优化器后，结论还一样吗？" width="100%"></a><br>
+<code>fal_optimizer</code> · <sub><a href="https://arxiv.org/pdf/2603.10341#page=16">Zong & Huang · Fig. 5</a></sub><br>
+把优化器与选择器分开，公共基线不重复计数。
+</td>
+</tr>
+</table>
+
+</details>
+
+<details>
+<summary><strong>联邦长尾：先验、梯度和逐类表现</strong></summary>
+
+<table width="100%">
+<tr>
+<td width="50%" align="center" valign="top">
+<strong>哪些全局常见类在本地很稀少？</strong><br>
+<a href="examples/previews/grab_matrix.png"><img src="examples/previews/grab_matrix.png" alt="哪些全局常见类在本地很稀少？" width="100%"></a><br>
+<code>grab_matrix</code> · <sub><a href="https://proceedings.neurips.cc/paper_files/paper/2023/file/f4b8ddb9b1aa3cb11462d64a70b84db2-Paper-Conference.pdf#page=2">Xiao et al. · Fig. 2</a></sub><br>
+上条表示训练总量，下方给出各设备的计数。
+</td>
+<td width="50%" align="center" valign="top">
+<strong>平均梯度差接近零，客户端是否一致？</strong><br>
+<a href="examples/previews/grab_clients.png"><img src="examples/previews/grab_clients.png" alt="平均梯度差接近零，客户端是否一致？" width="100%"></a><br>
+<code>grab_clients</code> · <sub><a href="https://proceedings.neurips.cc/paper_files/paper/2023/file/f4b8ddb9b1aa3cb11462d64a70b84db2-Paper-Conference.pdf#page=8">Xiao et al. · Fig. 4(a)</a></sub><br>
+阴影是跨客户端标准差，不是种子置信区间。
+</td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top">
+<strong>先验误差下降，尾类识别率也上升吗？</strong><br>
+<a href="examples/previews/grab_prior.png"><img src="examples/previews/grab_prior.png" alt="先验误差下降，尾类识别率也上升吗？" width="100%"></a><br>
+<code>grab_prior</code> · <sub><a href="https://proceedings.neurips.cc/paper_files/paper/2023/file/f4b8ddb9b1aa3cb11462d64a70b84db2-Paper-Conference.pdf#page=8">Xiao et al. · Fig. 4(b)</a></sub><br>
+实线读左轴，虚线读右轴。两者量纲不同。
+</td>
+<td width="50%" align="center" valign="top">
+<strong>本地训练计数少，逐类表现怎样？</strong><br>
+<a href="examples/previews/grab_class.png"><img src="examples/previews/grab_class.png" alt="本地训练计数少，逐类表现怎样？" width="100%"></a><br>
+<code>grab_class</code> · <sub><a href="https://proceedings.neurips.cc/paper_files/paper/2023/file/f4b8ddb9b1aa3cb11462d64a70b84db2-Paper-Conference.pdf#page=8">Xiao et al. · Fig. 5(a)</a></sub><br>
+分开读取训练柱高和两条评估曲线。
+</td>
+</tr>
+</table>
+
+</details>
+
 ## 快速开始
 
 **1. 获取项目。** 使用 Python 3.10 或更高版本。在 PowerShell 里运行以下命令；已下载仓库的读者可以直接在仓库根目录安装依赖。
@@ -590,6 +662,8 @@ python skills/paperfig-skill/scripts/figures.py sensitivity examples/sensitivity
 | [Simplicial SMOTE](https://arxiv.org/pdf/2503.03418#page=7) | 21 个任务、14 种方法，可分开重绘原图和重算校正检验 | 印刷精度会产生平局，原文横线不能套用到自己的数据 |
 | [SMOTE 距离实验](https://proceedings.mlr.press/v300/sakho26a.html) | 独立运行均匀分布和 Phoneme 实验，比较 216 个图上读数 | 没有作者随机状态，距离比不代表分类性能 |
 | [MC-CCR](https://arxiv.org/pdf/2004.03406#page=14) | 核对 720 个噪声曲线点，其中 120 个零噪声点可与表 5 交叉检查 | 作者发布的五次二折不能当作正文的十次十折 |
+| [FairFAL](https://arxiv.org/pdf/2603.10341#page=13) | 图 4 的客户端计数按分配过程重放，400 格一致；图 3 与附表有 453/456 项按印刷精度相符 | 图中均值不能还原种子配对，计数不能还原样本身份 |
+| [Fed-GraB](https://proceedings.neurips.cc/paper_files/paper/2023/file/f4b8ddb9b1aa3cb11462d64a70b84db2-Paper-Conference.pdf#page=8) | 核对 9 幅定量图；图 4(b) 各曲线只可读至第 179 或 181 轮 | 未补至 200 轮，也未将原图距离当作归一化概率距离 |
 | [RBU](https://arxiv.org/pdf/1906.00452#page=12) | 从 31,200 条作者记录整理图 4 至 6；核对表 3 中对应图 6 的 48 个系数 | 其他未核对的表项和独立重训练 |
 | [Nature Methods 图 3、6](https://mauricioreyes.me/Publications/ReinkeNatureMethods2024.pdf#page=5) | 图 3 中 Dice 较高的预测仅覆盖 1/3 个目标；图 6a 的四种 AP 均能复算 | 同分处理和积分规则不同；没有恢复病例记录 |
 | [区域大小与分割损失](https://arxiv.org/pdf/2104.08717) | 复核表 2 至 5 的 30 个均值；图 2 的绝对差曲线更符合按类取平均 | 逐病例分布、被截断的权重点及网络训练记录 |
@@ -612,7 +686,7 @@ python skills/paperfig-skill/scripts/figures.py nb_outcomes out/rbu-input/nb_out
 
 </details>
 
-[医学图像的三组核验与脱敏切片输入](skills/paperfig-skill/references/imaging.md) · [五组表格实验的命令、来源与差异](skills/paperfig-skill/references/tabular.md) · [按版本整理 LVIS 与 Open Images](skills/paperfig-skill/references/guide.md#检测与分割) · [从四份指定 PDF 读表](skills/paperfig-skill/references/guide.md#没有训练记录时) · [RBU 复算说明](skills/paperfig-skill/references/guide.md#近邻采样与训练预算) · [时序异常数据和核验范围](skills/paperfig-skill/references/guide.md#时序异常检测)
+[联邦学习：选样、先验与梯度核验](skills/paperfig-skill/references/federated.md) · [医学图像的三组核验与脱敏切片输入](skills/paperfig-skill/references/imaging.md) · [五组表格实验的命令、来源与差异](skills/paperfig-skill/references/tabular.md) · [按版本整理 LVIS 与 Open Images](skills/paperfig-skill/references/guide.md#检测与分割) · [从四份指定 PDF 读表](skills/paperfig-skill/references/guide.md#没有训练记录时) · [RBU 复算说明](skills/paperfig-skill/references/guide.md#近邻采样与训练预算) · [时序异常数据和核验范围](skills/paperfig-skill/references/guide.md#时序异常检测)
 
 ## 输出文件
 

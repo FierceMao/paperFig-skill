@@ -26,7 +26,7 @@
 
 [Examples](#examples) · [More previews](#more-previews) · [Quick start](#quick-start) · [Your data](#your-data) · [Styling](#styling) · [Source checks](#source-checks) · [Development](#development)
 
-[**Browse all 219 previews**](examples/previews/README.md) · [Find a paper or a question](skills/paperfig-skill/references/catalogue.md)
+[**Browse all 235 previews**](examples/previews/README.md) · [Find a paper or a question](skills/paperfig-skill/references/catalogue.md)
 
 </div>
 
@@ -69,9 +69,9 @@ The top compares all pairs; the bottom uses one fixed control.
 
 ## More previews
 
-**219 recipes, 27 overlapping topics, 95 public papers.** There are 197 journal or conference recipes, one workshop recipe, four local manuscript layouts and 17 adaptations. The sources include statistical methodology. Each source-specific entry records the figure, measurement and layout, separating implementation choices from reported details.
+**235 recipes, 27 overlapping topics, 97 public papers.** There are 213 journal or conference recipes, one workshop recipe, four local manuscript layouts and 17 adaptations. The sources include statistical methodology. Each source-specific entry records the figure, measurement and layout, separating implementation choices from reported details.
 
-Expand a question to see the other 44 examples. Click an image for full size or follow its source. **All previews use synthetic data, not published results.**
+Expand a question to see the other 52 examples. Click an image for full size or follow its source. **All previews use synthetic data, not published results.**
 
 <details>
 <summary><strong>Oversampling: which points move and which must stay fixed?</strong></summary>
@@ -469,6 +469,78 @@ Compare ranks within series above with mean VUS-PR below.
 
 </details>
 
+<details>
+<summary><strong>Federated active learning: who gets labeled on the same budget?</strong></summary>
+
+<table width="100%">
+<tr>
+<td width="50%" align="center" valign="top">
+<strong>Does global balance imply local balance?</strong><br>
+<a href="examples/previews/fal_clients.png"><img src="examples/previews/fal_clients.png" alt="Does global balance imply local balance?" width="100%"></a><br>
+<code>fal_clients</code> · <sub><a href="https://arxiv.org/pdf/2603.10341#page=13">Zong & Huang · Fig. 4</a></sub><br>
+Compare missing classes in four partitions using circle area for counts.
+</td>
+<td width="50%" align="center" valign="top">
+<strong>Should the global or local model query labels?</strong><br>
+<a href="examples/previews/fal_selectors.png"><img src="examples/previews/fal_selectors.png" alt="Should the global or local model query labels?" width="100%"></a><br>
+<code>fal_selectors</code> · <sub><a href="https://arxiv.org/pdf/2603.10341#page=3">Zong & Huang · Fig. 1</a></sub><br>
+Compare two strategies on nine matched budgets.
+</td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top">
+<strong>What fraction of labeled samples are in the tail?</strong><br>
+<a href="examples/previews/fal_groups.png"><img src="examples/previews/fal_groups.png" alt="What fraction of labeled samples are in the tail?" width="100%"></a><br>
+<code>fal_groups</code> · <sub><a href="https://arxiv.org/pdf/2603.10341#page=4">Zong & Huang · Fig. 2</a></sub><br>
+Accumulate within each run before averaging shares.
+</td>
+<td width="50%" align="center" valign="top">
+<strong>Does switching the optimizer change the result?</strong><br>
+<a href="examples/previews/fal_optimizer.png"><img src="examples/previews/fal_optimizer.png" alt="Does switching the optimizer change the result?" width="100%"></a><br>
+<code>fal_optimizer</code> · <sub><a href="https://arxiv.org/pdf/2603.10341#page=16">Zong & Huang · Fig. 5</a></sub><br>
+Separate optimizers from selectors and count shared references once.
+</td>
+</tr>
+</table>
+
+</details>
+
+<details>
+<summary><strong>Federated long tails: priors, gradients and class accuracy</strong></summary>
+
+<table width="100%">
+<tr>
+<td width="50%" align="center" valign="top">
+<strong>Which common classes are locally scarce?</strong><br>
+<a href="examples/previews/grab_matrix.png"><img src="examples/previews/grab_matrix.png" alt="Which common classes are locally scarce?" width="100%"></a><br>
+<code>grab_matrix</code> · <sub><a href="https://proceedings.neurips.cc/paper_files/paper/2023/file/f4b8ddb9b1aa3cb11462d64a70b84db2-Paper-Conference.pdf#page=2">Xiao et al. · Fig. 2</a></sub><br>
+Align the global counts above each client-by-class matrix.
+</td>
+<td width="50%" align="center" valign="top">
+<strong>Can a near-zero mean hide client variation?</strong><br>
+<a href="examples/previews/grab_clients.png"><img src="examples/previews/grab_clients.png" alt="Can a near-zero mean hide client variation?" width="100%"></a><br>
+<code>grab_clients</code> · <sub><a href="https://proceedings.neurips.cc/paper_files/paper/2023/file/f4b8ddb9b1aa3cb11462d64a70b84db2-Paper-Conference.pdf#page=8">Xiao et al. · Fig. 4(a)</a></sub><br>
+The band is dispersion across clients, not a confidence interval across seeds.
+</td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top">
+<strong>Do better priors identify more tail classes?</strong><br>
+<a href="examples/previews/grab_prior.png"><img src="examples/previews/grab_prior.png" alt="Do better priors identify more tail classes?" width="100%"></a><br>
+<code>grab_prior</code> · <sub><a href="https://proceedings.neurips.cc/paper_files/paper/2023/file/f4b8ddb9b1aa3cb11462d64a70b84db2-Paper-Conference.pdf#page=8">Xiao et al. · Fig. 4(b)</a></sub><br>
+Solid lines use the left axis. Dashed lines use the right.
+</td>
+<td width="50%" align="center" valign="top">
+<strong>What happens to classes with few local examples?</strong><br>
+<a href="examples/previews/grab_class.png"><img src="examples/previews/grab_class.png" alt="What happens to classes with few local examples?" width="100%"></a><br>
+<code>grab_class</code> · <sub><a href="https://proceedings.neurips.cc/paper_files/paper/2023/file/f4b8ddb9b1aa3cb11462d64a70b84db2-Paper-Conference.pdf#page=8">Xiao et al. · Fig. 5(a)</a></sub><br>
+Read local training bars separately from class accuracy.
+</td>
+</tr>
+</table>
+
+</details>
+
 ## Quick start
 
 **1. Get the project.** Use Python 3.10 or newer. If you already downloaded the repository, run only the install command from its root.
@@ -591,6 +663,8 @@ Share a [project style](skills/paperfig-skill/references/project-style.json) or 
 | [Simplicial SMOTE](https://arxiv.org/pdf/2503.03418#page=7) | Separate printed ranks from recomputed comparisons on 21 tasks and 14 methods | Rounded scores introduce ties. Published bars do not transfer to new results |
 | [SMOTE distances](https://proceedings.mlr.press/v300/sakho26a.html) | Independently run uniform and Phoneme experiments and compare 216 plotted values | No original random state. Distance ratios do not measure classification performance |
 | [MC-CCR](https://arxiv.org/pdf/2004.03406#page=14) | Inspect 720 curve markers, including 120 zero-noise values checked against Table 5 | Five runs of two-fold CV are not the paper’s ten runs of ten-fold CV |
+| [FairFAL](https://arxiv.org/pdf/2603.10341#page=13) | All 400 client counts match the allocation replay; 453 of 456 Figure 3 values agree with the appendix at printed precision | A mean curve does not reveal paired seeds. Counts do not identify samples. |
+| [Fed-GraB](https://proceedings.neurips.cc/paper_files/paper/2023/file/f4b8ddb9b1aa3cb11462d64a70b84db2-Paper-Conference.pdf#page=8) | Checked nine quantitative panels. Figure 4(b) traces end at round 179 or 181. | No extrapolation to 200 rounds or assumption that the plotted distances compare probability vectors |
 | [RBU](https://arxiv.org/pdf/1906.00452#page=12) | Prepare Figures 4–6 from 31,200 published records; check the 48 Table 3 coefficients used for Figure 6 | The rest of the table and independent retraining |
 | [Nature Methods, Figs. 3 and 6](https://mauricioreyes.me/Publications/ReinkeNatureMethods2024.pdf#page=5) | The higher Dice prediction hits only one of three objects. The four AP values in Fig. 6a can be recalculated | Tie handling and integration differ. No patient records recovered |
 | [Region-size biases](https://arxiv.org/pdf/2104.08717) | Check 30 means in Tables 2–5. Fig. 2 follows a class mean more closely than a sum for the absolute penalty | No case distributions, clipped weight points or training logs recovered |
@@ -613,7 +687,7 @@ python skills/paperfig-skill/scripts/figures.py nb_outcomes out/rbu-input/nb_out
 
 </details>
 
-[Three imaging audits and de-identified slice inputs](skills/paperfig-skill/references/imaging.md) · [Five tabular studies: inputs, commands and discrepancies](skills/paperfig-skill/references/tabular.md) · [LVIS and Open Images inputs](skills/paperfig-skill/references/guide.md#检测与分割) · [Four supported PDFs](skills/paperfig-skill/references/guide.md#没有训练记录时) · [RBU checks](skills/paperfig-skill/references/guide.md#近邻采样与训练预算) · [Event and benchmark data](skills/paperfig-skill/references/guide.md#时序异常检测)
+[Federated learning: budgets, priors and gradients](skills/paperfig-skill/references/federated.md) · [Three imaging audits and de-identified slice inputs](skills/paperfig-skill/references/imaging.md) · [Five tabular studies: inputs, commands and discrepancies](skills/paperfig-skill/references/tabular.md) · [LVIS and Open Images inputs](skills/paperfig-skill/references/guide.md#检测与分割) · [Four supported PDFs](skills/paperfig-skill/references/guide.md#没有训练记录时) · [RBU checks](skills/paperfig-skill/references/guide.md#近邻采样与训练预算) · [Event and benchmark data](skills/paperfig-skill/references/guide.md#时序异常检测)
 
 ## Outputs
 

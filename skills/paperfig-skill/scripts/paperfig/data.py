@@ -58,6 +58,8 @@ def paired_scores(frame: pd.DataFrame) -> pd.DataFrame:
 # Only explicitly modeled design axes may cross the input isolation boundary.
 CROSSED = {
     "dataset": {
+        "grab_matrix",
+        "fal_benchmark",
         "voxel_delta",
         "voxel_budget",
         "voxel_intensity",
@@ -143,6 +145,7 @@ CROSSED = {
         "rbu_sweep",
     },
     "metric": {
+        "grab_prior",
         "mc_affected",
         "mc_clean_counts",
         "mc_noisy_counts",
@@ -167,6 +170,7 @@ CROSSED = {
         "type_ranks",
         "rbu_sweep",
     },
+    "seed": {"fal_groups", "fal_selectors", "fal_benchmark", "fal_optimizer", "fal_population"},
     "run": {"weight_norm", "query_accuracy", "query_yield", "query_noise", "rank_entropy"},
     "repeat": {
         "diversity",
@@ -208,6 +212,12 @@ def load_csv(source: Path, kind: str, demo: bool) -> pd.DataFrame:
             "rb_methods",
             "feature_cosine",
             "client_counts",
+            "fal_clients",
+            "grab_matrix",
+            "grab_prior",
+            "grab_trace",
+            "grab_clients",
+            "grab_pid",
             "hardness_bins",
             "replay_gradients",
             "sampler_panels",

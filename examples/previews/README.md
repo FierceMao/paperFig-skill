@@ -2,7 +2,7 @@
 
 [English](../../README.md) · [简体中文](../../README.zh-CN.md)
 
-**219 DEMOs.** All values are synthetic. Choose a question, open the preview at full size, then use its ID to generate a local CSV, caption and editable figure.
+**235 DEMOs.** All values are synthetic. Choose a question, open the preview at full size, then use its ID to generate a local CSV, caption and editable figure.
 
 所有预览使用模拟数据，不能当作论文结果。点击图片放大，点击出处核对原文。将命令中的图型编号换成任一缩略图下的编号。在仓库根目录运行：
 
@@ -362,9 +362,41 @@ python skills/paperfig-skill/scripts/gallery.py out/demo --only minority_types
 </details>
 
 <details>
-<summary><strong>Federation and groups / 联邦与群体 (6)</strong></summary>
+<summary><strong>Federation and groups / 联邦与群体 (22)</strong></summary>
 
 <table width="100%">
+<tr>
+<td width="50%" align="center" valign="top"><a href="grab_trace.png"><img src="grab_trace.png" alt="固定类别的累积正负梯度差" width="100%"></a><br><strong>固定类别的累积正负梯度差</strong><br><code>grab_trace</code><br><sub><a href="https://proceedings.neurips.cc/paper_files/paper/2023/file/f4b8ddb9b1aa3cb11462d64a70b84db2-Paper-Conference.pdf#page=2">fgrab · Fig. 1(b)</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="grab_matrix.png"><img src="grab_matrix.png" alt="全局长尾条带与局部类别热图" width="100%"></a><br><strong>全局长尾条带与局部类别热图</strong><br><code>grab_matrix</code><br><sub><a href="https://proceedings.neurips.cc/paper_files/paper/2023/file/f4b8ddb9b1aa3cb11462d64a70b84db2-Paper-Conference.pdf#page=2">fgrab · Fig. 2</a></sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="grab_clients.png"><img src="grab_clients.png" alt="跨客户端的梯度差均值与标准差" width="100%"></a><br><strong>跨客户端的梯度差均值与标准差</strong><br><code>grab_clients</code><br><sub><a href="https://proceedings.neurips.cc/paper_files/paper/2023/file/f4b8ddb9b1aa3cb11462d64a70b84db2-Paper-Conference.pdf#page=8">fgrab · Fig. 4(a)</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="grab_prior.png"><img src="grab_prior.png" alt="先验向量距离与尾类识别率" width="100%"></a><br><strong>先验向量距离与尾类识别率</strong><br><code>grab_prior</code><br><sub><a href="https://proceedings.neurips.cc/paper_files/paper/2023/file/f4b8ddb9b1aa3cb11462d64a70b84db2-Paper-Conference.pdf#page=8">fgrab · Fig. 4(b)</a></sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="grab_scope.png"><img src="grab_scope.png" alt="全局先验和本地先验的逐轮对照" width="100%"></a><br><strong>全局先验和本地先验的逐轮对照</strong><br><code>grab_scope</code><br><sub><a href="https://proceedings.neurips.cc/paper_files/paper/2023/file/f4b8ddb9b1aa3cb11462d64a70b84db2-Paper-Conference.pdf#page=8">fgrab · Fig. 4(c)</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="grab_class.png"><img src="grab_class.png" alt="局部训练频数与两种逐类准确率" width="100%"></a><br><strong>局部训练频数与两种逐类准确率</strong><br><code>grab_class</code><br><sub><a href="https://proceedings.neurips.cc/paper_files/paper/2023/file/f4b8ddb9b1aa3cb11462d64a70b84db2-Paper-Conference.pdf#page=8">fgrab · Fig. 5(a)</a></sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="grab_suffix.png"><img src="grab_suffix.png" alt="按尾部连续区间启用梯度平衡" width="100%"></a><br><strong>按尾部连续区间启用梯度平衡</strong><br><code>grab_suffix</code><br><sub><a href="https://proceedings.neurips.cc/paper_files/paper/2023/file/f4b8ddb9b1aa3cb11462d64a70b84db2-Paper-Conference.pdf#page=8">fgrab · Fig. 5(b)</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="grab_target.png"><img src="grab_target.png" alt="固定控制目标的敏感性曲线" width="100%"></a><br><strong>固定控制目标的敏感性曲线</strong><br><code>grab_target</code><br><sub><a href="https://proceedings.neurips.cc/paper_files/paper/2023/file/f4b8ddb9b1aa3cb11462d64a70b84db2-Paper-Conference.pdf#page=9">fgrab · Fig. 6(a)</a></sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="grab_pid.png"><img src="grab_pid.png" alt="比例积分微分参数的梯度轨迹" width="100%"></a><br><strong>比例积分微分参数的梯度轨迹</strong><br><code>grab_pid</code><br><sub><a href="https://proceedings.neurips.cc/paper_files/paper/2023/file/f4b8ddb9b1aa3cb11462d64a70b84db2-Paper-Conference.pdf#page=9">fgrab · Fig. 6(b)</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="grab_sweep.png"><img src="grab_sweep.png" alt="多档全局失衡比下的联邦方法对比" width="100%"></a><br><strong>多档全局失衡比下的联邦方法对比</strong><br><code>grab_sweep</code><br><sub><a href="https://proceedings.neurips.cc/paper_files/paper/2023/file/f4b8ddb9b1aa3cb11462d64a70b84db2-Paper-Conference.pdf#page=9">fgrab · Fig. 6(c)</a></sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="fal_selectors.png"><img src="fal_selectors.png" alt="全局或本地模型选择标注样本" width="100%"></a><br><strong>全局或本地模型选择标注样本</strong><br><code>fal_selectors</code><br><sub><a href="https://arxiv.org/pdf/2603.10341#page=3">factive · Fig. 1</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="fal_groups.png"><img src="fal_groups.png" alt="查询样本中头中尾三组的累计占比" width="100%"></a><br><strong>查询样本中头中尾三组的累计占比</strong><br><code>fal_groups</code><br><sub><a href="https://arxiv.org/pdf/2603.10341#page=4">factive · Fig. 2</a></sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="fal_clients.png"><img src="fal_clients.png" alt="客户端异质性与全局长尾的气泡矩阵" width="100%"></a><br><strong>客户端异质性与全局长尾的气泡矩阵</strong><br><code>fal_clients</code><br><sub><a href="https://arxiv.org/pdf/2603.10341#page=13">factive · Fig. 4</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="fal_benchmark.png"><img src="fal_benchmark.png" alt="联邦主动学习的多数据集预算网格" width="100%"></a><br><strong>联邦主动学习的多数据集预算网格</strong><br><code>fal_benchmark</code><br><sub><a href="https://arxiv.org/pdf/2603.10341#page=7">factive · Fig. 3</a></sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="fal_optimizer.png"><img src="fal_optimizer.png" alt="切换联邦优化器后的标注收益" width="100%"></a><br><strong>切换联邦优化器后的标注收益</strong><br><code>fal_optimizer</code><br><sub><a href="https://arxiv.org/pdf/2603.10341#page=16">factive · Fig. 5</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="fal_population.png"><img src="fal_population.png" alt="客户端数量与标注预算的交叉比较" width="100%"></a><br><strong>客户端数量与标注预算的交叉比较</strong><br><code>fal_population</code><br><sub><a href="https://arxiv.org/pdf/2603.10341#page=17">factive · Fig. 6</a></sub></td>
+</tr>
 <tr>
 <td width="50%" align="center" valign="top"><a href="federated_mix.png"><img src="federated_mix.png" alt="联邦轮次中的全局类别构成估计" width="100%"></a><br><strong>联邦轮次中的全局类别构成估计</strong><br><code>federated_mix</code><br><sub><a href="https://cdn.aaai.org/ojs/17219/17219-13-20713-1-2-20210518.pdf#page=6">fldetaaai · Fig. 2</a></sub></td>
 <td width="50%" align="center" valign="top"><a href="worst_group.png"><img src="worst_group.png" alt="整体错误与最差子群错误" width="100%"></a><br><strong>整体错误与最差子群错误</strong><br><code>worst_group</code><br><sub><a href="https://proceedings.mlr.press/v119/sagawa20a/sagawa20a.pdf#page=4">sagawa · Fig. 3</a></sub></td>

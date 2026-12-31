@@ -15,6 +15,22 @@ MODES = ("source", "manuscript", "adapted")
 
 # Search vocabulary is not a promise to compute each related metric.
 RELATED = {
+    "grab_trace": "Fed-GraB SGB gradient delta softmax Eqlv2 带符号差",
+    "grab_matrix": "Fed-GraB SGB non-IID local client heatmap distribution prior 标签分布",
+    "grab_clients": "Fed-GraB SGB gradient dispersion client mean standard deviation 跨设备方差",
+    "grab_prior": "Fed-GraB SGB DPA L2 tail recall prior 尾部估计 先验",
+    "grab_scope": "Fed-GraB SGB local global SGB 先验范围 test accuracy",
+    "grab_class": "Fed-GraB SGB per class recall Softmax FedAvg global model local count",
+    "grab_suffix": "Fed-GraB SGB DPA partially mounted mounting strategy 尾部覆盖 区间消融",
+    "grab_target": "Fed-GraB SGB control target sensitivity PID FedAvg 目标值",
+    "grab_pid": "Fed-GraB SGB PID controller parameters delta gradients 比例 微分 积分",
+    "grab_sweep": "Fed-GraB SGB FedAvg FedNova imbalance ratio global long tail 失衡比例",
+    "fal_selectors": "FairFAL selector AULC Wilcoxon Hodges Lehmann 全局 本地 主动选择",
+    "fal_groups": "FairFAL majority intermediate minority cumulative sampling quota head tail 类别 选样策略",
+    "fal_clients": "FairFAL dirichlet clients partition local imbalance bubble 异质 标签分布 长尾",
+    "fal_benchmark": "FairFAL active learning selector CIFAR query budget dataset 异质性",
+    "fal_optimizer": "FairFAL active learning selector CIFAR query budget optimizer FedProx SCAFFOLD",
+    "fal_population": "FairFAL active learning selector CIFAR query budget clients 异质性",
     "voxel_budget": "sample complexity training amount train test sensitivity precision gap 训练量 过拟合",
     "voxel_shift": "binary logit shift overfitting BRATS 前景 背景 真类 边界",
     "organ_shift": "KiTS 3D logit activations class imbalance 三维 器官",

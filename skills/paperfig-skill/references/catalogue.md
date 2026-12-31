@@ -1,6 +1,6 @@
 # 从实验问题选图
 
-219 种画法，27 个可交叉筛选的方向，95 篇公开来源。本地稿不计入公开论文。研讨会、改编和原图对照分别标注。公开来源包括通用统计方法论文。
+235 种画法，27 个可交叉筛选的方向，97 篇公开来源。本地稿不计入公开论文。研讨会、改编和原图对照分别标注。公开来源包括通用统计方法论文。
 
 先按问题找模板，再在技能根目录运行 `python scripts/gallery.py --describe 图型` 查看版本、计算、近似和限制。用 `python scripts/gallery.py out/sample --only 图型` 查看模拟 CSV 和绘图示例。方括号表示可选字段。页码按核对的 PDF 版本从 1 起计，链接可能指向出版页。不同协议不能直接比较。
 
@@ -11,7 +11,7 @@
 用 `--list --domain 方向名` 精确筛选；同一图可以属于多个方向。按文献查图见下方[论文索引](#论文索引)。
 
 - **不平衡回归**：`label_error`、`target_surface`、`feature_cosine`、`dir_zero_gain`、`rank_zero_gain`、`rank_matrices`
-- **主动学习与标注预算**：`category_growth`、`query_accuracy`、`query_yield`、`query_noise`、`query_tail`
+- **主动学习与标注预算**：`fal_selectors`、`fal_groups`、`fal_clients`、`fal_benchmark`、`fal_optimizer`、`fal_population`、`category_growth`、`query_accuracy`、`query_yield`、`query_noise`、`query_tail`
 - **代价敏感与阈值**：`grade_cost`、`range_scores`、`pa_sweep`、`uniform_pa`、`paired_roc_pr`、`cost_curve`、`pr_gain`、`am_risk`、`metric_paths`、`roc_envelope`、`sampling_cost`、`cost_interval`、`cost_difference`、`pr`、`roc`、`confusion`
 - **医学图像不平衡**：`voxel_budget`、`voxel_shift`、`organ_shift`、`lesion_shift`、`voxel_methods`、`organ_methods`、`voxel_delta`、`voxel_focal`、`voxel_intensity`、`voxel_counts`、`region_radar`、`region_penalties`、`region_lambda`、`dsc_violin`、`mask_overlay`、`region_temperature`、`mask_hits`、`mask_edges`、`mask_size`、`mask_artifact`、`rare_matrix`、`ece_size`、`patient_means`、`patient_dots`、`empty_cases`、`ap_ties`、`grade_cost`、`validation_dice`、`dice_schedule`
 - **半监督与伪标签**：`node_counts`、`soft_pseudo`、`anomaly_labels`、`pu_risk`、`ssl_grid`、`prior_path`、`ssl_test`、`topology_sweep`、`pu_f1`、`pu_meta_f1`、`confusion`
@@ -24,17 +24,17 @@
 - **数据流与概念漂移**：`online_recall`、`stream_gmean`、`item_drift`、`decayed_gmean`
 - **文本分类**：`emco_gamma`、`text_cooccurrence`、`label_inventory`、`fewshot_recall`
 - **时序异常检测**：`range_scores`、`pa_trace`、`pa_sweep`、`pa_correlation`、`uniform_pa`、`window_fone`、`event_timeline`、`zone_scores`、`series_examples`、`series_leaders`、`series_ranks`、`series_groups`、`anomaly_ratio`、`vus_pair`、`series_runtime`、`rank_entropy`
-- **标签分布偏移**：`object_centers`、`subset_mix`、`pixel_tail`、`class_mass`、`label_shift`、`ssl_grid`、`prior_path`、`ssl_test`、`ood_adapt`、`client_counts`、`budget_prior`、`roc_envelope`、`sampling_cost`、`shift_profile`、`worst_gain`
+- **标签分布偏移**：`grab_matrix`、`fal_clients`、`object_centers`、`subset_mix`、`pixel_tail`、`class_mass`、`label_shift`、`ssl_grid`、`prior_path`、`ssl_test`、`ood_adapt`、`client_counts`、`budget_prior`、`roc_envelope`、`sampling_cost`、`shift_profile`、`worst_gain`
 - **标签噪声与稳健性**：`mc_comparison`、`mc_noise`、`mc_noisy_counts`、`mc_affected`、`climb_robust`、`mask_agreement`、`difficulty`、`noise_auc`、`noise_kde`、`majority_error`、`rule_coverage`、`query_noise`、`minority_types`、`type_ranks`
 - **检测与语义分割**：`voxel_budget`、`voxel_shift`、`organ_shift`、`lesion_shift`、`voxel_methods`、`organ_methods`、`voxel_delta`、`voxel_focal`、`voxel_intensity`、`voxel_counts`、`region_radar`、`region_penalties`、`region_lambda`、`dsc_violin`、`mask_overlay`、`region_temperature`、`mask_hits`、`mask_edges`、`mask_size`、`mask_artifact`、`empty_cases`、`ap_ties`、`object_centers`、`image_cardinality`、`instance_ranks`、`mask_scale`、`mask_agreement`、`category_growth`、`subset_mix`、`evaluation_caps`、`mask_budget`、`ap_subset`、`image_tail`、`instance_thresholds`、`ap_windows`、`weight_gradients`、`positive_proposals`、`logit_balance`、`pixel_tail`、`validation_dice`、`dice_schedule`、`loss_cdf`、`gradient_ratio`、`segmentation`
 - **概率校准与错误诊断**：`voxel_shift`、`region_temperature`、`rare_matrix`、`ece_size`、`empty_cases`、`ap_ties`、`pa_trace`、`event_timeline`、`zone_scores`、`series_examples`、`anomaly_ratio`、`evaluation_caps`、`ap_subset`、`positive_proposals`、`reliability`、`paired_roc_pr`、`class_confusion`、`pr_gain`、`class_mass`、`smote_recall`、`ssl_test`、`error_concentration`、`metric_paths`、`decayed_gmean`、`cost_interval`、`cost_difference`、`confusion`、`calibration`
 - **正例与未标注学习**：`pu_risk`、`pu_f1`、`pu_meta_f1`
 - **类增量学习**：`incremental`、`replay_gradients`、`exemplar_sweep`、`lws_weights`、`task_gradients`
-- **联邦学习**：`federated_mix`、`client_counts`、`aggregate_accuracy`
-- **训练与计算预算**：`voxel_budget`、`region_lambda`、`climb_fone_time`、`climb_bac_time`、`window_fone`、`series_runtime`、`mask_budget`、`cost_tradeoff`、`climb_runtime`、`phase_error`、`smote_tree`、`mesa_budget`、`group_penalty`、`group_adjustment`、`pu_f1`、`query_accuracy`、`query_yield`、`overlap_auc`、`diffusion_weight`、`guidance_curve`、`fid_progress`、`rbu_sweep`、`budget_prior`、`exemplar_sweep`、`learning`、`budget`
-- **跨数据集统计**：`region_radar`、`dsc_violin`、`mc_clean_counts`、`mc_noisy_counts`、`simple_fone`、`simple_mcc`、`simple_sweep`、`climb_inventory`、`climb_robust`、`rb_radar`、`rb_energy`、`pa_correlation`、`series_leaders`、`series_ranks`、`series_groups`、`vus_pair`、`rank_entropy`、`pblo_significance`、`chre_box`、`pairwise`、`win_matrix`、`win_stack`、`posthoc_pair`、`nb_outcomes`、`type_ranks`、`ablation`、`rankmap`、`cd`、`holm`
+- **联邦学习**：`grab_trace`、`grab_matrix`、`grab_clients`、`grab_prior`、`grab_scope`、`grab_class`、`grab_suffix`、`grab_target`、`grab_pid`、`grab_sweep`、`fal_selectors`、`fal_groups`、`fal_clients`、`fal_benchmark`、`fal_optimizer`、`fal_population`、`federated_mix`、`client_counts`、`aggregate_accuracy`
+- **训练与计算预算**：`fal_optimizer`、`fal_population`、`voxel_budget`、`region_lambda`、`climb_fone_time`、`climb_bac_time`、`window_fone`、`series_runtime`、`mask_budget`、`cost_tradeoff`、`climb_runtime`、`phase_error`、`smote_tree`、`mesa_budget`、`group_penalty`、`group_adjustment`、`pu_f1`、`query_accuracy`、`query_yield`、`overlap_auc`、`diffusion_weight`、`guidance_curve`、`fid_progress`、`rbu_sweep`、`budget_prior`、`exemplar_sweep`、`learning`、`budget`
+- **跨数据集统计**：`fal_benchmark`、`region_radar`、`dsc_violin`、`mc_clean_counts`、`mc_noisy_counts`、`simple_fone`、`simple_mcc`、`simple_sweep`、`climb_inventory`、`climb_robust`、`rb_radar`、`rb_energy`、`pa_correlation`、`series_leaders`、`series_ranks`、`series_groups`、`vus_pair`、`rank_entropy`、`pblo_significance`、`chre_box`、`pairwise`、`win_matrix`、`win_stack`、`posthoc_pair`、`nb_outcomes`、`type_ranks`、`ablation`、`rankmap`、`cd`、`holm`
 - **采样与类重叠**：`voxel_intensity`、`mc_orbits`、`mc_binary`、`mc_decomposition`、`mc_comparison`、`mc_clean_counts`、`mc_noise`、`mc_noisy_counts`、`simple_shapes`、`simple_fone`、`simple_mcc`、`simple_sweep`、`phoneme_diversity`、`absolute_distance`、`rb_radar`、`rb_energy`、`rb_spheres`、`rb_regions`、`rb_methods`、`pblo_density`、`pblo_marginal`、`pblo_sensitivity`、`rbu_field`、`difficulty`、`chre_samples`、`diversity`、`minority_field`、`smote_tree`、`smote_recall`、`sampler_panels`、`am_risk`、`hardness_bins`、`overlap_auc`、`minority_types`、`rbu_sweep`、`nb_outcomes`、`type_ranks`、`budget_prior`、`sampling_cost`、`stage_balance`、`samples`、`boundary`、`marginal`、`overlap`、`sensitivity`
-- **长尾多分类**：`organ_shift`、`voxel_counts`、`mc_decomposition`、`mc_affected`、`climb_inventory`、`instance_ranks`、`image_tail`、`instance_thresholds`、`ap_windows`、`weight_gradients`、`logit_balance`、`effective_n`、`phase_error`、`weight_norm`、`class_confusion`、`lt_grid`、`lt_average`、`expert_usage`、`class_mass`、`class_accuracy`、`incremental`、`head_sampler`、`graph_margin`、`ood_errors`、`ood_adapt`、`aggregate_accuracy`、`query_tail`、`replay_gradients`、`fid_gain`、`fid_by_class`、`exemplar_sweep`、`lws_weights`、`tail`、`shot`
+- **长尾多分类**：`grab_trace`、`grab_matrix`、`grab_clients`、`grab_prior`、`grab_scope`、`grab_class`、`grab_suffix`、`grab_target`、`grab_pid`、`grab_sweep`、`fal_groups`、`organ_shift`、`voxel_counts`、`mc_decomposition`、`mc_affected`、`climb_inventory`、`instance_ranks`、`image_tail`、`instance_thresholds`、`ap_windows`、`weight_gradients`、`logit_balance`、`effective_n`、`phase_error`、`weight_norm`、`class_confusion`、`lt_grid`、`lt_average`、`expert_usage`、`class_mass`、`class_accuracy`、`incremental`、`head_sampler`、`graph_margin`、`ood_errors`、`ood_adapt`、`aggregate_accuracy`、`query_tail`、`replay_gradients`、`fid_gain`、`fid_by_class`、`exemplar_sweep`、`lws_weights`、`tail`、`shot`
 - **长尾生成模型**：`generated_mix`、`diffusion_field`、`fid_gain`、`diffusion_weight`、`guidance_curve`、`fid_by_class`、`fid_progress`
 - **集成与专家模型**：`climb_robust`、`climb_fone_time`、`climb_bac_time`、`pairwise`、`cost_tradeoff`、`win_matrix`、`climb_runtime`、`expert_usage`、`win_stack`、`kappa_plane`、`mesa_budget`、`hardness_bins`、`overlap_auc`、`budget`
 
@@ -79,8 +79,10 @@
 | `emc` | [Extrapolated Markov Chain Oversampling Method for Imbalanced Text Classification](https://jmlr.org/papers/volume27/24-0428/24-0428.pdf)<br>Avela & Ilmonen · JMLR 2026 | `emco_gamma` | `sensitivity` |
 | `eql` | [Equalization Loss v2: A New Gradient Balance Approach for Long-Tailed Object Detection](https://arxiv.org/pdf/2012.08548)<br>Tan et al. · CVPR 2021 | `gradient_ratio` | 无 |
 | `eql_v1` | [Equalization Loss for Long-Tailed Object Recognition](https://arxiv.org/pdf/2003.05176)<br>Tan et al. · CVPR 2020 | `weight_gradients`、`positive_proposals` | 无 |
+| `factive` | [Federated Active Learning Under Extreme Non-IID and Global Class Imbalance](https://arxiv.org/pdf/2603.10341) · [作者代码与结果](https://github.com/chenchenzong/FairFAL/tree/ca14e07bad60c1d1d29a5cb1d6bc8ff81269e87e)<br>Zong & Huang · CVPR 2026 | `fal_selectors`、`fal_groups`、`fal_clients`、`fal_benchmark`、`fal_optimizer`、`fal_population` | 无 |
 | `fedlc` | [Federated Learning with Label Distribution Skew via Logits Calibration](https://proceedings.mlr.press/v162/zhang22p/zhang22p.pdf)<br>Zhang et al. · ICML 2022 | `client_counts`、`aggregate_accuracy` | 无 |
 | `fewtext` | [Few-Shot and Zero-Shot Multi-Label Learning for Structured Label Spaces](https://aclanthology.org/D18-1352.pdf)<br>Rios & Kavuluru · EMNLP 2018 | `label_inventory`、`fewshot_recall` | 无 |
+| `fgrab` | [Fed-GraB: Federated Long-tailed Learning with Self-Adjusting Gradient Balancer](https://proceedings.neurips.cc/paper_files/paper/2023/file/f4b8ddb9b1aa3cb11462d64a70b84db2-Paper-Conference.pdf) · [作者代码与结果](https://github.com/ZackZikaiXiao/FedGraB/tree/7394da67dc313ee2dddf82bf19ba100778709100)<br>Xiao et al. · NeurIPS 2023 | `grab_trace`、`grab_matrix`、`grab_clients`、`grab_prior`、`grab_scope`、`grab_class`、`grab_suffix`、`grab_target`、`grab_pid`、`grab_sweep` | 无 |
 | `fldetaaai` | [Addressing Class Imbalance in Federated Learning](https://cdn.aaai.org/ojs/17219/17219-13-20713-1-2-20210518.pdf)<br>Wang et al. · AAAI 2021 | `federated_mix` | 无 |
 | `focal` | [Focal Loss for Dense Object Detection](https://arxiv.org/pdf/1708.02002)<br>Lin et al. · ICCV 2017 | `loss_cdf` | 无 |
 | `galaxy` | [GALAXY: Graph-based Active Learning at the Extreme](https://proceedings.mlr.press/v162/zhang22k/zhang22k.pdf)<br>Zhang et al. · ICML 2022 | `query_accuracy`、`query_yield` | 无 |
@@ -140,6 +142,33 @@
 | `wei` | [Towards Realistic Long-Tailed Semi-Supervised Learning: Consistency Is All You Need](https://palm.seu.edu.cn/weit/paper/CVPR2023_ACR.pdf)<br>Wei et al. · CVPR 2023 | `prior_path`、`ssl_test` | `confusion` |
 | `weiss00` | [A Quantitative Study of Small Disjuncts](https://cdn.aaai.org/AAAI/2000/AAAI00-102.pdf)<br>Weiss & Hirsh · AAAI 2000 | `disjunct_bins`、`error_concentration` | 无 |
 | `weiss95` | [Learning with Rare Cases and Small Disjuncts](https://storm.cis.fordham.edu/gweiss/papers/ml95.pdf)<br>Weiss · ICML 1995 | `rule_coverage` | 无 |
+
+## 联邦与群体
+
+| 问题与模板 | 依据 | CSV 表头 |
+|---|---|---|
+| 同一类别的带符号差值在三种更新规则下如何漂移？<br>`grab_trace` | 正式论文对照<br>[Xiao et al. · NeurIPS 2023 · Fig. 1(b) · PDF p. 2](https://proceedings.neurips.cc/paper_files/paper/2023/file/f4b8ddb9b1aa3cb11462d64a70b84db2-Paper-Conference.pdf#page=2) | `method iteration delta basis` |
+| 哪些类别在全局常见，却在部分客户端近乎缺失？<br>`grab_matrix` | 正式论文对照<br>[Xiao et al. · NeurIPS 2023 · Fig. 2 · PDF p. 2](https://proceedings.neurips.cc/paper_files/paper/2023/file/f4b8ddb9b1aa3cb11462d64a70b84db2-Paper-Conference.pdf#page=2) | `dataset client label count` |
+| 均值接近零时，不同客户端的轨迹是否仍分散？<br>`grab_clients` | 正式论文对照<br>[Xiao et al. · NeurIPS 2023 · Fig. 4(a) · PDF p. 8](https://proceedings.neurips.cc/paper_files/paper/2023/file/f4b8ddb9b1aa3cb11462d64a70b84db2-Paper-Conference.pdf#page=8) | `method iteration delta sd basis` |
+| 先验估计误差下降时，真实尾类是否也更容易被识别？<br>`grab_prior` | 正式论文对照<br>[Xiao et al. · NeurIPS 2023 · Fig. 4(b) · PDF p. 8](https://proceedings.neurips.cc/paper_files/paper/2023/file/f4b8ddb9b1aa3cb11462d64a70b84db2-Paper-Conference.pdf#page=8) | `ratio round metric value basis` |
+| 把全局先验改成本地频数后，同一轮次的测试表现怎样变化？<br>`grab_scope` | 正式论文对照<br>[Xiao et al. · NeurIPS 2023 · Fig. 4(c) · PDF p. 8](https://proceedings.neurips.cc/paper_files/paper/2023/file/f4b8ddb9b1aa3cb11462d64a70b84db2-Paper-Conference.pdf#page=8) | `method round accuracy ratio basis` |
+| 局部样本少的类别，在接收全局模型并更新后是否仍识别较差？<br>`grab_class` | 正式论文对照<br>[Xiao et al. · NeurIPS 2023 · Fig. 5(a) · PDF p. 8](https://proceedings.neurips.cc/paper_files/paper/2023/file/f4b8ddb9b1aa3cb11462d64a70b84db2-Paper-Conference.pdf#page=8) | `label count baseline proposed basis` |
+| 只在末尾若干类别启用平衡器，与使用先验的完整配置相比如何？<br>`grab_suffix` | 正式论文对照<br>[Xiao et al. · NeurIPS 2023 · Fig. 5(b) · PDF p. 8](https://proceedings.neurips.cc/paper_files/paper/2023/file/f4b8ddb9b1aa3cb11462d64a70b84db2-Paper-Conference.pdf#page=8) | `first last accuracy dpa basis` |
+| 改变控制目标时，准确率相对固定 FedAvg 参考怎样变化？<br>`grab_target` | 正式论文对照<br>[Xiao et al. · NeurIPS 2023 · Fig. 6(a) · PDF p. 9](https://proceedings.neurips.cc/paper_files/paper/2023/file/f4b8ddb9b1aa3cb11462d64a70b84db2-Paper-Conference.pdf#page=9) | `target accuracy fedavg basis` |
+| 逐步加入比例、微分和积分项后，梯度差如何围绕零波动？<br>`grab_pid` | 正式论文对照<br>[Xiao et al. · NeurIPS 2023 · Fig. 6(b) · PDF p. 9](https://proceedings.neurips.cc/paper_files/paper/2023/file/f4b8ddb9b1aa3cb11462d64a70b84db2-Paper-Conference.pdf#page=9) | `method iteration delta basis` |
+| 全局类别先验越来越偏斜时，三种算法的测试表现如何变化？<br>`grab_sweep` | 正式论文对照<br>[Xiao et al. · NeurIPS 2023 · Fig. 6(c) · PDF p. 9](https://proceedings.neurips.cc/paper_files/paper/2023/file/f4b8ddb9b1aa3cb11462d64a70b84db2-Paper-Conference.pdf#page=9) | `method ratio accuracy basis` |
+| 同一选择策略和标注预算下，全局查询器与本地查询器哪个更好？<br>`fal_selectors` | 正式论文对照<br>[Zong & Huang · CVPR 2026 · Fig. 1 · PDF p. 3](https://arxiv.org/pdf/2603.10341#page=3) | `alpha rho strategy selector seed fraction accuracy` |
+| 两个查询器在同样预算下分别积累了多少头部、中间和尾部样本？<br>`fal_groups` | 正式论文对照<br>[Zong & Huang · CVPR 2026 · Fig. 2 · PDF p. 4](https://arxiv.org/pdf/2603.10341#page=4) | `alpha rho selector seed cycle group basis value` |
+| 全局类别均衡时，单个客户端仍可能完全没有某些类别吗？<br>`fal_clients` | 正式论文对照<br>[Zong & Huang · CVPR 2026 · Fig. 4 · PDF p. 13](https://arxiv.org/pdf/2603.10341#page=13) | `alpha rho client label count` |
+| 不同数据集上，全局与本地选样的预算曲线如何变化？<br>`fal_benchmark` | 正式论文对照<br>[Zong & Huang · CVPR 2026 · Fig. 3 · PDF p. 7](https://arxiv.org/pdf/2603.10341#page=7) | `alpha rho dataset method selector seed fraction accuracy` |
+| 更换联邦训练框架，主动选样的相对收益是否稳定？<br>`fal_optimizer` | 正式论文对照<br>[Zong & Huang · CVPR 2026 · Fig. 5 · PDF p. 16](https://arxiv.org/pdf/2603.10341#page=16) | `alpha rho optimizer method selector seed fraction accuracy` |
+| 改为更多客户端后，在相同标注比例下谁的表现变化更大？<br>`fal_population` | 正式论文对照<br>[Zong & Huang · CVPR 2026 · Fig. 6 · PDF p. 17](https://arxiv.org/pdf/2603.10341#page=17) | `alpha rho clients method selector seed fraction accuracy` |
+| 估计的全局类别构成是否跟随真实的轮间变化？<br>`federated_mix` | 正式论文对照<br>[Wang et al. · AAAI 2021 · Fig. 2 · PDF p. 6](https://cdn.aaai.org/ojs/17219/17219-13-20713-1-2-20210518.pdf#page=6) | `dataset round class estimate actual` |
+| 模型变大时，平均错误下降是否伴随最差组泛化改善？<br>`worst_group` | 正式论文对照<br>[Sagawa et al. · ICML 2020 · Fig. 3 · PDF p. 4](https://proceedings.mlr.press/v119/sagawa20a/sagawa20a.pdf#page=4) | `dataset dimension size phase group errors total` |
+| 同一个训练集按分片或按类别随机分配，哪些客户端缺少哪些类？<br>`client_counts` | 正式论文对照<br>[Zhang et al. · ICML 2022 · Fig. 4 · PDF p. 6](https://proceedings.mlr.press/v162/zhang22p/zhang22p.pdf#page=6) | `partition client label count` |
+| 同一全局模型初始化下，局部更新和聚合后的逐类表现有何差异？<br>`aggregate_accuracy` | 正式论文对照<br>[Zhang et al. · ICML 2022 · Fig. 6 · PDF p. 8](https://proceedings.mlr.press/v162/zhang22p/zhang22p.pdf#page=8) | `stage method client label correct test_n` |
+| 整体训练准确率很高时，稀少交叉子群的验证准确率是否也高？<br>`group_penalty` | 正式论文对照<br>[Sagawa et al. · ICLR 2020 · Fig. 2 · PDF p. 5](https://arxiv.org/pdf/1911.08731#page=5) | `setting group partition step correct support` |
+| 增加组调整系数会改善低频子群，还是损害其他子群？<br>`group_adjustment` | 正式论文对照<br>[Sagawa et al. · ICLR 2020 · Fig. 3 · PDF p. 7](https://arxiv.org/pdf/1911.08731#page=7) | `setting group partition step correct support` |
 
 ## 检测与分割
 
@@ -389,17 +418,6 @@
 | 当训练异常中有更多已知标签时，半监督和监督方法分别受益多少？<br>`anomaly_labels` | 正式论文对照<br>[Han et al. · NeurIPS · Datasets and Benchmarks 2022 · Fig. 4(b) · PDF p. 7](https://proceedings.neurips.cc/paper_files/paper/2022/file/cf93972b116ca5268827d575f2cc226b-Paper-Datasets_and_Benchmarks.pdf#page=7) | `dataset method regime labeled repeat auroc` |
 | 已知类被误拒与未知样本被误收，分别集中在哪些类？<br>`ood_errors` | 正式论文对照<br>[Liu et al. · NeurIPS 2024 · Fig. 1(a) · PDF p. 2](https://proceedings.neurips.cc/paper_files/paper/2024/file/c554c1305b8f4f993db4738a9c633d14-Paper-Conference.pdf#page=2) | `method label train_n id_rejected ood_accepted` |
 | 输入适应算法的真实分布外样本占比如何影响平均检测 AUC？<br>`ood_adapt` | 正式论文对照<br>[Miao et al. · NeurIPS 2024 · Fig. 3 · PDF p. 10](https://proceedings.neurips.cc/paper_files/paper/2024/file/ee657707107aa886da19ef6c4b311975-Paper-Conference.pdf#page=10) | `method ood_set ood_fraction auc` |
-
-## 联邦与群体
-
-| 问题与模板 | 依据 | CSV 表头 |
-|---|---|---|
-| 估计的全局类别构成是否跟随真实的轮间变化？<br>`federated_mix` | 正式论文对照<br>[Wang et al. · AAAI 2021 · Fig. 2 · PDF p. 6](https://cdn.aaai.org/ojs/17219/17219-13-20713-1-2-20210518.pdf#page=6) | `dataset round class estimate actual` |
-| 模型变大时，平均错误下降是否伴随最差组泛化改善？<br>`worst_group` | 正式论文对照<br>[Sagawa et al. · ICML 2020 · Fig. 3 · PDF p. 4](https://proceedings.mlr.press/v119/sagawa20a/sagawa20a.pdf#page=4) | `dataset dimension size phase group errors total` |
-| 同一个训练集按分片或按类别随机分配，哪些客户端缺少哪些类？<br>`client_counts` | 正式论文对照<br>[Zhang et al. · ICML 2022 · Fig. 4 · PDF p. 6](https://proceedings.mlr.press/v162/zhang22p/zhang22p.pdf#page=6) | `partition client label count` |
-| 同一全局模型初始化下，局部更新和聚合后的逐类表现有何差异？<br>`aggregate_accuracy` | 正式论文对照<br>[Zhang et al. · ICML 2022 · Fig. 6 · PDF p. 8](https://proceedings.mlr.press/v162/zhang22p/zhang22p.pdf#page=8) | `stage method client label correct test_n` |
-| 整体训练准确率很高时，稀少交叉子群的验证准确率是否也高？<br>`group_penalty` | 正式论文对照<br>[Sagawa et al. · ICLR 2020 · Fig. 2 · PDF p. 5](https://arxiv.org/pdf/1911.08731#page=5) | `setting group partition step correct support` |
-| 增加组调整系数会改善低频子群，还是损害其他子群？<br>`group_adjustment` | 正式论文对照<br>[Sagawa et al. · ICLR 2020 · Fig. 3 · PDF p. 7](https://arxiv.org/pdf/1911.08731#page=7) | `setting group partition step correct support` |
 
 ## 不平衡回归
 

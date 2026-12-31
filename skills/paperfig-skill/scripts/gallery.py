@@ -45,6 +45,8 @@ from paperfig.mc_examples import mc_examples
 from paperfig.imaging_examples import imaging_examples
 from paperfig.region_examples import region_examples
 from paperfig.voxel_examples import voxel_examples
+from paperfig.fal_examples import fal_examples
+from paperfig.grab_examples import grab_examples
 from paperfig.style import add_style_args, download_href, read_style, resolve
 
 SEED = 173
@@ -195,6 +197,8 @@ def examples(selected: set[str] | None = None) -> dict:
         imaging_examples: "mask_checks patient_checks metric_conventions",
         region_examples: "region_terms region_compare region_overlay",
         voxel_examples: "voxel_metrics voxel_logits",
+        fal_examples: "fal_panels fal_compare",
+        grab_examples: "grab_dynamics grab_comparison",
         general_examples: "spatial comparison trends predictions tail",
         paper_examples: "pblo_density pblo_stats resampling benchmark robustness diagnostics recognition factorial",
         domain_examples: "multilabel evaluation vision shift regression streams",

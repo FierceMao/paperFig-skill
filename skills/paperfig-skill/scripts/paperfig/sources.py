@@ -1,6 +1,12 @@
 """Dispatch table for paper-specific visual and statistical recipes."""
 
 from .pblo_density import plot_density
+from .fal_panels import plot_fal_clients, plot_fal_factors
+from .fal_compare import plot_fal_comparison
+from .grab_dynamics import plot_grab_gradients, plot_grab_prior, plot_grab_matrix
+from .grab_comparison import (
+    plot_grab_class, plot_grab_scope, plot_grab_suffix, plot_grab_sweep, plot_grab_target,
+)
 from .mask_checks import plot_overlap, plot_surface
 from .region_terms import plot_penalties, plot_sharpening
 from .region_compare import plot_radar as plot_region_radar, plot_lambda, plot_dsc_violin
@@ -93,6 +99,22 @@ from .series_ranks import plot_series_leaders, plot_series_ranking
 from .rank_entropy import plot_rank_entropy
 
 SOURCE_PLOTS = {
+    "grab_trace": plot_grab_gradients,
+    "grab_matrix": plot_grab_matrix,
+    "grab_clients": plot_grab_gradients,
+    "grab_prior": plot_grab_prior,
+    "grab_scope": plot_grab_scope,
+    "grab_class": plot_grab_class,
+    "grab_suffix": plot_grab_suffix,
+    "grab_target": plot_grab_target,
+    "grab_pid": plot_grab_gradients,
+    "grab_sweep": plot_grab_sweep,
+    "fal_selectors": plot_fal_factors,
+    "fal_groups": plot_fal_factors,
+    "fal_clients": plot_fal_clients,
+    "fal_benchmark": plot_fal_comparison,
+    "fal_optimizer": plot_fal_comparison,
+    "fal_population": plot_fal_comparison,
     "voxel_budget": plot_voxel_budget,
     "voxel_shift": plot_voxel_logits,
     "organ_shift": plot_voxel_logits,
