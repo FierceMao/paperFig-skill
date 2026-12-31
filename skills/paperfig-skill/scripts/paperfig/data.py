@@ -58,6 +58,14 @@ def paired_scores(frame: pd.DataFrame) -> pd.DataFrame:
 # Only explicitly modeled design axes may cross the input isolation boundary.
 CROSSED = {
     "dataset": {
+        "range_scores",
+        "pa_correlation",
+        "window_fone",
+        "series_examples",
+        "series_leaders",
+        "series_ranks",
+        "series_runtime",
+        "rank_entropy",
         "image_cardinality",
         "mask_scale",
         "object_centers",
@@ -117,6 +125,7 @@ CROSSED = {
         "rbu_sweep",
     },
     "metric": {
+        "rank_entropy",
         "ablation",
         "pblo_sensitivity",
         "chre_box",
@@ -126,7 +135,7 @@ CROSSED = {
         "rbu_sweep",
     },
     "classifier": {"chre_box", "win_stack", "type_ranks", "rbu_sweep"},
-    "run": {"weight_norm", "query_accuracy", "query_yield", "query_noise"},
+    "run": {"weight_norm", "query_accuracy", "query_yield", "query_noise", "rank_entropy"},
     "repeat": {
         "diversity",
         "scale_auc",

@@ -1,5 +1,58 @@
 {
   "papers": {
+    "tatrange": {
+      "author": "Tatbul et al.",
+      "venue": "NeurIPS",
+      "year": 2018,
+      "title": "Precision and Recall for Time Series",
+      "url": "https://proceedings.neurips.cc/paper/2018/file/8f468c873a32bb0619eaeb2050ba45d1-Paper.pdf",
+      "alternate": "https://proceedings.neurips.cc/paper/2018/hash/8f468c873a32bb0619eaeb2050ba45d1-Abstract.html",
+      "check": "公式 (3)–(10)、图 2 和图 3、§§4.3、5.1–5.2 及第 7 页的解释",
+      "version": "按会议论文页码。图 3 的存在性权重为 0，事件级曲线使用重叠区间数的倒数，非所有评价场景都采用这一组参数。"
+    },
+    "rigor": {
+      "author": "Kim et al.",
+      "venue": "AAAI",
+      "year": 2022,
+      "title": "Towards a Rigorous Evaluation of Time-Series Anomaly Detection",
+      "url": "https://cdn.aaai.org/ojs/20680/20680-13-24693-1-2-20220628.pdf",
+      "alternate": "https://arxiv.org/pdf/2109.05257",
+      "check": "会议图 1、2、4–6，表 2、§§3.2、4.2、5.2–5.5 及扩展版附录 A1.1，原图矢量路径",
+      "version": "主图号以 AAAI 36(7) 会议 PDF 为准。arXiv v2 第 9 页有附录式 (9)–(10)。图 2、4、6 与正文或表格有细节差异，分别在对应模板说明。"
+    },
+    "affiliation": {
+      "author": "Huet et al.",
+      "venue": "KDD",
+      "year": 2022,
+      "title": "Local Evaluation of Time Series Anomaly Detection Algorithms",
+      "url": "https://ahstat.github.io/images/2022-anomaly1-kdd-paper.pdf",
+      "alternate": "https://doi.org/10.1145/3534678.3539339",
+      "implementation": "https://github.com/ahstat/affiliation-metrics-py/tree/8d8449858096bbade6a6e70848d05c9cc9b846fe/data",
+      "check": "作者会议版图 3、4，表 4、5，附录 A.1 和 C.3，三组公开标签、逐点预测与 NYC-Taxi 原序列",
+      "version": "使用作者 PDF 的物理页。图 3 的预测用已发布记录，图 4 的积分和式 (25) 排印系数不一致；保留核对说明。"
+    },
+    "tsbad": {
+      "author": "Liu & Paparrizos",
+      "venue": "NeurIPS Datasets and Benchmarks",
+      "year": 2024,
+      "title": "The Elephant in the Room: Towards A Reliable Time-Series Anomaly Detection Benchmark",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/c3f3c690b7a99fba16d0efd35cb83b2c-Paper-Datasets_and_Benchmarks_Track.pdf",
+      "alternate": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/c3f3c690b7a99fba16d0efd35cb83b2c-Abstract-Datasets_and_Benchmarks_Track.html",
+      "implementation": "https://github.com/TheDatumOrg/TSB-AD/tree/82484f04427cb1a6f9265063a7a81594310d5d8a/benchmark_exp",
+      "check": "正文图 7、8，附录图 9、11–14、16、17，§§5.2、D.1–D.4，作者 2024 年表、样例和分析笔记",
+      "version": "采用 NeurIPS 2024 Datasets and Benchmarks 正式论文和合并附录，作者 2024-12-05 快照。VUS-PR 为已计算的逐序列输入，未从原始分数重新计算 VUS。"
+    },
+    "vus": {
+      "author": "Paparrizos et al.",
+      "venue": "PVLDB",
+      "year": 2022,
+      "title": "Volume Under the Surface: A New Accuracy Evaluation Measure for Time-Series Anomaly Detection",
+      "url": "https://www.vldb.org/pvldb/vol15/p2774-paparrizos.pdf",
+      "alternate": "https://doi.org/10.14778/3551793.3551830",
+      "implementation": "https://github.com/TheDatumOrg/VUS/tree/42b0d135398d8a45234614e01ddfb7a6f71be58e/experiments/entropyAnalysis",
+      "check": "第 15 卷第 11 期图 11、§5.5 和作者 Accuracy_evaluation.ipynb 的秩、熵与指标族，核读 acc_eval.py",
+      "version": "按 PVLDB 原刊 PDF。论文描述 10 次，作者快照生成器循环 5 次；输入需显式记录重复次数，不补缺失实验。"
+    },
     "lvis": {
       "author": "Gupta et al.",
       "venue": "CVPR",
@@ -784,6 +837,406 @@
     }
   },
   "styles": {
+    "range_scores": {
+      "name": "事件和逐点指标对比",
+      "group": "时序异常",
+      "domains": [
+        "时序异常检测",
+        "开放集与异常检测",
+        "代价敏感与阈值"
+      ],
+      "question": "同一批预测里，按点命中和按事件覆盖得出的结论是否一致？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "tatrange",
+          "Fig. 3"
+        ]
+      ],
+      "page": 6,
+      "section": "§§4.3、5.1–5.2，图 2、3 与式 (3)–(10)",
+      "visual": "三幅黑白分组柱，召回、精确率和 F1 分开，位置偏好用纹理区分。",
+      "mapping": "按时间连续性合并正例。先算逐点指标及单点区间的退化对照。事件召回存在性权重取零，各区间的命中位置权重占比除以相交事件数后等权平均；精确率交换参考与预测，以均匀位置计。各组 F1 用对应精确率和召回率的调和均值。",
+      "convention": "支持 1 至 9 条序列、同一检测器，序列内编号连续。相邻异常点合并，未命中区间贡献零。全无预测时精确率未定义，拒绝作图。",
+      "risk": "只有单点区间的退化形式与逐点评价恒等。存在性奖励、位置权重和片段惩罚改变结论；其他论文中同名 RP/RR 不一定采用同一配置。",
+      "fields": "dataset method step truth prediction"
+    },
+    "pa_trace": {
+      "name": "点调整前的分数与调整后的预测",
+      "group": "时序异常",
+      "domains": [
+        "时序异常检测",
+        "开放集与异常检测",
+        "概率校准与错误诊断"
+      ],
+      "question": "为什么两种差异很大的分数能得到完全一样的调整后预测？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "rigor",
+          "Fig. 1(a)"
+        ]
+      ],
+      "page": 1,
+      "section": "§§1、3.1，式 (1)、(4)，图 1(a)",
+      "visual": "上、下分数轨迹使用虚线阈值和统一真实异常底纹；中间绘制共享的二值阶梯。",
+      "mapping": "同一序列按各方法固定阈值取严格大于的点，真实事件内至少命中一个就填满该事件；事件外不改变预测。",
+      "convention": "仅两种方法的调整后整条二值轨迹完全一致时共用中轨。若不同请改用 pa_sweep。原图的箭头改为对齐的时间轴。",
+      "risk": "点调整利用评估标签，只能用于事后评价。相同的调整结果绝不等于相同的告警时间。",
+      "fields": "method step truth score threshold"
+    },
+    "pa_sweep": {
+      "name": "覆盖率阈值与点调整 F1",
+      "group": "时序异常",
+      "domains": [
+        "时序异常检测",
+        "开放集与异常检测",
+        "代价敏感与阈值"
+      ],
+      "question": "要求命中更大比例的异常段后，检测性能还稳定吗？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "rigor",
+          "Fig. 6"
+        ]
+      ],
+      "page": 7,
+      "section": "§4.2 PA%K 与 §5.5，会议图 6",
+      "visual": "两条带标记曲线附同色面积，横轴为 0 至 100 的覆盖要求，图例给归一化面积。",
+      "mapping": "同一序列、每方法一条分数与固定阈值。逐点分数大于阈值才命中；事件命中比例严格大于 K% 时才补齐。其余命中和事件外误报保留，按全序列 TP、FP、FN 求 F1。",
+      "convention": "按正文取 0 至 100 每 10 一档，共 11 点。图中靠近零处还有密集点，不猜其来源。面积用梯形法除以 100。原研究提到择优阈值但未给逐 K 的搜索日志，这里固定外部阈值。",
+      "risk": "K=0 为普通 PA，K=100 为未调整 F1。不能只在测试集寻找最佳阈值。面积不是常见的 PR-AUC，阴影也不是误差带。",
+      "fields": "method step truth score threshold"
+    },
+    "pa_correlation": {
+      "name": "两种 F1 的方法间相关性",
+      "group": "时序异常",
+      "domains": [
+        "时序异常检测",
+        "开放集与异常检测",
+        "跨数据集统计"
+      ],
+      "question": "点调整后，方法的排序和原有分数相关吗？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "rigor",
+          "Fig. 4"
+        ]
+      ],
+      "page": 6,
+      "section": "§5.3、图 4 与表 2",
+      "visual": "并列散点，左金色星形、右蓝色圆点，各面板旁标出 KRC 与 PCC。",
+      "mapping": "在两个数据集上分别用同一方法的 F1 作横轴、调整后 F1 作纵轴。对方法级配对值算 Kendall tau-b 与 Pearson 相关。",
+      "convention": "原文含 USAD、DAGMM、LSTM-VAE、OmniAnomaly、GDN 和三个 Case。此处允许同一完整方法集合，相关系数置于轴下防遮挡。读取表 2 时保留其原始精度。",
+      "risk": "表 2 选这八行重算与图 4 三项两位小数不同，不能替换为图上标注。由矢量点位复核四项均匹配，仅为图形核验。样本量是方法数，不是时间点数。",
+      "fields": "dataset method f1 f1_pa"
+    },
+    "uniform_pa": {
+      "name": "随机得分和异常段长度的影响",
+      "group": "时序异常",
+      "domains": [
+        "时序异常检测",
+        "开放集与异常检测",
+        "代价敏感与阈值"
+      ],
+      "question": "没有任何预测能力的均匀随机分数能在多长的异常段上获得高调整 F1？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "rigor",
+          "Fig. 2"
+        ]
+      ],
+      "page": 3,
+      "section": "§3.2 图 2、式 (6)–(7)；作者扩展版第 9 页附录 A1.1 式 (9)–(10)",
+      "visual": "按原图五色绘制不同段长的连续曲线，纵轴为点调整后 F1，保留阈值 1 处下落。",
+      "mapping": "独立均匀得分。单段漏检概率为阈值的段长次幂。先由异常比例和段命中概率算总体真阳性比例，再与误报比例和真实异常比例合成 F1。",
+      "convention": "figure 只复原图 2 的 5% 异常比例、100 至 5000 的五个段长，误报项按一减阈值处理；appendix 依附录再乘正常比例。图线口径由五条矢量路径反核，非已获得作者实现。",
+      "risk": "正文式 (6) 按字面可能得到负召回率，图线与附录亦有差异。只有 appendix 按独立假设下的总体率解释；该比值并非有限样本 F1 的期望。",
+      "fields": "design prevalence length threshold"
+    },
+    "window_fone": {
+      "name": "输入窗口长度与逐点 F1",
+      "group": "时序异常",
+      "domains": [
+        "时序异常检测",
+        "开放集与异常检测",
+        "训练与计算预算"
+      ],
+      "question": "窗口变长会怎样影响直接用输入大小打分的基线？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "rigor",
+          "Fig. 5"
+        ]
+      ],
+      "page": 7,
+      "section": "§§3.3、5.2、5.4 中的 Case 2、图 5",
+      "visual": "按实际窗口长度间距绘制，使用带方形、叉形、菱形与圆点的多条折线。",
+      "mapping": "每点输入同一协议下窗口二范数作为分数的逐点 F1，按窗口长度排序。同一窗口集合配对比较，原文为五个数据集。",
+      "convention": "接受 2 至 5 个数据集，至少三个共同长度。不平滑，图例移到外侧。只绘已给定的 F1，不从信号推测原论文未公开的阈值。",
+      "risk": "输入归一化、窗口标签取首点或末点、阈值选择都会改变结果。不能把输入范数基线当成模型的重构误差提升。",
+      "fields": "dataset window f1"
+    },
+    "event_timeline": {
+      "name": "异常事件全程与局部放大",
+      "group": "时序异常",
+      "domains": [
+        "时序异常检测",
+        "开放集与异常检测",
+        "概率校准与错误诊断"
+      ],
+      "question": "长区间和碎片化告警在同一条信号上如何对应？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "affiliation",
+          "Fig. 3"
+        ]
+      ],
+      "page": 6,
+      "section": "§4.2，表 4、图 3 及作者 nyctaxi 发布向量",
+      "visual": "上部原始黑色曲线和虚线阈值，中部三排事件条，下部连接线指向半开局部窗口。",
+      "mapping": "按提供的低值阈值核对简单规则，逐列抽取真值、规则和预测的最大连续区间。全景和局部都从同一组区间裁取。",
+      "convention": "保留作者向量而非推断预测。原图窗口 [2060,2090)，NYC-Taxi 规则为低于 1250。公开事件两侧各有一个额外间隔点。",
+      "risk": "局部窗口由调用者事先指定，只用于诊断。区间数量、命中点数量和预测持续时间是不同量，不能用放大块代替完整评估。",
+      "fields": "step value truth trivial prediction threshold zoom_start zoom_stop"
+    },
+    "zone_scores": {
+      "name": "事件占比与单点告警位置",
+      "group": "时序异常",
+      "domains": [
+        "时序异常检测",
+        "开放集与异常检测",
+        "概率校准与错误诊断"
+      ],
+      "question": "真实事件宽度增大时，只有一个告警点能达到多高的局部召回率？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "affiliation",
+          "Fig. 4"
+        ]
+      ],
+      "page": 9,
+      "section": "§4.4、图 4，附录 A.1 式 (10)–(11) 和 C.3 式 (23)–(26)",
+      "visual": "上方居中区间标出四类单点位置，下方并列精确率和召回率随宽度的渐深红色曲线。",
+      "mapping": "将单个事件置于归属区域中心，宽度占比在 0 与 1 之间。告警点位于区域边界、边界与事件间的中点、事件起点或事件中心。由距离生存函数在事件上积分。",
+      "convention": "网格包含 0.2 的上图参考；c 的积分二次项系数为 9/16，与图线一致。另把式 (25) 印出的 16/9 对应值存入审计，不用它替代积分。",
+      "risk": "只刻画连续区域、居中事件和一次点预测的极限。不能直接套到多个事件或有限时长预测，亦不等于通用逐点召回。",
+      "fields": "proportion"
+    },
+    "series_examples": {
+      "name": "单通道异常片段矩阵",
+      "group": "时序异常",
+      "domains": [
+        "时序异常检测",
+        "开放集与异常检测",
+        "概率校准与错误诊断"
+      ],
+      "question": "点异常与持续异常在多条原始信号中是什么形状？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "tsbad",
+          "Appendix Fig. 9"
+        ]
+      ],
+      "page": 19,
+      "section": "附录 A 图 9、表 2 与 §B.1",
+      "visual": "四列微型折线矩阵，各格保留边框和数据集名，蓝色轨迹局部以红色标出。",
+      "mapping": "每个数据集按指定序列与指定通道排序，不变换幅值。只标真实异常片段，孤立点保留为实点。",
+      "convention": "支持 1 至 24 格，独立纵轴，单色版增加底纹。公开样例展示首通道作为明确约定，不能认定与原图取段和通道相同。",
+      "risk": "多变量异常未必能在所选通道辨认。无统一比例的示例阵列只比较形态，不比较异常幅度或发生率。",
+      "fields": "dataset series channel step value truth"
+    },
+    "series_leaders": {
+      "name": "按平均得分选出的序列检测方法",
+      "group": "时序异常",
+      "domains": [
+        "时序异常检测",
+        "开放集与异常检测",
+        "跨数据集统计"
+      ],
+      "question": "排名靠前的方法在不同序列上的表现是否集中？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "tsbad",
+          "Fig. 7"
+        ]
+      ],
+      "page": 9,
+      "section": "§5.2.2 图 7，作者 analysis.ipynb 的方法池及取前十二步骤",
+      "visual": "每组由按平均 VUS-PR 降序的彩色箱线和右侧排名表组成，两组并排。",
+      "mapping": "在每个基准内，先对每条序列的 VUS-PR 等权平均，再选前十二。箱内虚线为均值、实线为中位数，按作者笔记隐藏离群点但仍参与统计。",
+      "convention": "同分同名次，截断处并列按输入顺序。箱须按 1.5 倍四分位距。审计保留全部已提供的方法和序列。",
+      "risk": "比较的是平均得分，不是平均名次。未提供的其他方法无法参与前十二筛选。切勿把调参集并入评估集。",
+      "fields": "dataset series method vus_pr"
+    },
+    "series_ranks": {
+      "name": "平均秩与分数分布的双基准对照",
+      "group": "时序异常",
+      "domains": [
+        "时序异常检测",
+        "开放集与异常检测",
+        "跨数据集统计"
+      ],
+      "question": "得分均值最高和在单条序列中更常靠前的是同一个模型吗？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "tsbad",
+          "Appendix Fig. 11"
+        ]
+      ],
+      "page": 26,
+      "section": "附录 D.1 图 11、表 5 和 §5.2.3 的排名检验",
+      "visual": "双基准并列，上为从左至右名次递减的连接图，下为按均分排序的彩色箱线图。",
+      "mapping": "在每条序列内部给高分较小的秩，并列取平均。跨序列平均秩后计算 Friedman 和 Nemenyi 全对临界差。箱线另按原始分数均值排序，虚线均值，实线中位数。",
+      "convention": "文中未给出图 11 的完整检验参数。沿用 §5.2.3 检验族，采用 0.05 与渐近临界差，未拒绝组仅保留最大的连续组。原始分数包含绘图隐藏的离群点。",
+      "risk": "同源子序列可能相关，影响显著性。总体未拒绝时不做确证性解读。上、下两种排名不能互换，未拒绝差异不等于等效。",
+      "fields": "dataset series method vus_pr"
+    },
+    "series_groups": {
+      "name": "不同异常类型下的排名与分布",
+      "group": "时序异常",
+      "domains": [
+        "时序异常检测",
+        "开放集与异常检测",
+        "跨数据集统计"
+      ],
+      "question": "同一组方法在单点、连续、单事件和多事件条件下如何变化？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "tsbad",
+          "Appendix Fig. 12"
+        ]
+      ],
+      "page": 29,
+      "section": "附录图 12、§D.2 及正文 §5.2.3 图 8",
+      "visual": "二乘二布局。每组上为平均秩与未拒绝组，下为均分降序箱线。",
+      "mapping": "逐序列按 point_event 和 sequence_event 直接筛选，可同时进入两组。另按事件数等于 1 与大于 1 分组。每组独立计算 Friedman、Nemenyi 平均秩连接和 VUS-PR 分布。",
+      "convention": "作者 2024 表中 49 条有点事件，322 条有连续事件，21 条同时出现。161 条单事件、189 条多事件。0.05 与 1.5 倍四分位距为实现设置。",
+      "risk": "两种类型面板不能当作独立样本。分组选择会改变比较方法的顺序，未做跨面板多重检验校正。",
+      "fields": "series method point_event sequence_event events vus_pr"
+    },
+    "anomaly_ratio": {
+      "name": "异常点比例与检测得分相关性",
+      "group": "时序异常",
+      "domains": [
+        "时序异常检测",
+        "开放集与异常检测",
+        "概率校准与错误诊断"
+      ],
+      "question": "序列的异常比例和某方法的 VUS-PR 有多强的线性关系？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "tsbad",
+          "Appendix Figs. 13–14"
+        ]
+      ],
+      "page": 30,
+      "section": "§D.2，附录图 13、14",
+      "visual": "至多五列的共享坐标散点，分数由浅蓝到深蓝，左上或右上标 PCC。",
+      "mapping": "每条序列用异常点数除以总时长，横轴显示该比例的常用对数。PCC 按原始比例与 VUS-PR 求 Pearson 相关。按方法均分降序排列面板。",
+      "convention": "一次绘一个基准。坐标变换与相关输入分离是用论文标注和作者表核验的结果；审计另给变换后相关。原论文未提供点颜色的精确映射。",
+      "risk": "零异常或全异常时不适用；比例或得分恒定时无法计算相关。多变量图部分数字和作者表不一致，不可改值凑齐。跨数据集相关不代表干预效应。",
+      "fields": "series method steps anomaly_steps vus_pr"
+    },
+    "vus_pair": {
+      "name": "同一批序列的两种 VUS-PR 得分",
+      "group": "时序异常",
+      "domains": [
+        "时序异常检测",
+        "开放集与异常检测",
+        "跨数据集统计"
+      ],
+      "question": "微调后，提升是否在配对序列上普遍出现？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "tsbad",
+          "Appendix Fig. 16"
+        ]
+      ],
+      "page": 31,
+      "section": "附录 §D.3 图 16 左面板",
+      "visual": "横纵分数点图，沿对角线分色，虚线表示两方法得分相同。",
+      "mapping": "每条序列配一个基线与候选分数，按候选减基线计算胜平负及单侧 Wilcoxon 符号秩检验。仅在方向事先声明时解读。",
+      "convention": "使用 SciPy auto、去零差、不做连续性校正，审计另列双侧。作者表的单侧约 3.32e-9，图中 6.64e-9 与双侧近似吻合。未绘右侧信号。",
+      "risk": "无法从发布的 VUS-PR 还原原始异常分数。相关序列、选择性比较和非对称差值会影响推断，不能据此断言预训练污染或因果机制。",
+      "fields": "series baseline candidate baseline_vus candidate_vus"
+    },
+    "series_runtime": {
+      "name": "单变量与多变量序列的平均耗时",
+      "group": "时序异常",
+      "domains": [
+        "时序异常检测",
+        "开放集与异常检测",
+        "训练与计算预算"
+      ],
+      "question": "相同方法池和评估范围下平均耗时相差几个量级？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "tsbad",
+          "Appendix Fig. 17"
+        ]
+      ],
+      "page": 31,
+      "section": "附录 §D.4 图 17",
+      "visual": "双组对数柱形，平均用时由短到长，黄色经绿色和蓝色过渡到紫色。",
+      "mapping": "每个基准的同一方法使用固定设备。对成对覆盖的所有序列先算平均秒数，排序后再设对数轴。",
+      "convention": "至少两种方法，严格正耗时。所需每条序列的时间日志不在所用 VUS-PR 表中，示例模拟计时，不反推原始耗时。",
+      "risk": "原文中的单 CPU 进程与单 GPU 不可按同平台加速比解释。单序列时长也受长度、维数、训练范围和同步方式影响。",
+      "fields": "dataset series method device seconds"
+    },
+    "rank_entropy": {
+      "name": "评价指标间的秩与秩熵",
+      "group": "时序异常",
+      "domains": [
+        "时序异常检测",
+        "开放集与异常检测",
+        "跨数据集统计"
+      ],
+      "question": "改变评价指标以后，检测方法在同类序列内的名次是否更稳定？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "vus",
+          "Fig. 11"
+        ]
+      ],
+      "page": 12,
+      "section": "PVLDB §5.5 图 11 和作者 entropyAnalysis 笔记",
+      "visual": "总体和指定数据集并列，平均秩和秩熵上下排列，底部按三类评价量横向汇总。",
+      "mapping": "逐序列、方法和指标先对重复取均值，再在同一序列内按得分降序给平均秩。每个数据集内用秩频数算自然对数 Shannon 熵，再对数据集等权汇总。",
+      "convention": "按作者笔记，13 个指标均有曲线，底部阈值组不含 Precision@k。保留三次样条作为视觉辅助，越过有效范围改直线，底部从零起。右侧数据集以 focus 标明。",
+      "risk": "低秩熵可能来自稳定地排在最后，并非准确性证明。论文写十次、公开脚本循环五次，要求声明真实重复，不能将缺失补成零。",
+      "fields": "dataset series method metric run value focus"
+    },
     "object_centers": {
       "name": "归一化实例中心密度",
       "group": "检测与分割",

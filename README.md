@@ -26,7 +26,7 @@
 
 [Examples](#examples) · [More previews](#more-previews) · [Quick start](#quick-start) · [Your data](#your-data) · [Styling](#styling) · [Source checks](#source-checks) · [Development](#development)
 
-[**Browse all 153 previews**](examples/previews/README.md) · [Find a paper or a question](skills/paperfig-skill/references/catalogue.md)
+[**Browse all 169 previews**](examples/previews/README.md) · [Find a paper or a question](skills/paperfig-skill/references/catalogue.md)
 
 </div>
 
@@ -69,9 +69,9 @@ The top compares all pairs; the bottom uses one fixed control.
 
 ## More previews
 
-**153 recipes, 26 overlapping topics, 85 public papers.** There are 131 journal or conference recipes, one workshop recipe, four local manuscript layouts and 17 adaptations. The sources include statistical methodology. Each source-specific entry records the figure, measurement and layout, separating implementation choices from reported details.
+**169 recipes, 27 overlapping topics, 90 public papers.** There are 147 journal or conference recipes, one workshop recipe, four local manuscript layouts and 17 adaptations. The sources include statistical methodology. Each source-specific entry records the figure, measurement and layout, separating implementation choices from reported details.
 
-Expand a question to see the other 24 examples. Click an image for full size or follow its source. **All previews use synthetic data, not published results.**
+Expand a question to see the other 28 examples. Click an image for full size or follow its source. **All previews use synthetic data, not published results.**
 
 <details>
 <summary><strong>Difficult minority examples, low coverage and noise</strong></summary>
@@ -289,6 +289,42 @@ Compare squared errors against a known score on a shared time and state grid.
 
 </details>
 
+<details>
+<summary><strong>Rare events: did the detector find a point or a whole event?</strong></summary>
+
+<table width="100%">
+<tr>
+<td width="50%" align="center" valign="top">
+<strong>Do fragmented alarms count the same?</strong><br>
+<a href="examples/previews/range_scores.png"><img src="examples/previews/range_scores.png" alt="Do fragmented alarms count the same?" width="100%"></a><br>
+<code>range_scores</code> · <sub><a href="https://proceedings.neurips.cc/paper/2018/file/8f468c873a32bb0619eaeb2050ba45d1-Paper.pdf#page=6">Tatbul et al. · Fig. 3</a></sub><br>
+Contrast point and event precision, recall and F1.
+</td>
+<td width="50%" align="center" valign="top">
+<strong>Does F1 hold up at higher coverage?</strong><br>
+<a href="examples/previews/pa_sweep.png"><img src="examples/previews/pa_sweep.png" alt="Does F1 hold up at higher coverage?" width="100%"></a><br>
+<code>pa_sweep</code> · <sub><a href="https://cdn.aaai.org/ojs/20680/20680-13-24693-1-2-20220628.pdf#page=7">Kim et al. · Fig. 6</a></sub><br>
+Hold the score thresholds fixed and vary the rule for filling events.
+</td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top">
+<strong>Which time steps did a rule miss?</strong><br>
+<a href="examples/previews/event_timeline.png"><img src="examples/previews/event_timeline.png" alt="Which time steps did a rule miss?" width="100%"></a><br>
+<code>event_timeline</code> · <sub><a href="https://ahstat.github.io/images/2022-anomaly1-kdd-paper.pdf#page=6">Huet et al. · Fig. 3</a></sub><br>
+Align the signal, labels, rule and predictions on the same timeline.
+</td>
+<td width="50%" align="center" valign="top">
+<strong>Do the mean score and mean rank agree?</strong><br>
+<a href="examples/previews/series_ranks.png"><img src="examples/previews/series_ranks.png" alt="Do the mean score and mean rank agree?" width="100%"></a><br>
+<code>series_ranks</code> · <sub><a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/c3f3c690b7a99fba16d0efd35cb83b2c-Paper-Datasets_and_Benchmarks_Track.pdf#page=26">Liu & Paparrizos · Appendix Fig. 11</a></sub><br>
+Compare ranks within series above with mean VUS-PR below.
+</td>
+</tr>
+</table>
+
+</details>
+
 ## Quick start
 
 **1. Get the project.** Use Python 3.10 or newer. If you already downloaded the repository, run only the install command from its root.
@@ -344,6 +380,7 @@ missing folds or add significance marks without the underlying test.
 python skills/paperfig-skill/scripts/gallery.py --list --query "multi-label"
 python skills/paperfig-skill/scripts/gallery.py --list --paper lvis --mode source
 python skills/paperfig-skill/scripts/gallery.py --describe subset_mix
+python skills/paperfig-skill/scripts/gallery.py --list --paper tsbad
 python skills/paperfig-skill/scripts/gallery.py out/graph --domain "图学习" --mode source
 python skills/paperfig-skill/scripts/gallery.py out/gallery
 ```
@@ -362,6 +399,8 @@ The last command builds every example and can take several minutes or more. Afte
 | Held-out scores | `pr`, `paired_roc_pr` | Positive label, sample IDs and identical evaluation sets |
 | Full and ablated methods on multiple datasets | `ablation` | Control name, direction of improvement and complete pairs |
 | Two hard predictions per test item | `cost_difference` | Two independent confusion matrices cannot recover joint errors. |
+| Two score tracks and event labels | `pa_sweep` | Fix each threshold first. Filling events is evaluation only. |
+| VUS-PR for every method on the same series | `series_ranks` | Mean score and mean rank need paired series, not just overall means. |
 | Class counts or training logs | `instance_ranks`, `validation_dice` | Distinguish images, instances, pixels and epochs. |
 
 For `pr`, put one prediction per method and test item in `scores.csv`:
@@ -405,6 +444,8 @@ Share a [project style](skills/paperfig-skill/references/project-style.json) or 
 | [LVIS v0.5](https://arxiv.org/pdf/1908.03195#page=9) | Of 830 classes in the released validation split, 125 (15.1%) are rare in training | All 977 pre-pruning classes and the original two annotation passes |
 | [ACSL](https://arxiv.org/pdf/2104.00885#page=4) | Compare training vocabularies, counting boxes separately from images | Class AP from counts alone |
 | [SubpopBench](https://proceedings.mlr.press/v202/yang23s/yang23s.pdf#page=5) | Compute changes relative to ERM from the published means | Paired intervals or per-seed runs from marginal errors |
+| [TSB-AD](https://proceedings.neurips.cc/paper_files/paper/2024/file/c3f3c690b7a99fba16d0efd35cb83b2c-Paper-Datasets_and_Benchmarks_Track.pdf#page=26) | 15,340 released scores match all 55 Table 5 means and 52 of 55 correlations in Figures 13–14 at printed precision | Continuous scores, runtimes or the cause of the three discrepancies |
+| [KDD event evaluation](https://ahstat.github.io/images/2022-anomaly1-kdd-paper.pdf#page=7) | All 45 point metrics from three series and five predictions agree with Table 5 | Matching point metrics does not validate every event metric |
 
 <details>
 <summary><strong>Redraw a figure from the RBU authors’ table</strong></summary>
@@ -418,7 +459,7 @@ python skills/paperfig-skill/scripts/figures.py nb_outcomes out/rbu-input/nb_out
 
 </details>
 
-[LVIS and Open Images inputs](skills/paperfig-skill/references/guide.md#检测与分割) · [Three supported PDF tables](skills/paperfig-skill/references/guide.md#没有训练记录时) · [RBU checks](skills/paperfig-skill/references/guide.md#近邻采样与训练预算)
+[LVIS and Open Images inputs](skills/paperfig-skill/references/guide.md#检测与分割) · [Four supported PDFs](skills/paperfig-skill/references/guide.md#没有训练记录时) · [RBU checks](skills/paperfig-skill/references/guide.md#近邻采样与训练预算) · [Event and benchmark data](skills/paperfig-skill/references/guide.md#时序异常检测)
 
 ## Outputs
 

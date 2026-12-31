@@ -55,8 +55,41 @@ from .lvis_simulation import plot_subset_ap
 from .acsl import plot_image_tail, plot_instance_thresholds, plot_ap_windows
 from .detector_profiles import plot_detector_profile
 from .segmentation_profiles import plot_dice, plot_pixel_tail
+from .event_ranges import plot_range_scores
+from .point_adjustment import (
+    plot_pa_trace,
+    plot_pa_sweep,
+    plot_pa_correlation,
+    plot_uniform_pa,
+    plot_window_fone,
+)
+from .event_affiliation import plot_event_timeline, plot_zone_scores
+from .series_benchmark import (
+    plot_series_examples,
+    plot_ratio_scores,
+    plot_vus_pair,
+    plot_series_runtime,
+)
+from .series_ranks import plot_series_leaders, plot_series_ranking
+from .rank_entropy import plot_rank_entropy
 
 SOURCE_PLOTS = {
+    "range_scores": plot_range_scores,
+    "pa_trace": plot_pa_trace,
+    "pa_sweep": plot_pa_sweep,
+    "pa_correlation": plot_pa_correlation,
+    "uniform_pa": plot_uniform_pa,
+    "window_fone": plot_window_fone,
+    "event_timeline": plot_event_timeline,
+    "zone_scores": plot_zone_scores,
+    "series_examples": plot_series_examples,
+    "anomaly_ratio": plot_ratio_scores,
+    "vus_pair": plot_vus_pair,
+    "series_runtime": plot_series_runtime,
+    "series_leaders": plot_series_leaders,
+    "series_ranks": plot_series_ranking,
+    "series_groups": plot_series_ranking,
+    "rank_entropy": plot_rank_entropy,
     "object_centers": plot_centers,
     "image_cardinality": plot_lvis_inventory,
     "instance_ranks": plot_instance_ranks,

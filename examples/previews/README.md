@@ -2,7 +2,7 @@
 
 [English](../../README.md) · [简体中文](../../README.zh-CN.md)
 
-**153 DEMOs.** All values are synthetic. Choose a question, open the preview at full size, then use its ID to generate a local CSV, caption and editable figure.
+**169 DEMOs.** All values are synthetic. Choose a question, open the preview at full size, then use its ID to generate a local CSV, caption and editable figure.
 
 所有预览使用模拟数据，不能当作论文结果。点击图片放大，点击出处核对原文。将命令中的图型编号换成任一缩略图下的编号。在仓库根目录运行：
 
@@ -524,6 +524,46 @@ python skills/paperfig-skill/scripts/gallery.py out/demo --only minority_types
 <tr>
 <td width="50%" align="center" valign="top"><a href="segmentation.png"><img src="segmentation.png" alt="语义分割 mIoU 与损失轨迹" width="100%"></a><br><strong>语义分割 mIoU 与损失轨迹</strong><br><code>segmentation</code><br><sub><a href="https://arxiv.org/pdf/2112.11554#page=8">segcal · Fig. 2</a></sub></td>
 <td width="50%"></td>
+</tr>
+</table>
+
+</details>
+
+<details>
+<summary><strong>Time-series anomalies / 时序异常 (16)</strong></summary>
+
+<table width="100%">
+<tr>
+<td width="50%" align="center" valign="top"><a href="range_scores.png"><img src="range_scores.png" alt="事件和逐点指标对比" width="100%"></a><br><strong>事件和逐点指标对比</strong><br><code>range_scores</code><br><sub><a href="https://proceedings.neurips.cc/paper/2018/file/8f468c873a32bb0619eaeb2050ba45d1-Paper.pdf#page=6">tatrange · Fig. 3</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="pa_trace.png"><img src="pa_trace.png" alt="点调整前的分数与调整后的预测" width="100%"></a><br><strong>点调整前的分数与调整后的预测</strong><br><code>pa_trace</code><br><sub><a href="https://cdn.aaai.org/ojs/20680/20680-13-24693-1-2-20220628.pdf#page=1">rigor · Fig. 1(a)</a></sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="pa_sweep.png"><img src="pa_sweep.png" alt="覆盖率阈值与点调整 F1" width="100%"></a><br><strong>覆盖率阈值与点调整 F1</strong><br><code>pa_sweep</code><br><sub><a href="https://cdn.aaai.org/ojs/20680/20680-13-24693-1-2-20220628.pdf#page=7">rigor · Fig. 6</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="pa_correlation.png"><img src="pa_correlation.png" alt="两种 F1 的方法间相关性" width="100%"></a><br><strong>两种 F1 的方法间相关性</strong><br><code>pa_correlation</code><br><sub><a href="https://cdn.aaai.org/ojs/20680/20680-13-24693-1-2-20220628.pdf#page=6">rigor · Fig. 4</a></sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="uniform_pa.png"><img src="uniform_pa.png" alt="随机得分和异常段长度的影响" width="100%"></a><br><strong>随机得分和异常段长度的影响</strong><br><code>uniform_pa</code><br><sub><a href="https://cdn.aaai.org/ojs/20680/20680-13-24693-1-2-20220628.pdf#page=3">rigor · Fig. 2</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="window_fone.png"><img src="window_fone.png" alt="输入窗口长度与逐点 F1" width="100%"></a><br><strong>输入窗口长度与逐点 F1</strong><br><code>window_fone</code><br><sub><a href="https://cdn.aaai.org/ojs/20680/20680-13-24693-1-2-20220628.pdf#page=7">rigor · Fig. 5</a></sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="event_timeline.png"><img src="event_timeline.png" alt="异常事件全程与局部放大" width="100%"></a><br><strong>异常事件全程与局部放大</strong><br><code>event_timeline</code><br><sub><a href="https://ahstat.github.io/images/2022-anomaly1-kdd-paper.pdf#page=6">affiliation · Fig. 3</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="zone_scores.png"><img src="zone_scores.png" alt="事件占比与单点告警位置" width="100%"></a><br><strong>事件占比与单点告警位置</strong><br><code>zone_scores</code><br><sub><a href="https://ahstat.github.io/images/2022-anomaly1-kdd-paper.pdf#page=9">affiliation · Fig. 4</a></sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="series_examples.png"><img src="series_examples.png" alt="单通道异常片段矩阵" width="100%"></a><br><strong>单通道异常片段矩阵</strong><br><code>series_examples</code><br><sub><a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/c3f3c690b7a99fba16d0efd35cb83b2c-Paper-Datasets_and_Benchmarks_Track.pdf#page=19">tsbad · Appendix Fig. 9</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="series_leaders.png"><img src="series_leaders.png" alt="按平均得分选出的序列检测方法" width="100%"></a><br><strong>按平均得分选出的序列检测方法</strong><br><code>series_leaders</code><br><sub><a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/c3f3c690b7a99fba16d0efd35cb83b2c-Paper-Datasets_and_Benchmarks_Track.pdf#page=9">tsbad · Fig. 7</a></sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="series_ranks.png"><img src="series_ranks.png" alt="平均秩与分数分布的双基准对照" width="100%"></a><br><strong>平均秩与分数分布的双基准对照</strong><br><code>series_ranks</code><br><sub><a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/c3f3c690b7a99fba16d0efd35cb83b2c-Paper-Datasets_and_Benchmarks_Track.pdf#page=26">tsbad · Appendix Fig. 11</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="series_groups.png"><img src="series_groups.png" alt="不同异常类型下的排名与分布" width="100%"></a><br><strong>不同异常类型下的排名与分布</strong><br><code>series_groups</code><br><sub><a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/c3f3c690b7a99fba16d0efd35cb83b2c-Paper-Datasets_and_Benchmarks_Track.pdf#page=29">tsbad · Appendix Fig. 12</a></sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="anomaly_ratio.png"><img src="anomaly_ratio.png" alt="异常点比例与检测得分相关性" width="100%"></a><br><strong>异常点比例与检测得分相关性</strong><br><code>anomaly_ratio</code><br><sub><a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/c3f3c690b7a99fba16d0efd35cb83b2c-Paper-Datasets_and_Benchmarks_Track.pdf#page=30">tsbad · Appendix Figs. 13–14</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="vus_pair.png"><img src="vus_pair.png" alt="同一批序列的两种 VUS-PR 得分" width="100%"></a><br><strong>同一批序列的两种 VUS-PR 得分</strong><br><code>vus_pair</code><br><sub><a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/c3f3c690b7a99fba16d0efd35cb83b2c-Paper-Datasets_and_Benchmarks_Track.pdf#page=31">tsbad · Appendix Fig. 16</a></sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="series_runtime.png"><img src="series_runtime.png" alt="单变量与多变量序列的平均耗时" width="100%"></a><br><strong>单变量与多变量序列的平均耗时</strong><br><code>series_runtime</code><br><sub><a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/c3f3c690b7a99fba16d0efd35cb83b2c-Paper-Datasets_and_Benchmarks_Track.pdf#page=31">tsbad · Appendix Fig. 17</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="rank_entropy.png"><img src="rank_entropy.png" alt="评价指标间的秩与秩熵" width="100%"></a><br><strong>评价指标间的秩与秩熵</strong><br><code>rank_entropy</code><br><sub><a href="https://www.vldb.org/pvldb/vol15/p2774-paparrizos.pdf#page=12">vus · Fig. 11</a></sub></td>
 </tr>
 </table>
 

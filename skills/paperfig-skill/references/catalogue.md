@@ -1,6 +1,6 @@
 # 从实验问题选图
 
-153 种画法，26 个可交叉筛选的方向，85 篇公开来源。本地稿不计入公开论文。研讨会、改编和原图对照分别标注。公开来源包括通用统计方法论文。
+169 种画法，27 个可交叉筛选的方向，90 篇公开来源。本地稿不计入公开论文。研讨会、改编和原图对照分别标注。公开来源包括通用统计方法论文。
 
 先按问题找模板，再在技能根目录运行 `python scripts/gallery.py --describe 图型` 查看版本、计算、近似和限制。用 `python scripts/gallery.py out/sample --only 图型` 查看模拟 CSV 和绘图示例。方括号表示可选字段。页码按核对的 PDF 版本从 1 起计，链接可能指向出版页。不同协议不能直接比较。
 
@@ -12,26 +12,27 @@
 
 - **不平衡回归**：`label_error`、`target_surface`、`feature_cosine`、`dir_zero_gain`、`rank_zero_gain`、`rank_matrices`
 - **主动学习与标注预算**：`category_growth`、`query_accuracy`、`query_yield`、`query_noise`、`query_tail`
-- **代价敏感与阈值**：`paired_roc_pr`、`cost_curve`、`pr_gain`、`am_risk`、`metric_paths`、`roc_envelope`、`sampling_cost`、`cost_interval`、`cost_difference`、`pr`、`roc`、`confusion`
+- **代价敏感与阈值**：`range_scores`、`pa_sweep`、`uniform_pa`、`paired_roc_pr`、`cost_curve`、`pr_gain`、`am_risk`、`metric_paths`、`roc_envelope`、`sampling_cost`、`cost_interval`、`cost_difference`、`pr`、`roc`、`confusion`
 - **医学图像不平衡**：`validation_dice`、`dice_schedule`
 - **半监督与伪标签**：`node_counts`、`soft_pseudo`、`anomaly_labels`、`pu_risk`、`ssl_grid`、`prior_path`、`ssl_test`、`topology_sweep`、`pu_f1`、`pu_meta_f1`、`confusion`
 - **图学习**：`node_counts`、`scale_auc`、`topology_sweep`、`graph_margin`
 - **多标签学习**：`image_cardinality`、`label_sampling`、`text_cooccurrence`、`label_confidence`、`label_inventory`、`fewshot_recall`
 - **子群不平衡**：`worst_group`、`group_penalty`、`group_adjustment`、`metric_paths`、`shift_profile`、`worst_gain`、`stage_balance`
 - **小析取与类内不平衡**：`rule_coverage`、`disjunct_bins`、`error_concentration`
-- **开放集与异常检测**：`open_gain`、`anomaly_labels`、`ood_errors`、`ood_adapt`
+- **开放集与异常检测**：`range_scores`、`pa_trace`、`pa_sweep`、`pa_correlation`、`uniform_pa`、`window_fone`、`event_timeline`、`zone_scores`、`series_examples`、`series_leaders`、`series_ranks`、`series_groups`、`anomaly_ratio`、`vus_pair`、`series_runtime`、`rank_entropy`、`open_gain`、`anomaly_labels`、`ood_errors`、`ood_adapt`
 - **推荐与曝光偏差**：`popularity`、`item_drift`、`recommendation_rate`、`item_overlap`
 - **数据流与概念漂移**：`online_recall`、`stream_gmean`、`item_drift`、`decayed_gmean`
 - **文本分类**：`emco_gamma`、`text_cooccurrence`、`label_inventory`、`fewshot_recall`
+- **时序异常检测**：`range_scores`、`pa_trace`、`pa_sweep`、`pa_correlation`、`uniform_pa`、`window_fone`、`event_timeline`、`zone_scores`、`series_examples`、`series_leaders`、`series_ranks`、`series_groups`、`anomaly_ratio`、`vus_pair`、`series_runtime`、`rank_entropy`
 - **标签分布偏移**：`object_centers`、`subset_mix`、`pixel_tail`、`class_mass`、`label_shift`、`ssl_grid`、`prior_path`、`ssl_test`、`ood_adapt`、`client_counts`、`budget_prior`、`roc_envelope`、`sampling_cost`、`shift_profile`、`worst_gain`
 - **标签噪声与稳健性**：`mask_agreement`、`difficulty`、`noise_auc`、`noise_kde`、`majority_error`、`rule_coverage`、`query_noise`、`minority_types`、`type_ranks`
 - **检测与语义分割**：`object_centers`、`image_cardinality`、`instance_ranks`、`mask_scale`、`mask_agreement`、`category_growth`、`subset_mix`、`evaluation_caps`、`mask_budget`、`ap_subset`、`image_tail`、`instance_thresholds`、`ap_windows`、`weight_gradients`、`positive_proposals`、`logit_balance`、`pixel_tail`、`validation_dice`、`dice_schedule`、`loss_cdf`、`gradient_ratio`、`segmentation`
-- **概率校准与错误诊断**：`evaluation_caps`、`ap_subset`、`positive_proposals`、`reliability`、`paired_roc_pr`、`class_confusion`、`pr_gain`、`class_mass`、`smote_recall`、`ssl_test`、`error_concentration`、`metric_paths`、`decayed_gmean`、`cost_interval`、`cost_difference`、`confusion`、`calibration`
+- **概率校准与错误诊断**：`pa_trace`、`event_timeline`、`zone_scores`、`series_examples`、`anomaly_ratio`、`evaluation_caps`、`ap_subset`、`positive_proposals`、`reliability`、`paired_roc_pr`、`class_confusion`、`pr_gain`、`class_mass`、`smote_recall`、`ssl_test`、`error_concentration`、`metric_paths`、`decayed_gmean`、`cost_interval`、`cost_difference`、`confusion`、`calibration`
 - **正例与未标注学习**：`pu_risk`、`pu_f1`、`pu_meta_f1`
 - **类增量学习**：`incremental`、`replay_gradients`、`exemplar_sweep`、`lws_weights`、`task_gradients`
 - **联邦学习**：`federated_mix`、`client_counts`、`aggregate_accuracy`
-- **训练与计算预算**：`mask_budget`、`cost_tradeoff`、`climb_runtime`、`phase_error`、`smote_tree`、`mesa_budget`、`group_penalty`、`group_adjustment`、`pu_f1`、`query_accuracy`、`query_yield`、`overlap_auc`、`diffusion_weight`、`guidance_curve`、`fid_progress`、`rbu_sweep`、`budget_prior`、`exemplar_sweep`、`learning`、`budget`
-- **跨数据集统计**：`pblo_significance`、`chre_box`、`pairwise`、`win_matrix`、`win_stack`、`posthoc_pair`、`nb_outcomes`、`type_ranks`、`ablation`、`rankmap`、`cd`、`holm`
+- **训练与计算预算**：`window_fone`、`series_runtime`、`mask_budget`、`cost_tradeoff`、`climb_runtime`、`phase_error`、`smote_tree`、`mesa_budget`、`group_penalty`、`group_adjustment`、`pu_f1`、`query_accuracy`、`query_yield`、`overlap_auc`、`diffusion_weight`、`guidance_curve`、`fid_progress`、`rbu_sweep`、`budget_prior`、`exemplar_sweep`、`learning`、`budget`
+- **跨数据集统计**：`pa_correlation`、`series_leaders`、`series_ranks`、`series_groups`、`vus_pair`、`rank_entropy`、`pblo_significance`、`chre_box`、`pairwise`、`win_matrix`、`win_stack`、`posthoc_pair`、`nb_outcomes`、`type_ranks`、`ablation`、`rankmap`、`cd`、`holm`
 - **采样与类重叠**：`pblo_density`、`pblo_marginal`、`pblo_sensitivity`、`rbu_field`、`difficulty`、`chre_samples`、`diversity`、`minority_field`、`smote_tree`、`smote_recall`、`sampler_panels`、`am_risk`、`hardness_bins`、`overlap_auc`、`minority_types`、`rbu_sweep`、`nb_outcomes`、`type_ranks`、`budget_prior`、`sampling_cost`、`stage_balance`、`samples`、`boundary`、`marginal`、`overlap`、`sensitivity`
 - **长尾多分类**：`instance_ranks`、`image_tail`、`instance_thresholds`、`ap_windows`、`weight_gradients`、`logit_balance`、`effective_n`、`phase_error`、`weight_norm`、`class_confusion`、`lt_grid`、`lt_average`、`expert_usage`、`class_mass`、`class_accuracy`、`incremental`、`head_sampler`、`graph_margin`、`ood_errors`、`ood_adapt`、`aggregate_accuracy`、`query_tail`、`replay_gradients`、`fid_gain`、`fid_by_class`、`exemplar_sweep`、`lws_weights`、`tail`、`shot`
 - **长尾生成模型**：`generated_mix`、`diffusion_field`、`fid_gain`、`diffusion_weight`、`guidance_curve`、`fid_by_class`、`fid_progress`
@@ -48,6 +49,7 @@
 | `adapt` | [Class-Imbalanced Semi-Supervised Learning with Adaptive Thresholding](https://proceedings.mlr.press/v162/guo22e/guo22e.pdf)<br>Guo et al. · ICML 2022 | `ssl_grid` | `confusion` |
 | `adbench` | [ADBench: Anomaly Detection Benchmark](https://proceedings.neurips.cc/paper_files/paper/2022/file/cf93972b116ca5268827d575f2cc226b-Paper-Datasets_and_Benchmarks.pdf)<br>Han et al. · NeurIPS · Datasets and Benchmarks 2022 | `anomaly_labels` | 无 |
 | `adg` | [Absent Data Generating Classifier for Imbalanced Class Sizes](https://www.jmlr.org/papers/volume16/pourhabib15a/pourhabib15a.pdf)<br>Pourhabib et al. · JMLR 2015 | `sampler_panels` | `samples`、`marginal`、`rankmap`、`roc` |
+| `affiliation` | [Local Evaluation of Time Series Anomaly Detection Algorithms](https://ahstat.github.io/images/2022-anomaly1-kdd-paper.pdf) · [作者代码与结果](https://github.com/ahstat/affiliation-metrics-py/tree/8d8449858096bbade6a6e70848d05c9cc9b846fe/data)<br>Huet et al. · KDD 2022 | `event_timeline`、`zone_scores` | 无 |
 | `anchor` | [Potential Anchoring for imbalanced data classification](https://arxiv.org/pdf/2104.08548)<br>Koziarski · Pattern Recognition 2021 | `difficulty` | 无 |
 | `asl` | [Asymmetric Loss for Multi-Label Classification](https://arxiv.org/pdf/2009.14119)<br>Ridnik et al. · ICCV 2021 | `label_confidence` | 无 |
 | `aurocn` | [A Closer Look at AUROC and AUPRC under Class Imbalance](https://proceedings.neurips.cc/paper_files/paper/2024/file/4df3510ad02a86d69dc32388d91606f8-Paper-Conference.pdf)<br>McDermott et al. · NeurIPS 2024 | `metric_paths` | 无 |
@@ -112,6 +114,7 @@
 | `renode` | [Topology-Imbalance Learning for Semi-Supervised Node Classification](https://proceedings.neurips.cc/paper_files/paper/2021/file/fa7cdfad1a5aaf8370ebeda47a1ff1c3-Paper.pdf)<br>Chen et al. · NeurIPS 2021 | `topology_sweep` | 无 |
 | `resample` | [How Re-sampling Helps for Long-Tail Learning?](https://proceedings.neurips.cc/paper_files/paper/2023/file/eeffa70bcbbd43f6bd067edebc6595e8-Paper-Conference.pdf)<br>Shi et al. · NeurIPS 2023 | `class_accuracy` | 无 |
 | `ride` | [Long-Tailed Recognition by Routing Diverse Distribution-Aware Experts](https://arxiv.org/pdf/2010.01809)<br>Wang et al. · ICLR 2021 | `expert_usage` | 无 |
+| `rigor` | [Towards a Rigorous Evaluation of Time-Series Anomaly Detection](https://cdn.aaai.org/ojs/20680/20680-13-24693-1-2-20220628.pdf)<br>Kim et al. · AAAI 2022 | `pa_trace`、`pa_sweep`、`pa_correlation`、`uniform_pa`、`window_fone` | 无 |
 | `sagawa` | [An Investigation of Why Overparameterization Exacerbates Spurious Correlations](https://proceedings.mlr.press/v119/sagawa20a/sagawa20a.pdf)<br>Sagawa et al. · ICML 2020 | `worst_group` | 无 |
 | `sakho` | [Do We Need Rebalancing Strategies? A Theoretical and Empirical Study Around SMOTE and Its Variants](https://raw.githubusercontent.com/mlresearch/v300/main/assets/sakho26a/sakho26a.pdf)<br>Sakho et al. · AISTATS 2026 | `diversity` | 无 |
 | `seesaw` | [Seesaw Loss for Long-Tailed Instance Segmentation](https://arxiv.org/pdf/2008.10032)<br>Wang et al. · CVPR 2021 | `logit_balance` | 无 |
@@ -125,10 +128,34 @@
 | `syn` | [Concentration and excess risk bounds for imbalanced classification with synthetic oversampling](https://proceedings.neurips.cc/paper_files/paper/2025/file/e715ad3d527e246af3ab286c3f3d367c-Paper-Conference.pdf)<br>Ahmad et al. · NeurIPS 2025 | `am_risk` | `overlap`、`ablation` |
 | `tailgan` | [Taming the Tail in Class-Conditional GANs: Knowledge Sharing via Unconditional Training at Lower Resolutions](https://arxiv.org/pdf/2402.17065v2)<br>Khorram et al. · CVPR 2024 | `fid_progress` | 无 |
 | `tam` | [TAM: Topology-Aware Margin Loss for Class-Imbalanced Node Classification](https://proceedings.mlr.press/v162/song22a/song22a.pdf)<br>Song et al. · ICML 2022 | `graph_margin` | 无 |
+| `tatrange` | [Precision and Recall for Time Series](https://proceedings.neurips.cc/paper/2018/file/8f468c873a32bb0619eaeb2050ba45d1-Paper.pdf)<br>Tatbul et al. · NeurIPS 2018 | `range_scores` | 无 |
 | `treeprior` | [Learning When Training Data are Costly: The Effect of Class Distribution on Tree Induction](https://fosterprovost.com/wp-content/uploads/2019/07/Learning-when-training-data-are-costly.pdf)<br>Weiss & Provost · JAIR 2003 | `budget_prior` | 无 |
+| `tsbad` | [The Elephant in the Room: Towards A Reliable Time-Series Anomaly Detection Benchmark](https://proceedings.neurips.cc/paper_files/paper/2024/file/c3f3c690b7a99fba16d0efd35cb83b2c-Paper-Datasets_and_Benchmarks_Track.pdf) · [作者代码与结果](https://github.com/TheDatumOrg/TSB-AD/tree/82484f04427cb1a6f9265063a7a81594310d5d8a/benchmark_exp)<br>Liu & Paparrizos · NeurIPS Datasets and Benchmarks 2024 | `series_examples`、`series_leaders`、`series_ranks`、`series_groups`、`anomaly_ratio`、`vus_pair`、`series_runtime` | 无 |
+| `vus` | [Volume Under the Surface: A New Accuracy Evaluation Measure for Time-Series Anomaly Detection](https://www.vldb.org/pvldb/vol15/p2774-paparrizos.pdf) · [作者代码与结果](https://github.com/TheDatumOrg/VUS/tree/42b0d135398d8a45234614e01ddfb7a6f71be58e/experiments/entropyAnalysis)<br>Paparrizos et al. · PVLDB 2022 | `rank_entropy` | 无 |
 | `wei` | [Towards Realistic Long-Tailed Semi-Supervised Learning: Consistency Is All You Need](https://palm.seu.edu.cn/weit/paper/CVPR2023_ACR.pdf)<br>Wei et al. · CVPR 2023 | `prior_path`、`ssl_test` | `confusion` |
 | `weiss00` | [A Quantitative Study of Small Disjuncts](https://cdn.aaai.org/AAAI/2000/AAAI00-102.pdf)<br>Weiss & Hirsh · AAAI 2000 | `disjunct_bins`、`error_concentration` | 无 |
 | `weiss95` | [Learning with Rare Cases and Small Disjuncts](https://storm.cis.fordham.edu/gweiss/papers/ml95.pdf)<br>Weiss · ICML 1995 | `rule_coverage` | 无 |
+
+## 时序异常
+
+| 问题与模板 | 依据 | CSV 表头 |
+|---|---|---|
+| 同一批预测里，按点命中和按事件覆盖得出的结论是否一致？<br>`range_scores` | 正式论文对照<br>[Tatbul et al. · NeurIPS 2018 · Fig. 3 · PDF p. 6](https://proceedings.neurips.cc/paper/2018/file/8f468c873a32bb0619eaeb2050ba45d1-Paper.pdf#page=6) | `dataset method step truth prediction` |
+| 为什么两种差异很大的分数能得到完全一样的调整后预测？<br>`pa_trace` | 正式论文对照<br>[Kim et al. · AAAI 2022 · Fig. 1(a) · PDF p. 1](https://cdn.aaai.org/ojs/20680/20680-13-24693-1-2-20220628.pdf#page=1) | `method step truth score threshold` |
+| 要求命中更大比例的异常段后，检测性能还稳定吗？<br>`pa_sweep` | 正式论文对照<br>[Kim et al. · AAAI 2022 · Fig. 6 · PDF p. 7](https://cdn.aaai.org/ojs/20680/20680-13-24693-1-2-20220628.pdf#page=7) | `method step truth score threshold` |
+| 点调整后，方法的排序和原有分数相关吗？<br>`pa_correlation` | 正式论文对照<br>[Kim et al. · AAAI 2022 · Fig. 4 · PDF p. 6](https://cdn.aaai.org/ojs/20680/20680-13-24693-1-2-20220628.pdf#page=6) | `dataset method f1 f1_pa` |
+| 没有任何预测能力的均匀随机分数能在多长的异常段上获得高调整 F1？<br>`uniform_pa` | 正式论文对照<br>[Kim et al. · AAAI 2022 · Fig. 2 · PDF p. 3](https://cdn.aaai.org/ojs/20680/20680-13-24693-1-2-20220628.pdf#page=3) | `design prevalence length threshold` |
+| 窗口变长会怎样影响直接用输入大小打分的基线？<br>`window_fone` | 正式论文对照<br>[Kim et al. · AAAI 2022 · Fig. 5 · PDF p. 7](https://cdn.aaai.org/ojs/20680/20680-13-24693-1-2-20220628.pdf#page=7) | `dataset window f1` |
+| 长区间和碎片化告警在同一条信号上如何对应？<br>`event_timeline` | 正式论文对照<br>[Huet et al. · KDD 2022 · Fig. 3 · PDF p. 6](https://ahstat.github.io/images/2022-anomaly1-kdd-paper.pdf#page=6) | `step value truth trivial prediction threshold zoom_start zoom_stop` |
+| 真实事件宽度增大时，只有一个告警点能达到多高的局部召回率？<br>`zone_scores` | 正式论文对照<br>[Huet et al. · KDD 2022 · Fig. 4 · PDF p. 9](https://ahstat.github.io/images/2022-anomaly1-kdd-paper.pdf#page=9) | `proportion` |
+| 点异常与持续异常在多条原始信号中是什么形状？<br>`series_examples` | 正式论文对照<br>[Liu & Paparrizos · NeurIPS Datasets and Benchmarks 2024 · Appendix Fig. 9 · PDF p. 19](https://proceedings.neurips.cc/paper_files/paper/2024/file/c3f3c690b7a99fba16d0efd35cb83b2c-Paper-Datasets_and_Benchmarks_Track.pdf#page=19) | `dataset series channel step value truth` |
+| 排名靠前的方法在不同序列上的表现是否集中？<br>`series_leaders` | 正式论文对照<br>[Liu & Paparrizos · NeurIPS Datasets and Benchmarks 2024 · Fig. 7 · PDF p. 9](https://proceedings.neurips.cc/paper_files/paper/2024/file/c3f3c690b7a99fba16d0efd35cb83b2c-Paper-Datasets_and_Benchmarks_Track.pdf#page=9) | `dataset series method vus_pr` |
+| 得分均值最高和在单条序列中更常靠前的是同一个模型吗？<br>`series_ranks` | 正式论文对照<br>[Liu & Paparrizos · NeurIPS Datasets and Benchmarks 2024 · Appendix Fig. 11 · PDF p. 26](https://proceedings.neurips.cc/paper_files/paper/2024/file/c3f3c690b7a99fba16d0efd35cb83b2c-Paper-Datasets_and_Benchmarks_Track.pdf#page=26) | `dataset series method vus_pr` |
+| 同一组方法在单点、连续、单事件和多事件条件下如何变化？<br>`series_groups` | 正式论文对照<br>[Liu & Paparrizos · NeurIPS Datasets and Benchmarks 2024 · Appendix Fig. 12 · PDF p. 29](https://proceedings.neurips.cc/paper_files/paper/2024/file/c3f3c690b7a99fba16d0efd35cb83b2c-Paper-Datasets_and_Benchmarks_Track.pdf#page=29) | `series method point_event sequence_event events vus_pr` |
+| 序列的异常比例和某方法的 VUS-PR 有多强的线性关系？<br>`anomaly_ratio` | 正式论文对照<br>[Liu & Paparrizos · NeurIPS Datasets and Benchmarks 2024 · Appendix Figs. 13–14 · PDF p. 30](https://proceedings.neurips.cc/paper_files/paper/2024/file/c3f3c690b7a99fba16d0efd35cb83b2c-Paper-Datasets_and_Benchmarks_Track.pdf#page=30) | `series method steps anomaly_steps vus_pr` |
+| 微调后，提升是否在配对序列上普遍出现？<br>`vus_pair` | 正式论文对照<br>[Liu & Paparrizos · NeurIPS Datasets and Benchmarks 2024 · Appendix Fig. 16 · PDF p. 31](https://proceedings.neurips.cc/paper_files/paper/2024/file/c3f3c690b7a99fba16d0efd35cb83b2c-Paper-Datasets_and_Benchmarks_Track.pdf#page=31) | `series baseline candidate baseline_vus candidate_vus` |
+| 相同方法池和评估范围下平均耗时相差几个量级？<br>`series_runtime` | 正式论文对照<br>[Liu & Paparrizos · NeurIPS Datasets and Benchmarks 2024 · Appendix Fig. 17 · PDF p. 31](https://proceedings.neurips.cc/paper_files/paper/2024/file/c3f3c690b7a99fba16d0efd35cb83b2c-Paper-Datasets_and_Benchmarks_Track.pdf#page=31) | `dataset series method device seconds` |
+| 改变评价指标以后，检测方法在同类序列内的名次是否更稳定？<br>`rank_entropy` | 正式论文对照<br>[Paparrizos et al. · PVLDB 2022 · Fig. 11 · PDF p. 12](https://www.vldb.org/pvldb/vol15/p2774-paparrizos.pdf#page=12) | `dataset series method metric run value focus` |
 
 ## 检测与分割
 

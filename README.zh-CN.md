@@ -26,7 +26,7 @@
 
 [选图示例](#选图示例) · [更多预览](#更多预览) · [快速开始](#快速开始) · [使用自己的数据](#使用自己的数据) · [换样式](#换样式) · [公开数据核验](#公开数据核验) · [开发与验证](#开发与验证)
 
-[**浏览全部 153 张示例图**](examples/previews/README.md) · [按论文和问题查找](skills/paperfig-skill/references/catalogue.md)
+[**浏览全部 169 张示例图**](examples/previews/README.md) · [按论文和问题查找](skills/paperfig-skill/references/catalogue.md)
 
 </div>
 
@@ -69,9 +69,9 @@
 
 ## 更多预览
 
-**153 种画法，26 个可交叉选择的方向，85 篇公开来源。** 其中 131 种对照期刊或会议论文，1 种对照研讨会论文，4 种来自本地稿件版式，17 种为通用改编。来源也包括统计方法论文。原图对照保留问题、主要布局和计算口径；无法确认的细节单独列出。
+**169 种画法，27 个可交叉选择的方向，90 篇公开来源。** 其中 147 种对照期刊或会议论文，1 种对照研讨会论文，4 种来自本地稿件版式，17 种为通用改编。来源也包括统计方法论文。原图对照保留问题、主要布局和计算口径；无法确认的细节单独列出。
 
-展开任一问题查看另外 24 张代表图。点击图片可放大，点击出处可查原文。**这里所有图都是模拟示例，不是作者实验结果。**
+展开任一问题查看另外 28 张代表图。点击图片可放大，点击出处可查原文。**这里所有图都是模拟示例，不是作者实验结果。**
 
 <details>
 <summary><strong>少数类难在哪里：重叠、低覆盖与噪声</strong></summary>
@@ -289,6 +289,42 @@
 
 </details>
 
+<details>
+<summary><strong>稀有事件：命中了异常点，还是找到了完整事件？</strong></summary>
+
+<table width="100%">
+<tr>
+<td width="50%" align="center" valign="top">
+<strong>连续报警和零散命中有什么不同？</strong><br>
+<a href="examples/previews/range_scores.png"><img src="examples/previews/range_scores.png" alt="连续报警和零散命中有什么不同？" width="100%"></a><br>
+<code>range_scores</code> · <sub><a href="https://proceedings.neurips.cc/paper/2018/file/8f468c873a32bb0619eaeb2050ba45d1-Paper.pdf#page=6">Tatbul et al. · Fig. 3</a></sub><br>
+对照逐点和逐事件的精确率、召回率与 F1。
+</td>
+<td width="50%" align="center" valign="top">
+<strong>调高事件覆盖要求，F1 还高吗？</strong><br>
+<a href="examples/previews/pa_sweep.png"><img src="examples/previews/pa_sweep.png" alt="调高事件覆盖要求，F1 还高吗？" width="100%"></a><br>
+<code>pa_sweep</code> · <sub><a href="https://cdn.aaai.org/ojs/20680/20680-13-24693-1-2-20220628.pdf#page=7">Kim et al. · Fig. 6</a></sub><br>
+固定两种方法各自的分数阈值，只改变事件的补齐规则。
+</td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top">
+<strong>放大事件后，哪些点仍未命中？</strong><br>
+<a href="examples/previews/event_timeline.png"><img src="examples/previews/event_timeline.png" alt="放大事件后，哪些点仍未命中？" width="100%"></a><br>
+<code>event_timeline</code> · <sub><a href="https://ahstat.github.io/images/2022-anomaly1-kdd-paper.pdf#page=6">Huet et al. · Fig. 3</a></sub><br>
+在同一时间轴核对信号、标签、规则与预测。
+</td>
+<td width="50%" align="center" valign="top">
+<strong>平均分第一，逐序列平均秩也第一吗？</strong><br>
+<a href="examples/previews/series_ranks.png"><img src="examples/previews/series_ranks.png" alt="平均分第一，逐序列平均秩也第一吗？" width="100%"></a><br>
+<code>series_ranks</code> · <sub><a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/c3f3c690b7a99fba16d0efd35cb83b2c-Paper-Datasets_and_Benchmarks_Track.pdf#page=26">Liu & Paparrizos · Appendix Fig. 11</a></sub><br>
+上图按序列内排名汇总，下图按平均 VUS-PR 排列。
+</td>
+</tr>
+</table>
+
+</details>
+
 ## 快速开始
 
 **1. 获取项目。** 使用 Python 3.10 或更高版本。在 PowerShell 里运行以下命令；已下载仓库的读者可以直接在仓库根目录安装依赖。
@@ -343,6 +379,7 @@ test ! -e "$skills/paperfig-skill" && cp -R skills/paperfig-skill "$skills/"
 python skills/paperfig-skill/scripts/gallery.py --list --query "多标签"
 python skills/paperfig-skill/scripts/gallery.py --list --paper lvis --mode source
 python skills/paperfig-skill/scripts/gallery.py --describe subset_mix
+python skills/paperfig-skill/scripts/gallery.py --list --paper tsbad
 python skills/paperfig-skill/scripts/gallery.py out/graph --domain "图学习" --mode source
 python skills/paperfig-skill/scripts/gallery.py out/gallery
 ```
@@ -361,6 +398,8 @@ python skills/paperfig-skill/scripts/gallery.py out/gallery
 | 逐样本测试分数 | `pr`、`paired_roc_pr` | 正类方向、样本 ID、是否同一测试集 |
 | 各数据集的完整方法与消融结果 | `ablation` | 对照名称、指标方向、是否缺配对 |
 | 两个分类器在同一批样本上的硬预测 | `cost_difference` | 两张独立混淆矩阵不足以确定配对误差 |
+| 两个检测器的逐点得分与真实事件 | `pa_sweep` | 阈值需事先固定，整段补齐只用于事后评价 |
+| 同一批序列上每个方法的 VUS-PR | `series_ranks` | 分开显示均分与逐序列平均秩，不能只给总体均分 |
 | 只有类别计数或训练记录 | `instance_ranks`、`validation_dice` | 正图数、实例数、像素数及轮次不能混用 |
 
 以 `pr` 为例，`scores.csv` 每行对应一种方法对一个测试样本的预测。下面只说明列的含义，不是可发表数据。
@@ -404,6 +443,8 @@ python skills/paperfig-skill/scripts/figures.py sensitivity examples/sensitivity
 | [LVIS v0.5](https://arxiv.org/pdf/1908.03195#page=9) | 公开验证标注中出现 830 类，125 类属训练稀有组，约 15.1% | 质控前的 977 类及双轮原始标注 |
 | [ACSL](https://arxiv.org/pdf/2104.00885#page=4) | 比较两个训练词表的实例频次，区分框数与不同图像数 | 从训练频次推断逐类 AP |
 | [SubpopBench](https://proceedings.mlr.press/v202/yang23s/yang23s.pdf#page=5) | 从表中计算方法相对 ERM 的变化 | 未说明的配对误差区间或逐种子轨迹 |
+| [TSB-AD](https://proceedings.neurips.cc/paper_files/paper/2024/file/c3f3c690b7a99fba16d0efd35cb83b2c-Paper-Datasets_and_Benchmarks_Track.pdf#page=26) | 15,340 个已发布分数复算 55 个均分，表 5 全部吻合；图 13、14 中相关系数 52/55 吻合 | 连续异常分数、计时日志和 3 项相关系数的差异原因 |
+| [KDD 事件评价](https://ahstat.github.io/images/2022-anomaly1-kdd-paper.pdf#page=7) | 3 条序列、5 种预测的逐点指标 45/45 与表 5 吻合 | 不能将逐点核验当作所有事件指标的验证 |
 
 <details>
 <summary><strong>从 RBU 作者表重绘一张图</strong></summary>
@@ -417,7 +458,7 @@ python skills/paperfig-skill/scripts/figures.py nb_outcomes out/rbu-input/nb_out
 
 </details>
 
-[按版本整理 LVIS 与 Open Images](skills/paperfig-skill/references/guide.md#检测与分割) · [从三份指定 PDF 读表](skills/paperfig-skill/references/guide.md#没有训练记录时) · [RBU 复算说明](skills/paperfig-skill/references/guide.md#近邻采样与训练预算)
+[按版本整理 LVIS 与 Open Images](skills/paperfig-skill/references/guide.md#检测与分割) · [从四份指定 PDF 读表](skills/paperfig-skill/references/guide.md#没有训练记录时) · [RBU 复算说明](skills/paperfig-skill/references/guide.md#近邻采样与训练预算) · [时序异常数据和核验范围](skills/paperfig-skill/references/guide.md#时序异常检测)
 
 ## 输出文件
 

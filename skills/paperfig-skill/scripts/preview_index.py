@@ -37,6 +37,7 @@ GROUPS = {
     "长尾生成与评估": "Generative evaluation",
     "子群偏移": "Subpopulation shift",
     "检测与分割": "Detection and segmentation",
+    "时序异常": "Time-series anomalies",
 }
 
 

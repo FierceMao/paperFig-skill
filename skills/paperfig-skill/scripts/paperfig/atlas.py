@@ -15,6 +15,22 @@ MODES = ("source", "manuscript", "adapted")
 
 # Search vocabulary is not a promise to compute each related metric.
 RELATED = {
+    "range_scores": "range-based precision recall Tatbul fragmentation 区间异常 事件碎片化",
+    "pa_trace": "PA point adjustment 阈值 整段命中",
+    "pa_sweep": "PA%K PAK point adjustment F1 coverage threshold 覆盖率",
+    "pa_correlation": "SWaT WADI F1PA Kendall Pearson KRC PCC",
+    "uniform_pa": "F1PA random uniform Point adjustment SWaT simulation 理论曲线",
+    "window_fone": "Case 2 window length norm SWaT WADI MSL SMAP SMD",
+    "event_timeline": "NYC-Taxi adversary ground truth events zoom local evaluation 局部事件",
+    "zone_scores": "affiliation zones single point prediction 局部事件 生存函数",
+    "series_examples": "TSB-AD UCR NAB SMD univariate channel point anomalies 原始信号",
+    "series_leaders": "TSB-AD boxplot ranking VUS-PR top 12 排序",
+    "series_ranks": "TSB-AD VUS-PR boxplot CD Friedman Nemenyi critical difference 平均秩",
+    "series_groups": "TSB-AD point sequence single multiple VUS-PR Friedman Nemenyi",
+    "anomaly_ratio": "TSB-AD Pearson PCC VUS-PR log10 anomaly ratio prevalence 污染率",
+    "vus_pair": "MOMENT zero-shot fine-tuned Wilcoxon VUS-PR signed rank FT ZS 配对",
+    "series_runtime": "runtime CPU GPU log seconds mean time TSB-AD",
+    "rank_entropy": "Shannon entropy VUS-ROC VUS-PR R-AUC rank consistency 排名一致性",
     "object_centers": "LVIS COCO ADE20K Open Images v4 center bias 位置偏差",
     "image_cardinality": "LVIS COCO label cardinality 标签基数 共现",
     "instance_ranks": "COCO synsets rank frequency vocabulary 长尾分布",

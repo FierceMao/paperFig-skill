@@ -121,18 +121,21 @@ python scripts/figures.py type_ranks out/rbu-input/type_ranks.csv out/rbu-6 --re
 
 ## 没有训练记录时
 
-下面三个 PDF 适配器只接受已核对的文件版本，读取本地 PDF，不联网、不执行作者代码。需要 Poppler 的 `pdftotext`。相对路径从 skill 根目录开始。先获取下表所列原文，分别放到命令指定的位置。每次使用新输出目录。
+下面四个 PDF 适配器只接受已核对的文件版本，读取本地 PDF，不联网、不执行作者代码。需要 Poppler 的 `pdftotext`。相对路径从 skill 根目录开始。先获取下表所列原文，分别放到命令指定的位置。每次使用新输出目录。
 
 | 论文和物理页 | 转换结果 | 不可推断的内容 |
 |---|---|---|
 | [Weiss 与 Provost，JAIR 2003，附录 B，表 B1a](https://fosterprovost.com/wp-content/uploads/2019/07/Learning-when-training-data-are-costly.pdf#page=32) | `treeprior`：Adult 的 9 种训练预算、13 种少数类比例，共 117 行，每行一对错误率和 AUC，供图 4、5 | 未恢复单棵树或重复预测。图 4 的横轴只到 80%，另有 18 个错误率留在 CSV 和审计中。 |
 | [Zhang 等，ICML 2022，图 4](https://proceedings.mlr.press/v162/zhang22p/zhang22p.pdf#page=6) | `fedlc`：解码图中两种划分、5 个客户端、10 个类的 100 个整数，保留零格；每种划分每类均为 5,000 例 | 不是用 Dirichlet 分布重新抽样，不能恢复样本身份或模型表现。 |
 | [Yang 等，ICML 2023，表 3 与图 3](https://proceedings.mlr.press/v202/yang23s/yang23s.pdf#page=6) | `subpop`：按图 1 次序取 10 个数据集、ERM 和 8 种方法，另按图 3 文字坐标提取 36 个组均值，不按颜色反推 | 未恢复种子结果或配对差值误差；图 3 不提供各数据集的九格原始结果。 |
+| [Kim 等，AAAI 2022，表 2](https://cdn.aaai.org/ojs/20680/20680-13-24693-1-2-20220628.pdf#page=6) | `rigor`：仅提取第 5.3 节列出的 8 种方法、两个数据集的 F1 和点调整后 F1 | 表格精度不能复原图 4 中的四个相关系数，见[差异说明](#时序异常检测)。 |
 
 ```powershell
 python scripts/prepare_tables.py treeprior papers/treeprior.pdf out/adult
 python scripts/prepare_tables.py fedlc papers/fedlc.pdf out/fedlc
 python scripts/prepare_tables.py subpop papers/subpop.pdf out/subpop
+python scripts/prepare_tables.py rigor papers/rigor.pdf out/rigor
+python scripts/figures.py pa_correlation out/rigor/pa_correlation.csv out/rigor-4 --context "SWaT 与 WADI，表 2 指定的八种方法"
 python scripts/figures.py budget_prior out/adult/budget_prior.csv out/adult-45 --context "Adult，原文表 B1a，固定自然测试分布，预算为相对值"
 python scripts/figures.py client_counts out/fedlc/client_counts.csv out/fedlc-4 --context "CIFAR-10 训练集，原图 4 标注计数，分片数 4，Dirichlet 参数 0.5"
 python scripts/figures.py worst_gain out/subpop/worst_gain.csv out/subpop-1 --context "训练和验证无属性；按表 3 重绘图 1，指标参照作者现有汇总脚本"
@@ -213,6 +216,70 @@ python scripts/figures.py ap_subset out/bernoulli.csv out/ap-random --context "�
 - [Boundary loss 期刊版](https://arxiv.org/pdf/1812.07032) 的 `validation_dice` 需要两个数据集的验证轨迹；`dice_schedule` 需要相同策略的训练与验证轨迹，Dice 为 0 到 1。不能用最终汇总表插值补轮次，或把跨次训练的误差复制到每轮。
 
 两套转换器都对原文件做常数次顺序扫描。LVIS 另存图像、词表及不同图像与类别配对，Open Images 只保留词表计数和当前图像的类别集合；输出 CSV 另计磁盘空间。增长图对每个随机排列排序图像与类别配对，再按各前缀计数。双轮匹配对边长不超过 K 的矩阵，每组至多需 O(K³) 时间及 O(K²) 矩阵存储。
+
+## 时序异常检测
+
+先确定评价单位。**异常点少、异常事件少和含异常的序列少，是三种不同的稀缺。** 一次长异常可以产生很多逐点正例。把独立序列拼成长表再跨边界补齐，会凭空制造事件。先按时间和来源划分，再在训练段拟合归一化、窗口和检测器，用独立验证段定阈值。重叠窗口要留出隔离带，避免同一时间点进入不同划分。点调整使用真值，只能事后评价，不能用于上线告警。
+
+| 有什么输入 | 选图 | 单位与边界 |
+|---|---|---|
+| 单个方法的逐点二值预测 | `range_scores` | 每个 dataset 一条连续序列。分别算逐点、单点区间和完整事件分数。不要把一个事件的多次告警当成多个完整命中。 |
+| 两条检测分数和各自固定阈值 | `pa_trace`、`pa_sweep` | 同一条序列上，前者要求调整后完全相等；否则用后者。命中比例**严格超过**覆盖要求才补齐，区间外误报保留。 |
+| 方法级 F1 对、窗口长度与 F1 | `pa_correlation`、`window_fone` | 不能用时间点数代替方法数。窗口图只接受同一实验协议下实际计算的逐点 F1。 |
+| 假设与参数，无模型观测 | `uniform_pa`、`zone_scores` | 分别检查单段均匀随机分数与居中事件的单点告警，不适用于任意分数分布或多个非居中事件。 |
+| 原信号、标签和规则预测 | `event_timeline`、`series_examples` | 时间步用连续整数，区间左闭右开。前者只画一条序列；后者每个数据集事先选定一条序列和一条通道。 |
+| 逐序列 VUS-PR | `series_leaders`、`series_ranks`、`series_groups` | 每个基准的序列与方法必须配齐。先求得分均值再排序，与先在每条序列里排名再平均回答不同问题。 |
+| 异常点计数或成对方法得分 | `anomaly_ratio`、`vus_pair` | 前者在同一个基准内以序列为点；后者按候选减基线检验，方向必须在看结果前指定。 |
+| 逐序列运行时间、设备 | `series_runtime` | 要求完整配对和正秒数；先求算术平均，再用对数刻度。另说明硬件、预热、同步及训练和推断计时范围。 |
+| 每次运行的 13 种指标 | `rank_entropy` | 每个数据集内按序列排名，汇总时数据集等权。低秩熵也可能表示稳定垫底。 |
+
+### 从公开的 TSB-AD 得分开始
+
+参照 [Liu 与 Paparrizos，NeurIPS 2024，图 7、附录图 9、11 至 14、16 和 17](https://proceedings.neurips.cc/paper_files/paper/2024/file/c3f3c690b7a99fba16d0efd35cb83b2c-Paper-Datasets_and_Benchmarks_Track.pdf#page=9)。从作者 **2024-12-05** 快照取下面的文件，按原文件名平放在 `papers/tsb`。请遵守上游许可。转换器不联网，只接受这一版，并将来源、输入摘要、测评数量和输出摘要写入 `provenance.json`。
+
+- [结果目录](https://github.com/TheDatumOrg/TSB-AD/tree/82484f04427cb1a6f9265063a7a81594310d5d8a/benchmark_exp/benchmark_eval_results)：`uni_mergedTable_VUS-PR.csv` 和 `multi_mergedTable_VUS-PR.csv`。
+- [文件名单](https://github.com/TheDatumOrg/TSB-AD/tree/82484f04427cb1a6f9265063a7a81594310d5d8a/Datasets/File_List)：`TSB-AD-U-Eva.csv`、`TSB-AD-U-Tuning.csv`、`TSB-AD-M-Eva.csv`、`TSB-AD-M-Tuning.csv`。
+- 可选：再取 [NAB 示例](https://github.com/TheDatumOrg/TSB-AD/blob/82484f04427cb1a6f9265063a7a81594310d5d8a/Datasets/TSB-AD-U/001_NAB_id_1_Facility_tr_1007_1st_2014.csv) 和 [SMD 示例](https://github.com/TheDatumOrg/TSB-AD/blob/82484f04427cb1a6f9265063a7a81594310d5d8a/Datasets/TSB-AD-M/057_SMD_id_1_Facility_tr_4529_1st_4629.csv)，在第一条命令末尾加 `--examples`。分别取 Data 和第 0 通道，输出 `series_examples.csv`，不是认定原图用了这两段。
+
+```powershell
+python scripts/prepare_tsb.py papers/tsb out/tsb-input
+python scripts/figures.py series_ranks out/tsb-input/series_ranks.csv out/tsb-ranks --context "TSB-AD-U 与 M 评估集，作者发布的逐序列 VUS-PR"
+python scripts/figures.py series_leaders out/tsb-input/series_ranks.csv out/tsb-leaders --context "TSB-AD 评估集，按平均 VUS-PR 选前十二"
+python scripts/figures.py series_groups out/tsb-input/series_groups.csv out/tsb-types --context "TSB-AD-U，点与连续事件按作者标记分别纳入"
+python scripts/figures.py anomaly_ratio out/tsb-input/anomaly_ratio_m.csv out/tsb-pcc --context "TSB-AD-M，180 条评估序列"
+python scripts/figures.py vus_pair out/tsb-input/vus_pair.csv out/tsb-pair --context "TSB-AD-U，按图 16 所述方向，微调对零样本"
+```
+
+复查范围与差异：
+
+- 单变量 350 条、32 种方法；多变量 180 条、23 种方法。各自与评估名单一致，和对应的 48、20 条调参名单无交集。只复算作者发布的 **15,340 个 VUS-PR 值**，不从信号重新计算 VUS、不训练检测器、不补造耗时。两份均分前十二与正文图 7 一致，[表 5](https://proceedings.neurips.cc/paper_files/paper/2024/file/c3f3c690b7a99fba16d0efd35cb83b2c-Paper-Datasets_and_Benchmarks_Track.pdf#page=26) 的 55 个均分均在两位小数上吻合。单变量均分最高为 Sub-PCA，平均秩最小为表中名为 POLY 的方法；附录文字使用了 Sub-POLY 的称呼，不擅改数据列名。
+- [图 12](https://proceedings.neurips.cc/paper_files/paper/2024/file/c3f3c690b7a99fba16d0efd35cb83b2c-Paper-Datasets_and_Benchmarks_Track.pdf#page=29) 的点异常 49 条、连续异常 322 条，其中 21 条两者都有；单次 161 条、多次 189 条为互斥分组。上方秩图的显著性水平和渐近临界差是实现约定。序列可能同源，未拒绝不代表等效。
+- [图 13 至 14](https://proceedings.neurips.cc/paper_files/paper/2024/file/c3f3c690b7a99fba16d0efd35cb83b2c-Paper-Datasets_and_Benchmarks_Track.pdf#page=30) 的横轴是异常比例的常用对数。**按方法名**而非面板次序比较，原始比例的 Pearson 相关在两位小数上分别吻合 32/32、20/23；若误用对数比例，则为 3/32、5/23。多变量 OFA、TimesNet、AnomalyTransformer 的复算值依次约 0.579、0.567、0.447，原图标 0.56、0.56、0.44。保留差异，不据此认定原因。
+- [图 16](https://proceedings.neurips.cc/paper_files/paper/2024/file/c3f3c690b7a99fba16d0efd35cb83b2c-Paper-Datasets_and_Benchmarks_Track.pdf#page=31) 左面板，微调相对零样本胜 224、平 1、负 125。按图注的单侧方向复算约 3.32e-9，双侧约 6.64e-9，后者与图中文字吻合。审计同时保存二者，不按哪个更显著选择，不推断作者具体的检验调用。
+
+### 从事件标签与预测重算
+
+取 [Huet 等 KDD 2022 作者数据](https://github.com/ahstat/affiliation-metrics-py/tree/8d8449858096bbade6a6e70848d05c9cc9b846fe/data)，将 `machinetemp`、`nyctaxi`、`twitteraapl` 三个前缀分别与 `groundtruth`、`trivial`、`adversary`、`greenhouse`、`lstmad`、`luminol` 六个后缀组合成原文件名，如 `nyctaxi_groundtruth.gz`。18 个文件均保留压缩格式。需要时间线时另取 [NAB 原始信号](https://raw.githubusercontent.com/numenta/NAB/ea702d75cc2258d9d7dd35ca8e5e2539d71f3140/data/realKnownCause/nyc_taxi.csv)。只有标签和预测时，省略 `--taxi` 和第二条命令。
+
+```powershell
+python scripts/prepare_events.py papers/events out/event-input --taxi
+python scripts/figures.py event_timeline out/event-input/event_timeline.csv out/event-zoom --context "NYC-Taxi，按低值规则推断与信号对齐的窗口"
+python scripts/figures.py range_scores out/event-input/range_scores_lstmad.csv out/event-metrics --context "三条作者公开序列，LSTM-AD 的逐点预测，按 Tatbul 图 3 计算"
+```
+
+- [KDD 图 3](https://ahstat.github.io/images/2022-anomaly1-kdd-paper.pdf#page=6)：公开 NYC-Taxi 规则向量长 2,307。在 10,320 个半小时记录上，不重采样且按数值低于 1,250 的条件，只有从第 8,013 个零基索引起的连续窗口完全匹配。这是对齐推断，不是作者确认的预处理。保留原预测，未据规则重造。
+- [KDD 表 5](https://ahstat.github.io/images/2022-anomaly1-kdd-paper.pdf#page=7)：三条序列和五种预测，逐点精确率、召回率、F1 共 45 项在两位小数上一致。事件行不与逐点行混用。`range_scores` 严格采用 [Tatbul 等，NeurIPS 2018，图 3](https://proceedings.neurips.cc/paper/2018/file/8f468c873a32bb0619eaeb2050ba45d1-Paper.pdf#page=6) 的存在性权重为零、重叠数倒数及四种召回位置偏好。把存在性权重改为 0.5、召回后置、精确率均匀的敏感性对照可以吻合 KDD 的 45 项 RP/RR，但不是原实现的唯一证据，不更改 NeurIPS 模板。
+- [KDD 图 4](https://ahstat.github.io/images/2022-anomaly1-kdd-paper.pdf#page=9) 的位置 c，按式（11）积分所得系数 9/16 与[附录式（25）](https://ahstat.github.io/images/2022-anomaly1-kdd-paper.pdf#page=11) 印出的 16/9 不同。用 104 个宽度、4 个位置数值积分核对，闭式与积分最大绝对差低于 6e-14。对图线 994 个顶点，两种系数的最大绝对偏差分别约 0.00017 和 0.54。主图用积分结果，审计另存印刷式。顶点误差还包含图形定位精度。
+
+### 点调整、阈值与秩熵
+
+[Kim 等，AAAI 2022](https://cdn.aaai.org/ojs/20680/20680-13-24693-1-2-20220628.pdf#page=3) 的 `uniform_pa` 用 `design=figure` 对照图 2 的 5% 异常比例与五种段长；`appendix` 则按[扩展版附录 A1.1](https://arxiv.org/pdf/2109.05257#page=9) 的总体率加权。对五条矢量轨迹共 515 个顶点，最大绝对偏差分别约 0.000024 和 0.01284。图线重建不能当作一般理论公式。图 6 取正文写明的 11 个覆盖阈值，用固定外部分数阈值，面积按梯形法归一化，不恢复未公开的最优阈值搜索。
+
+[表 2 与图 4](https://cdn.aaai.org/ojs/20680/20680-13-24693-1-2-20220628.pdf#page=6) 用第 5.3 节指定的五个已有方法和三个 Case。读表后 SWaT 的 Kendall 和 Pearson 分别是 0.00、-0.59，WADI 为 0.36、0.42；图中分别标 0.07、-0.59 和 0.43、0.41。按 PDF 的散点中心核对，四项均和图上标注一致。导入器只读表格，不反推更多小数。
+
+[Paparrizos 等，PVLDB 2022，图 11](https://www.vldb.org/pvldb/vol15/p2774-paparrizos.pdf#page=12) 与[作者分析脚本](https://github.com/TheDatumOrg/VUS/tree/42b0d135398d8a45234614e01ddfb7a6f71be58e/experiments/entropyAnalysis)：逐序列先平均重复得分，再按方法取平均秩。每个数据集的秩频数以自然对数计算熵，最后对数据集等权。完整 13 个指标见 `scripts/paperfig/rank_entropy.py` 的 `METRICS`，底部三组汇总排除 Precision@k。仅一个数据集的 `focus` 设为 1。正文写十次，脚本的生成循环为五次，应填写实际连续的 run 编号，不能复制或补零。缺原始得分时仅看模拟图。
+
+**计算开销。** 长度为 N 的单序列要先按时间排序，时间通常为 O(N log N)，存储 O(N)。事件连续段及重叠计数按点线性扫描，覆盖率用前缀和与固定的 11 档阈值。S 条序列、K 种方法的配对排名时间约 O(SK log K)，存储 O(SK)，另有检验分位数及渲染开销。秩熵按每次的指标行数分组，再对每个序列和指标排序，保留完整输入。
 
 ## 对比、预测和长尾
 

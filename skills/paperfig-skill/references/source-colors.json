@@ -1,4 +1,115 @@
 {
+  "range_scores": [
+    "#0B0B0B",
+    "#FFFFFF",
+    "#929292",
+    "#D9D9D9",
+    "#F4F4F4",
+    "#BCBDBC"
+  ],
+  "pa_trace": [
+    "#222222",
+    "#CD5151",
+    "#929292"
+  ],
+  "pa_sweep": [
+    "#D87548",
+    "#4C72B0"
+  ],
+  "pa_correlation": [
+    "#D1A11E",
+    "#4C72B0"
+  ],
+  "uniform_pa": [
+    "#4C72B0",
+    "#DD8452",
+    "#55A868",
+    "#C44E52",
+    "#8172B3"
+  ],
+  "window_fone": [
+    "#55A868",
+    "#DF7944",
+    "#8168A6",
+    "#CA4548",
+    "#2474B4"
+  ],
+  "event_timeline": [
+    "#C9DEE8",
+    "#F9D3A2",
+    "#F6BFA8"
+  ],
+  "zone_scores": [
+    "#F7A889",
+    "#F16548",
+    "#D92D21",
+    "#A00B12",
+    "#A9CDDF"
+  ],
+  "series_examples": [
+    "#1B4DB0",
+    "#E42632"
+  ],
+  "series_leaders": [
+    "#E87C91",
+    "#B38D3E",
+    "#6B9A41",
+    "#3BA381",
+    "#408FBA",
+    "#977DCA",
+    "#D66EB7"
+  ],
+  "series_ranks": [
+    "#EA788D",
+    "#BA8B40",
+    "#759A3C",
+    "#3D9C71",
+    "#4E99AC",
+    "#8395D2",
+    "#C17EDB",
+    "#E573AD"
+  ],
+  "series_groups": [
+    "#E97B8B",
+    "#BA8C3D",
+    "#71993C",
+    "#359F73",
+    "#4B98AD",
+    "#8593D2",
+    "#BF7DD9",
+    "#E372B1"
+  ],
+  "anomaly_ratio": [
+    "#B3D3E9",
+    "#6BAED6",
+    "#2171B5",
+    "#084594"
+  ],
+  "vus_pair": [
+    "#1F78B4",
+    "#64AF65",
+    "#E8AB38"
+  ],
+  "series_runtime": [
+    "#DFD632",
+    "#91CC4B",
+    "#41B279",
+    "#258C8D",
+    "#38648B",
+    "#443983",
+    "#440D53"
+  ],
+  "rank_entropy": [
+    "#2473B3",
+    "#FE7E10",
+    "#27A340",
+    "#D92526",
+    "#9064AF",
+    "#8B544B",
+    "#DF78BB",
+    "#808183",
+    "#A6A721"
+  ],
   "object_centers": [
     "#FFFDFC",
     "#F3D8C7",

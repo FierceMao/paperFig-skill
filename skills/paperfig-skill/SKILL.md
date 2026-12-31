@@ -1,6 +1,6 @@
 ---
 name: paperfig-skill
-description: "为不平衡学习、PBLO、过采样、代价敏感与集成、长尾识别、目标检测、图像分割、图学习、小析取项、主动学习、联邦与子群、多标签、回归、漂移及分布外检测选择并绘制有论文出处的实验图。按研究问题检索原图与统计逻辑，生成可筛选的离线图册，用 CSV 绘制可编辑图、切换配色与版式、核对分组和误差。Use for literature-grounded experiment figures, paper figure curation and Matplotlib styling; not manuscript writing or full model reproduction."
+description: "为不平衡学习、PBLO、过采样、代价敏感与集成、长尾识别、目标检测、图像分割、图学习、小析取项、主动学习、联邦与子群、多标签、回归、漂移、时序异常事件及分布外检测选择并绘制有论文出处的实验图。按研究问题检索原图与统计逻辑，生成可筛选的离线图册，用 CSV 绘制可编辑图、切换配色与版式、核对分组和误差。Use for literature-grounded experiment figures, event detection metrics, paper figure curation and Matplotlib styling; not manuscript writing or full model reproduction."
 ---
 
 # PaperFig
@@ -15,7 +15,8 @@ description: "为不平衡学习、PBLO、过采样、代价敏感与集成、�
 - **画正式图**。查 [字段与统计口径](references/guide.md)，检查原始表头、数据单位、划分及主张。保留原表，另存规范化 CSV 并记录转换。用 scripts/figures.py 绘制。没有所需数据时列出缺项和最小字段示例，不能造点、补齐基线或倒推每折结果。确实只需示意时开启 --demo。
 - **重绘作者结果**。仅在有相应版本的数据时使用专用转换器。RBU 见[可执行核验示例](references/guide.md#近邻采样与训练预算)，可用 scripts/prepare_rbu.py 从作者 CSV 准备图 4、5，另有原论文 PDF 时才生成图 6 和系数对照。不要把整份数据的事后描述送回建模。
 - **检测与分割**。先查[实例、正图与像素统计](references/guide.md#检测与分割)。仅当文件版本匹配时，用 scripts/prepare_lvis.py 和 scripts/prepare_acsl.py 从发布标注整理训练与验证表。scripts/simulate_lvis_ap.py 只做高斯分数模拟，不能当成检测模型的观测结果。
-- **只有 PDF 时**。见[原表转换](references/guide.md#没有训练记录时)。核实版本后用 scripts/prepare_tables.py 从 treeprior、fedlc、subpop 生成可核对的绘图输入。分清逐数据集和已发表组均值、训练零频和测试缺测、方法误差和差值区间。没有逐箱、逐批或配对观测时不能恢复它们。
+- **时序异常**。按[点、事件与序列](references/guide.md#时序异常检测)选择单位。用 scripts/prepare_tsb.py 核对评估名单、序列分数和配对排名，或用 scripts/prepare_events.py 整理作者标签与预测。按时间划分，验证段固定阈值，点调整仅用于事后评价。不能把 VUS-PR 汇总分倒推成逐点异常分数。
+- **只有 PDF 时**。见[原表转换](references/guide.md#没有训练记录时)。核实版本后用 scripts/prepare_tables.py 从 treeprior、fedlc、subpop、rigor 生成可核对的绘图输入。分清逐数据集和已发表组均值、训练零频和测试缺测、方法误差和差值区间。没有逐箱、逐批或配对观测时不能恢复它们。
 
 ## 先确认数据含义
 

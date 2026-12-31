@@ -38,6 +38,7 @@ from paperfig.sampling_examples import budget_examples
 from paperfig.cost_examples import cost_examples
 from paperfig.diagnostic_examples import diagnostic_examples
 from paperfig.vision_examples import vision_specific_examples
+from paperfig.series_examples import time_series_examples
 from paperfig.style import add_style_args, download_href, read_style, resolve
 
 SEED = 173
@@ -193,6 +194,9 @@ def examples(selected: set[str] | None = None) -> dict:
         budget_examples: "neighborhood sampling_budget",
         cost_examples: "cost_envelopes cost_intervals",
         diagnostic_examples: "subpopulation zero_targets rank_matrices continual",
+        time_series_examples: (
+            "event_ranges point_adjustment event_affiliation series_benchmark series_ranks rank_entropy"
+        ),
         vision_specific_examples: ("lvis_inventory lvis_growth lvis_eval object_centers "
                                    "lvis_simulation acsl detector_profiles segmentation_profiles"),
     }
