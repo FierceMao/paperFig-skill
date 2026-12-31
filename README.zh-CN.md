@@ -26,7 +26,7 @@
 
 [选图示例](#选图示例) · [更多预览](#更多预览) · [快速开始](#快速开始) · [使用自己的数据](#使用自己的数据) · [换样式](#换样式) · [公开数据核验](#公开数据核验) · [开发与验证](#开发与验证)
 
-[**浏览全部 169 张示例图**](examples/previews/README.md) · [按论文和问题查找](skills/paperfig-skill/references/catalogue.md)
+[**浏览全部 192 张示例图**](examples/previews/README.md) · [按论文和问题查找](skills/paperfig-skill/references/catalogue.md)
 
 </div>
 
@@ -69,9 +69,81 @@
 
 ## 更多预览
 
-**169 种画法，27 个可交叉选择的方向，90 篇公开来源。** 其中 147 种对照期刊或会议论文，1 种对照研讨会论文，4 种来自本地稿件版式，17 种为通用改编。来源也包括统计方法论文。原图对照保留问题、主要布局和计算口径；无法确认的细节单独列出。
+**192 种画法，27 个可交叉选择的方向，92 篇公开来源。** 其中 170 种对照期刊或会议论文，1 种对照研讨会论文，4 种来自本地稿件版式，17 种为通用改编。来源也包括统计方法论文。原图对照保留问题、主要布局和计算口径；无法确认的细节单独列出。
 
-展开任一问题查看另外 28 张代表图。点击图片可放大，点击出处可查原文。**这里所有图都是模拟示例，不是作者实验结果。**
+展开任一问题查看另外 36 张代表图。点击图片可放大，点击出处可查原文。**这里所有图都是模拟示例，不是作者实验结果。**
+
+<details>
+<summary><strong>过采样改变了哪些点，哪些点应该保持不动？</strong></summary>
+
+<table width="100%">
+<tr>
+<td width="50%" align="center" valign="top">
+<strong>只换生成区域，点落在哪里？</strong><br>
+<a href="examples/previews/rb_regions.png"><img src="examples/previews/rb_regions.png" alt="只换生成区域，点落在哪里？" width="100%"></a><br>
+<code>rb_regions</code> · <sub><a href="https://arxiv.org/pdf/2105.04009#page=8">Koziarski et al. · Fig. 5</a></sub><br>
+固定训练点和作用半径，分开比较低势、等势和高势区域。
+</td>
+<td width="50%" align="center" valign="top">
+<strong>清洗和补点分别做了什么？</strong><br>
+<a href="examples/previews/mc_binary.png"><img src="examples/previews/mc_binary.png" alt="清洗和补点分别做了什么？" width="100%"></a><br>
+<code>mc_binary</code> · <sub><a href="https://arxiv.org/pdf/2004.03406#page=7">Koziarski et al. · Fig. 2</a></sub><br>
+用原始坐标累加球内位移，再叠加有独立标识的合成点。
+</td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top">
+<strong>多类样本如何拆分再恢复？</strong><br>
+<a href="examples/previews/mc_decomposition.png"><img src="examples/previews/mc_decomposition.png" alt="多类样本如何拆分再恢复？" width="100%"></a><br>
+<code>mc_decomposition</code> · <sub><a href="https://arxiv.org/pdf/2004.03406#page=7">Koziarski et al. · Fig. 3</a></sub><br>
+跟踪一个目标类，只移动实际被抽中的大类样本。
+</td>
+<td width="50%" align="center" valign="top">
+<strong>新点离训练点有多远？</strong><br>
+<a href="examples/previews/phoneme_diversity.png"><img src="examples/previews/phoneme_diversity.png" alt="新点离训练点有多远？" width="100%"></a><br>
+<code>phoneme_diversity</code> · <sub><a href="https://raw.githubusercontent.com/mlresearch/v300/main/assets/sakho26a/sakho26a.pdf#page=17">Sakho et al. · Fig. 2</a></sub><br>
+用独立参照点作比较。先算每次距离比，再汇总。
+</td>
+</tr>
+</table>
+
+</details>
+
+<details>
+<summary><strong>怎么比较时间、参数、噪声和排名？</strong></summary>
+
+<table width="100%">
+<tr>
+<td width="50%" align="center" valign="top">
+<strong>更高的平衡准确率要多花多久？</strong><br>
+<a href="examples/previews/climb_bac_time.png"><img src="examples/previews/climb_bac_time.png" alt="更高的平衡准确率要多花多久？" width="100%"></a><br>
+<code>climb_bac_time</code> · <sub><a href="https://proceedings.neurips.cc/paper_files/paper/2025/file/45ee52e746c65e5e60205bedf2d18386-Paper-Datasets_and_Benchmarks_Track.pdf#page=21">Liu et al. · Fig. 7</a></sub><br>
+分四档失衡比比较训练秒数；两条虚线定位基准方法。
+</td>
+<td width="50%" align="center" valign="top">
+<strong>哪些参数组合真的测过？</strong><br>
+<a href="examples/previews/simple_sweep.png"><img src="examples/previews/simple_sweep.png" alt="哪些参数组合真的测过？" width="100%"></a><br>
+<code>simple_sweep</code> · <sub><a href="https://arxiv.org/pdf/2503.03418#page=10">Kachan et al. · Figs. 6–7</a></sub><br>
+只连可行的团大小，同色虚线是相同邻居数的 SMOTE。
+</td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top">
+<strong>标签噪声波及更多类别时怎样？</strong><br>
+<a href="examples/previews/mc_affected.png"><img src="examples/previews/mc_affected.png" alt="标签噪声波及更多类别时怎样？" width="100%"></a><br>
+<code>mc_affected</code> · <sub><a href="https://arxiv.org/pdf/2004.03406#page=15">Koziarski et al. · Fig. 8</a></sub><br>
+分别看四个指标。只平均五档正噪声，混淆熵越低越好。
+</td>
+<td width="50%" align="center" valign="top">
+<strong>哪些方法之间未检出差异？</strong><br>
+<a href="examples/previews/simple_fone.png"><img src="examples/previews/simple_fone.png" alt="哪些方法之间未检出差异？" width="100%"></a><br>
+<code>simple_fone</code> · <sub><a href="https://arxiv.org/pdf/2503.03418#page=7">Kachan et al. · Figs. 4–5</a></sub><br>
+用模拟 F1 重算排名和检验。粗线内各方法对均未通过校正阈值，不表示等效。
+</td>
+</tr>
+</table>
+
+</details>
 
 <details>
 <summary><strong>少数类难在哪里：重叠、低覆盖与噪声</strong></summary>
@@ -439,6 +511,11 @@ python skills/paperfig-skill/scripts/figures.py sensitivity examples/sensitivity
 
 | 来源 | 能核对什么 | 不能还原什么 |
 |---|---|---|
+| [CLIMB](https://proceedings.neurips.cc/paper_files/paper/2025/file/45ee52e746c65e5e60205bedf2d18386-Paper-Datasets_and_Benchmarks_Track.pdf#page=6) | 按表 2 的失衡比边界复算，360 项均值均在 0.1 个百分点内 | 图 5 有 304 个比较方向超出表格舍入可解释的范围 |
+| [RB-CCR](https://arxiv.org/pdf/2105.04009#page=15) | 57 个任务、9 种分类器，表 5 的 378 个平均秩全部吻合 | 图 8 有 4 个特异度排名与表格略有出入；不等于重训模型 |
+| [Simplicial SMOTE](https://arxiv.org/pdf/2503.03418#page=7) | 21 个任务、14 种方法，可分开重绘原图和重算校正检验 | 印刷精度会产生平局，原文横线不能套用到自己的数据 |
+| [SMOTE 距离实验](https://proceedings.mlr.press/v300/sakho26a.html) | 独立运行均匀分布和 Phoneme 实验，比较 216 个图上读数 | 没有作者随机状态，距离比不代表分类性能 |
+| [MC-CCR](https://arxiv.org/pdf/2004.03406#page=14) | 核对 720 个噪声曲线点，其中 120 个零噪声点可与表 5 交叉检查 | 作者发布的五次二折不能当作正文的十次十折 |
 | [RBU](https://arxiv.org/pdf/1906.00452#page=12) | 从 31,200 条作者记录整理图 4 至 6；核对表 3 中对应图 6 的 48 个系数 | 其他未核对的表项和独立重训练 |
 | [LVIS v0.5](https://arxiv.org/pdf/1908.03195#page=9) | 公开验证标注中出现 830 类，125 类属训练稀有组，约 15.1% | 质控前的 977 类及双轮原始标注 |
 | [ACSL](https://arxiv.org/pdf/2104.00885#page=4) | 比较两个训练词表的实例频次，区分框数与不同图像数 | 从训练频次推断逐类 AP |
@@ -458,7 +535,7 @@ python skills/paperfig-skill/scripts/figures.py nb_outcomes out/rbu-input/nb_out
 
 </details>
 
-[按版本整理 LVIS 与 Open Images](skills/paperfig-skill/references/guide.md#检测与分割) · [从四份指定 PDF 读表](skills/paperfig-skill/references/guide.md#没有训练记录时) · [RBU 复算说明](skills/paperfig-skill/references/guide.md#近邻采样与训练预算) · [时序异常数据和核验范围](skills/paperfig-skill/references/guide.md#时序异常检测)
+[五组表格实验的命令、来源与差异](skills/paperfig-skill/references/tabular.md) · [按版本整理 LVIS 与 Open Images](skills/paperfig-skill/references/guide.md#检测与分割) · [从四份指定 PDF 读表](skills/paperfig-skill/references/guide.md#没有训练记录时) · [RBU 复算说明](skills/paperfig-skill/references/guide.md#近邻采样与训练预算) · [时序异常数据和核验范围](skills/paperfig-skill/references/guide.md#时序异常检测)
 
 ## 输出文件
 

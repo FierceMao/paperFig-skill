@@ -6,10 +6,9 @@ from itertools import product
 
 import numpy as np
 import pandas as pd
-from scipy.spatial import cKDTree
 from sklearn.datasets import make_moons
 
-from .diagnostics import RULES, nearest_mean
+from .diversity_study import COLUMNS, trial
 
 DATASETS = [f"D{i:02}" for i in range(1, 21)]
 
@@ -219,26 +218,43 @@ def demo_robustness(rng: np.random.Generator) -> dict:
 def demo_diversity(rng: np.random.Generator) -> tuple:
     """Run a reduced uniform simulation using actual nearest-neighbor interpolation."""
     rows = []
-    m = 120
-    for n in [100, 200, 400, 800, 1200, 2000]:
-        for repeat in range(4):
-            orig = rng.uniform(-3, 3, (n, 2))
-            fresh = nearest_mean(orig, rng.uniform(-3, 3, (m, 2)))
-            start = rng.integers(0, n, m)
-            tree = cKDTree(orig)
-            for name, k in zip(
-                RULES, [5, int(np.sqrt(n)), int(0.01 * n), int(0.1 * n), int(0.3 * n), int(0.8 * n)]
-            ):
-                rank = rng.integers(1, k + 1, m)
-                # Query a bounded row at a time; ranks start after the sample itself.
-                other = np.array(
-                    [tree.query(orig[j], k=[int(r) + 1])[1][0] for j, r in zip(start, rank)]
-                )
-                z = orig[start] + rng.random((m, 1)) * (orig[other] - orig[start])
-                rows.append((n, name, repeat, m, nearest_mean(orig, z), fresh))
+    for n in (50, 100, 250, 500, 1000, 2000, 3000, 5000):
+        for repeat in range(5):
+            rows.extend(
+                trial(rng.uniform(-3, 3, (n, 2)), rng.uniform(-3, 3, (240, 2)), repeat, rng)
+            )
     return pd.DataFrame(
-        rows, columns=["n", "rule", "repeat", "m", "synthetic_dist", "fresh_dist"]
-    ), ("缩小版均匀分布模拟：每个 n 重复 4 次，每组 m=120，非原论文的 75 次与 1000 点")
+        rows, columns=COLUMNS
+    ), "二维均匀分布模拟，每个 n 重复 5 次，每组 240 点；非原论文数值"
+
+
+def demo_distance_panels(seed: int) -> dict:
+    """Generate paired synthetic samples, never the Phoneme source records."""
+    rng = np.random.default_rng(seed)
+    pool = rng.normal(size=(860, 5))
+    result = {}
+    for name, sizes, context in [
+        (
+            "phoneme_diversity",
+            (25, 50, 125, 250, 375),
+            "示意：模拟五维点等分，非 Phoneme，重复 6 次",
+        ),
+        (
+            "absolute_distance",
+            (50, 100, 150, 200, 300, 500, 750, 1000),
+            "示意：一维均匀分布，每组 220 个合成点，重复 6 次",
+        ),
+    ]:
+        rows = []
+        for n in sizes:
+            for i in range(6):
+                if name == "phoneme_diversity":
+                    x, fresh = np.split(pool[rng.choice(len(pool), 2 * n, replace=False)], 2)
+                else:
+                    x, fresh = rng.uniform(-3, 3, (n, 1)), rng.uniform(-3, 3, (220, 1))
+                rows.extend(trial(x, fresh, i, rng))
+        result[name] = pd.DataFrame(rows, columns=COLUMNS), context
+    return result
 
 
 def demo_predictions(rng: np.random.Generator) -> dict:
@@ -420,4 +436,5 @@ def paper_examples(seed: int) -> dict:
     ):
         result.update(factory(np.random.default_rng(seed + 100 + i)))
     result["diversity"] = demo_diversity(np.random.default_rng(seed + 200))
+    result.update(demo_distance_panels(seed + 2010))
     return result

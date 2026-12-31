@@ -7,7 +7,7 @@ UTF-8 CSV 首行为字段名。命令用法为 `python scripts/figures.py 图型
 1. 在 [完整目录](catalogue.md) 按研究问题找图，或运行 `python scripts/gallery.py --list --query "多标签"`。再用 `python scripts/gallery.py --describe 图型` 查看原论文、统计单位、字段、假设和风险；`python scripts/gallery.py out/example --only 图型` 会给出可打开的 CSV 示例和图形。
 2. 审核数据来自训练、验证、测试还是正式论文的汇总表。保留样本、划分、数据集和重复 ID，不从均值或图片倒推出虚构的观测值。先固定模型或数据版本、类别编码、估计目标和阈值，不能反复在测试集选图调参。
 3. `--context` 写明来源、对象、样本量、版本、单位、评估范围和预先规定的统计协议。输出图注需复核。正式 CSV 不能由示例删去 demo 标志冒充。原图有误差带但新数据没有重复记录时，换用可支持的图，不能补造不确定性。
-4. 命令行中只有下列模板接受 `--reference`：sensitivity 用基准 x；ablation、holm、pairwise、pblo_significance、posthoc_pair、nb_outcomes、type_ranks 用完整方法或固定对照；climb_runtime 用时间基准。方法名须与 CSV 对应，示例参数不可直接代入另一项实验。
+4. 命令行中只有下列模板接受 `--reference`：sensitivity 用基准 x；ablation、holm、pairwise、pblo_significance、posthoc_pair、nb_outcomes、type_ranks 用完整方法或固定对照；climb_runtime、climb_fone_time、climb_bac_time 用未修改的基准方法（例如 Base）；diversity 的 author-bars 与 phoneme_diversity 的 paper 指定不同的原文对照口径。方法名须与 CSV 对应，示例参数不可直接代入另一项实验。
 
 ## 先按论文查，还是按关键词查
 
@@ -81,6 +81,10 @@ boundary 另加 role 为 grid 的完整矩形网格，每个坐标一个少数�
 | 扩散模型的两种消融 | diffusion_weight、guidance_curve | 每个点生成 10000 张图。正则权重为五个相对倍率；引导强度实际每 0.2 取点，主刻度间隔 0.25 不是实验步长。 |
 
 文本标签数不超过 500 时，审计保留完整条件概率。更大时不抽样、不截尾，使用稀疏文档矩阵，每次处理 32 行标签对。每轴按频数顺序分 500 个区间；格内先逐对变换，再含零求平均，记录各区间边界以及变换前后均值。图上像素只解释区间，不能推断任意单对。时间主要取决于每篇文档正标签数的平方和；内存由正标注数、最多 32 行稀疏共现对、两张显示矩阵及导出对象决定。
+
+## 表格不平衡实验
+
+见[训练点、配对日志与原图的核验步骤](tabular.md)。按需要选一条证据路径：CLIMB 的时间和扰动曲线、RB-CCR 的作用球与平均秩、Simplicial SMOTE 的组间比较、SMOTE 的最近邻距离、MC-CCR 的多类噪声。该页列出原文、作者文件、转换命令、计算口径和未解决的差异。作者记录、印刷汇总、矢量读数和独立模拟要分开标注。
 
 ## 近邻、采样与训练预算
 

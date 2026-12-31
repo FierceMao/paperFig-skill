@@ -26,51 +26,122 @@ def nearest_mean(original: np.ndarray, query: np.ndarray) -> float:
 
 
 def plot_diversity(frame: pd.DataFrame, kind: str, ref: str, look: Look) -> tuple:
-    """Divide independent mean distances only after averaging across repeats."""
-    d = validate(frame, "n# rule repeat m# synthetic_dist# fresh_dist#")
+    """Separate the paper's ratio of means and the two appendix estimands."""
+    real = kind == "phoneme_diversity"
+    absolute = kind == "absolute_distance"
+    allowed = ("", "paper") if real else ("",) if absolute else ("", "author-bars")
+    require(ref in allowed, f"Unknown distance convention for {kind}")
+    with_reference = not absolute or "fresh_dist" in frame
+    fields = "n# rule repeat m# synthetic_dist#"
+    d = validate(frame, fields + (" fresh_dist#" if with_reference else ""))
     complete(d, "n rule repeat")
     integers(d.n, 6)
     integers(d.m, 1)
+    require(d.repeat.nunique() >= 2 and d.n.nunique() >= 2, "Use at least two n and two repeats")
     require(
-        d.m.nunique() == 1 and d.repeat.nunique() >= 2 and d.n.nunique() >= 2,
-        "Use a common m, at least two n and two repeats",
+        (d.m == d.n).all() if real else d.m.nunique() == 1,
+        "Phoneme requires m=n after splitting; uniform studies require a common m",
     )
     require(set(d.rule) == set(RULES), "Expected the six neighbor rules: " + ", ".join(RULES))
-    require(
-        (d.synthetic_dist >= 0).all() and (d.fresh_dist > 0).all(),
-        "Distances must be nonnegative with positive reference",
-    )
-    constant(d, "n repeat", "fresh_dist")
+    require((d.synthetic_dist >= 0).all(), "Distances must be nonnegative")
+    if with_reference:
+        require((d.fresh_dist > 0).all(), "Reference must be positive")
+        constant(d, "n repeat", "fresh_dist")
     fig, axes = panels(1, 1, (5.1, 3.98), look)
     ax = axes[0]
+    rep = int(d.repeat.nunique())
+    m = "n" if real else int(d.m.iloc[0])
     info = {
-        "repeats": d.repeat.nunique(),
-        "m": int(d.m.iloc[0]),
+        "repeats": rep,
+        "m": m,
         "n": sorted(d.n.unique().tolist()),
         "ratios": {},
+        "mean_of_ratios": {},
+        "absolute": {},
+        "whiskers": {},
     }
-    for i, rule in enumerate(RULES):
-        values = d[d.rule == rule].groupby("n")[["synthetic_dist", "fresh_dist"]].mean()
-        ratio = values.synthetic_dist / values.fresh_dist
-        info["ratios"][rule] = ratio.tolist()
-        ax.plot(
-            values.index,
-            ratio,
-            **stroke(look, i, rule, marker="o"),
-            label=f"K = {rule}",
-            ms=look.spec["marker_size"] * 0.68,
-            lw=look.spec["line_width"] * 0.79,
+    if absolute:
+        estimand = "absolute"
+        note = f"每组生成 {m} 个样本，报告到最近原点的欧氏距离均值及 {rep} 次重复间总体标准差，不作归一化。"
+    elif real and not ref:
+        estimand = "mean_of_ratios"
+        note = (
+            f"每次从少数类无放回抽取 2n 行并等分，每组生成 n 个点。按作者代码，"
+            f"报告 {rep} 次距离比的均值及总体标准差；不是两个均值之比。"
         )
-    ax.set(xlabel="Number of initial minority samples (n)", ylabel="d(Z, X)")
-    legend(ax, loc="center right", fontsize="small")
-    return (
-        fig,
-        (
-            f"每次使用 {info['m']} 个合成点和同量独立新样本，分别计算至原样本的平均最近邻距离；"
-            f"先对 {info['repeats']} 次重复求均值，再以前者除以后者。"
-        ),
-        info,
+    else:
+        estimand = "ratios"
+        note = (
+            (
+                "每次从少数类无放回抽取 2n 行并等分，用前半集生成 n 个点，后半集作参照，"
+                if real
+                else f"每次使用 {m} 个合成点和等量独立参照点，"
+            )
+            + "计算到最近原点的平均欧氏距离；"
+            + f"先对 {rep} 次重复分别取平均，再相除。"
+        )
+        if ref == "author-bars":
+            note += "仅供核图：按作者脚本，线段是未归一化分子距离的总体标准差，与纵轴单位不同，不表示比值不确定性。"
+    info["estimand"] = estimand
+    info["whisker_measure"] = (
+        "ratio_sd"
+        if real and not ref
+        else "absolute_sd"
+        if absolute or ref == "author-bars"
+        else "none"
     )
+    labels = ("5", r"$\sqrt{n}$", *[f"{p} × n" for p in ("0.01", "0.1", "0.3", "0.8")])
+    if with_reference:
+        d["per_trial"] = d.synthetic_dist / d.fresh_dist
+    for i, rule in enumerate(RULES):
+        grouped = d[d.rule == rule].groupby("n", sort=True)
+        means = grouped.mean(numeric_only=True)
+        if with_reference:
+            info["ratios"][rule] = (means.synthetic_dist / means.fresh_dist).tolist()
+            info["mean_of_ratios"][rule] = means.per_trial.tolist()
+        info["absolute"][rule] = means.synthetic_dist.tolist()
+        bars = None
+        if info["whisker_measure"] != "none":
+            column = "per_trial" if info["whisker_measure"] == "ratio_sd" else "synthetic_dist"
+            bars = grouped[column].std(ddof=0).tolist()
+            info["whiskers"][rule] = bars
+        ax.errorbar(
+            means.index,
+            info[estimand][rule],
+            yerr=bars,
+            ecolor=look.spec["ink"] if real and i < 2 else "#C7C7C7",
+            elinewidth=0.86,
+            capsize=2.4,
+            capthick=0.7,
+            **stroke(look, i, rule, marker="o" if look.spec["palette"] != "mono" else None),
+            label=f"K = {labels[i]}",
+            ms=look.spec["marker_size"] * 0.65,
+            lw=look.spec["line_width"] * 0.77,
+        )
+    ylabel = (
+        r"$\bar{C}(Z,X)$"
+        if absolute
+        else r"$\bar{C}(Z,X)/\bar{C}(\tilde{X},X)$"
+        if real and ref
+        else r"$\overline{C(Z,X)/C(\tilde{X},X)}$"
+        if real
+        else "d(Z, X)"
+    )
+    ax.set(xlabel="Number of initial minority samples (n)", ylabel=ylabel)
+    ax.yaxis.label.set_parse_math(True)
+    legend(
+        ax,
+        loc="upper left"
+        if real
+        else "upper right"
+        if absolute
+        else "center right"
+        if d.n.max() >= 50000
+        else "best",
+        fontsize="x-small",
+    )
+    ax.get_legend().get_texts()[1].set_parse_math(True)
+    return fig, note, info
 
 
 def loss_curve(pt: np.ndarray, gamma: float) -> tuple[np.ndarray, np.ndarray]:

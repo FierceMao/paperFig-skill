@@ -11,6 +11,7 @@ import pandas as pd
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.lines import Line2D
 
+from .climb import place_labels, strata
 from .layout import log_ticks
 from .data import grid, paired_scores, require, unit, validate
 from .panels import complete, constant, legend, ordered, panels, stroke
@@ -201,13 +202,16 @@ def plot_win_matrix(frame: pd.DataFrame, kind: str, ref: str, look: Look) -> tup
 
 
 def plot_runtime(frame: pd.DataFrame, kind: str, ref: str, look: Look) -> tuple:
-    """Faceted average training cost and AUPRC by the four CLIMB IR strata."""
-    d = validate(frame, "dataset ir# method family seconds# auprc#")
+    """Pair training time with the requested score on the four CLIMB IR strata."""
+    metric, title, full_name = {
+        "climb_runtime": ("auprc", "AUPRC", "AUPRC"),
+        "climb_fone_time": ("macro_f1", "F1", "Macro-F1"),
+        "climb_bac_time": ("bac", "BAC", "Balanced Accuracy"),
+    }[kind]
+    d = validate(frame, f"dataset ir# method family seconds# {metric}#")
     complete(d, "dataset method")
-    unit(d.auprc)
-    require(
-        (d.ir > 2).all() and (d.seconds >= 0).all(), "CLIMB requires IR > 2 and nonnegative time"
-    )
+    unit(d[metric])
+    require((d.seconds >= 0).all(), "Use nonnegative training time in seconds")
     constant(d, "dataset", "ir")
     constant(d, "method", "family")
     require(ref in set(d.method), "Set --reference to the unmodified baseline")
@@ -217,31 +221,41 @@ def plot_runtime(frame: pd.DataFrame, kind: str, ref: str, look: Look) -> tuple:
         "High imbalance\n10 ≤ IR < 50",
         "Extreme imbalance\nIR ≥ 50",
     ]
-    d["stratum"] = np.searchsorted([5.0, 10.0, 50.0], d.ir.to_numpy(), side="right")
+    d["stratum"] = strata(d.ir)
     require(d.stratum.nunique() == 4, "Missing IR stratum (5, 10, 50)")
     families = ordered(d[d.method != ref], "family")
     require(1 <= len(families) <= 8, "Need 1–8 non-baseline families")
     markers = ("D", "v", "+", "s", "x", "^", "o", "P")
-    fig, axes = panels(4, 2, (4.73, 2.88), look, True)
+    require(d.method.nunique() <= 35, "Split comparisons above 35 methods")
+    size = max(1.0, look.spec["font_size"] / 9.5)
+    fig, axes = panels(4, 2, (5.48 * size, 3.24 * size), look, True)
     fig.set_layout_engine(None)
-    fig.subplots_adjust(left=0.082, bottom=0.092, top=0.90, right=0.97, hspace=0.24, wspace=0.18)
+    fig.subplots_adjust(
+        left=0.082,
+        bottom=0.092,
+        top=0.884 if len(families) > 6 else 0.92,
+        right=0.97,
+        hspace=0.24,
+        wspace=0.18,
+    )
     stats = {}
     for group, ax in enumerate(axes):
         block = d[d.stratum == group]
         means = block.groupby("method", sort=False).agg(
-            {"seconds": "mean", "auprc": "mean", "family": "first"}
+            {"seconds": "mean", metric: "mean", "family": "first"}
         )
         n = block.dataset.nunique()
         stats[str(group)] = {"datasets": n, "means": means.to_dict(orient="index")}
-        ax.axhline(means.at[ref, "auprc"], color="#767676", lw=0.9, ls="--")
+        ax.axhline(means.at[ref, metric], color="#767676", lw=0.9, ls="--")
         ax.axvline(means.at[ref, "seconds"], color="#767676", lw=0.8, ls="--")
         ax.margins(x=0.13, y=0.15)
         for name, row in means.iterrows():
             base = name == ref
             index = 0 if base else families.index(row.family)
             color = look.spec["muted"] if base else look.color(index)
-            ax.plot(row.seconds, row.auprc, marker="o" if base else markers[index], color=color)
-        ax.set_ylabel("Avg. AUPRC")
+            ax.plot(row.seconds, row[metric], marker="o" if base else markers[index], color=color)
+        if group % 2 == 0:
+            ax.set_ylabel(f"Avg. {title}")
         if group >= 2:
             ax.set_xlabel("Avg. Training Time (s)")
         ax.text(
@@ -255,43 +269,12 @@ def plot_runtime(frame: pd.DataFrame, kind: str, ref: str, look: Look) -> tuple:
             fontsize="small",
         )
     fig.canvas.draw()
-    # Use measured label boxes so close baselines remain distinguishable.
-    renderer = fig.canvas.get_renderer()
     for group, ax in enumerate(axes):
-        occupied = [ax.texts[0].get_window_extent(renderer)]
+        points = []
         for name, row in stats[str(group)]["means"].items():
             color = look.spec["muted"] if name == ref else look.color(families.index(row["family"]))
-            ann = ax.annotate(
-                name,
-                (row["seconds"], row["auprc"]),
-                xytext=(3, 3),
-                textcoords="offset points",
-                color=color,
-                fontsize="small",
-                weight="bold",
-                va="center",
-            )
-            for dx, dy in [
-                (4, 4),
-                (4, -6),
-                (-4, 5),
-                (-4, -6),
-                (4, 13),
-                (-4, -14),
-                (4, -16),
-                (-4, 16),
-                (5, 21),
-            ]:
-                ann.set_ha("left" if dx > 0 else "right")
-                ann.set_position((dx, dy))
-                box = ann.get_window_extent(renderer).expanded(1.04, 1.07)
-                if (
-                    ax.bbox.contains(*box.min)
-                    and ax.bbox.contains(*box.max)
-                    and not any(box.overlaps(b) for b in occupied)
-                ):
-                    break
-            occupied.append(box)
+            points.append((name, (row["seconds"], row[metric]), color))
+        place_labels(ax, points, look)
     handles = [
         Line2D([], [], ls="", marker=markers[i], color=look.color(i), label=label)
         for i, label in enumerate(families)
@@ -308,8 +291,8 @@ def plot_runtime(frame: pd.DataFrame, kind: str, ref: str, look: Look) -> tuple:
     return (
         fig,
         (
-            f"按原始不平衡率划分数据集，各点表示组内等权平均训练时间和 AUPRC。"
-            f"水平与竖直虚线分别标记 {ref} 的组内平均 AUPRC 与耗时；各面板坐标范围不同。"
+            f"按原始不平衡率划分数据集，各点表示组内等权平均训练时间和 {full_name}。"
+            f"水平与竖直虚线分别标记 {ref} 的组内平均 {full_name} 与耗时；各面板坐标范围不同。"
         ),
         stats,
     )

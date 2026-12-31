@@ -14,6 +14,7 @@ description: "为不平衡学习、PBLO、过采样、代价敏感与集成、�
 - **做图册**。用 scripts/gallery.py 生成离线目录，打开 index.html。用 --only 选择图型，--domain 指定方向，--mode source 排除研讨会、本地稿和改编。只收录模拟样例。正文和补充材料要区分，来源链接需要联网。不要把用户的稿件数值、路径或论文截图放进公共图册。生成中断时，先核对原指令、清单和目标目录，使用原参数加 --resume 续画；校验失败换新目录，不自动覆盖成品。
 - **画正式图**。查 [字段与统计口径](references/guide.md)，检查原始表头、数据单位、划分及主张。保留原表，另存规范化 CSV 并记录转换。用 scripts/figures.py 绘制。没有所需数据时列出缺项和最小字段示例，不能造点、补齐基线或倒推每折结果。确实只需示意时开启 --demo。
 - **重绘作者结果**。仅在有相应版本的数据时使用专用转换器。RBU 见[可执行核验示例](references/guide.md#近邻采样与训练预算)，可用 scripts/prepare_rbu.py 从作者 CSV 准备图 4、5，另有原论文 PDF 时才生成图 6 和系数对照。不要把整份数据的事后描述送回建模。
+- **表格不平衡**。按[输入与证据等级](references/tabular.md)选择 CLIMB、RB-CCR、Simplicial SMOTE、SMOTE 距离实验或 MC-CCR。分开处理原始折记录、印刷值、读图坐标和模拟。复刻原图横线不能替代对自有数据重做检验；先确认硬预测 AUC、比值平均次序和训练标签噪声的分母。
 - **检测与分割**。先查[实例、正图与像素统计](references/guide.md#检测与分割)。仅当文件版本匹配时，用 scripts/prepare_lvis.py 和 scripts/prepare_acsl.py 从发布标注整理训练与验证表。scripts/simulate_lvis_ap.py 只做高斯分数模拟，不能当成检测模型的观测结果。
 - **时序异常**。按[点、事件与序列](references/guide.md#时序异常检测)选择单位。用 scripts/prepare_tsb.py 核对评估名单、序列分数和配对排名，或用 scripts/prepare_events.py 整理作者标签与预测。按时间划分，验证段固定阈值，点调整仅用于事后评价。不能把 VUS-PR 汇总分倒推成逐点异常分数。
 - **只有 PDF 时**。见[原表转换](references/guide.md#没有训练记录时)。核实版本后用 scripts/prepare_tables.py 从 treeprior、fedlc、subpop、rigor 生成可核对的绘图输入。分清逐数据集和已发表组均值、训练零频和测试缺测、方法误差和差值区间。没有逐箱、逐批或配对观测时不能恢复它们。

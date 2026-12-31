@@ -26,7 +26,7 @@
 
 [Examples](#examples) · [More previews](#more-previews) · [Quick start](#quick-start) · [Your data](#your-data) · [Styling](#styling) · [Source checks](#source-checks) · [Development](#development)
 
-[**Browse all 169 previews**](examples/previews/README.md) · [Find a paper or a question](skills/paperfig-skill/references/catalogue.md)
+[**Browse all 192 previews**](examples/previews/README.md) · [Find a paper or a question](skills/paperfig-skill/references/catalogue.md)
 
 </div>
 
@@ -69,9 +69,81 @@ The top compares all pairs; the bottom uses one fixed control.
 
 ## More previews
 
-**169 recipes, 27 overlapping topics, 90 public papers.** There are 147 journal or conference recipes, one workshop recipe, four local manuscript layouts and 17 adaptations. The sources include statistical methodology. Each source-specific entry records the figure, measurement and layout, separating implementation choices from reported details.
+**192 recipes, 27 overlapping topics, 92 public papers.** There are 170 journal or conference recipes, one workshop recipe, four local manuscript layouts and 17 adaptations. The sources include statistical methodology. Each source-specific entry records the figure, measurement and layout, separating implementation choices from reported details.
 
-Expand a question to see the other 28 examples. Click an image for full size or follow its source. **All previews use synthetic data, not published results.**
+Expand a question to see the other 36 examples. Click an image for full size or follow its source. **All previews use synthetic data, not published results.**
+
+<details>
+<summary><strong>Oversampling: which points move and which must stay fixed?</strong></summary>
+
+<table width="100%">
+<tr>
+<td width="50%" align="center" valign="top">
+<strong>Where do points land when the region changes?</strong><br>
+<a href="examples/previews/rb_regions.png"><img src="examples/previews/rb_regions.png" alt="Where do points land when the region changes?" width="100%"></a><br>
+<code>rb_regions</code> · <sub><a href="https://arxiv.org/pdf/2105.04009#page=8">Koziarski et al. · Fig. 5</a></sub><br>
+Keep the training set and radii fixed; compare low, equal and high potential.
+</td>
+<td width="50%" align="center" valign="top">
+<strong>What did cleaning and generation each change?</strong><br>
+<a href="examples/previews/mc_binary.png"><img src="examples/previews/mc_binary.png" alt="What did cleaning and generation each change?" width="100%"></a><br>
+<code>mc_binary</code> · <sub><a href="https://arxiv.org/pdf/2004.03406#page=7">Koziarski et al. · Fig. 2</a></sub><br>
+Sum shifts at the initial positions, then overlay generated points with their own IDs.
+</td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top">
+<strong>How is a multiclass sample split and restored?</strong><br>
+<a href="examples/previews/mc_decomposition.png"><img src="examples/previews/mc_decomposition.png" alt="How is a multiclass sample split and restored?" width="100%"></a><br>
+<code>mc_decomposition</code> · <sub><a href="https://arxiv.org/pdf/2004.03406#page=7">Koziarski et al. · Fig. 3</a></sub><br>
+Follow one target class. Only selected members of larger classes may move.
+</td>
+<td width="50%" align="center" valign="top">
+<strong>How far are new points from the training set?</strong><br>
+<a href="examples/previews/phoneme_diversity.png"><img src="examples/previews/phoneme_diversity.png" alt="How far are new points from the training set?" width="100%"></a><br>
+<code>phoneme_diversity</code> · <sub><a href="https://raw.githubusercontent.com/mlresearch/v300/main/assets/sakho26a/sakho26a.pdf#page=17">Sakho et al. · Fig. 2</a></sub><br>
+Compare with a disjoint reference sample and average the per-trial ratios.
+</td>
+</tr>
+</table>
+
+</details>
+
+<details>
+<summary><strong>Comparing runtime, parameters, noise and ranks</strong></summary>
+
+<table width="100%">
+<tr>
+<td width="50%" align="center" valign="top">
+<strong>What does better balanced accuracy cost?</strong><br>
+<a href="examples/previews/climb_bac_time.png"><img src="examples/previews/climb_bac_time.png" alt="What does better balanced accuracy cost?" width="100%"></a><br>
+<code>climb_bac_time</code> · <sub><a href="https://proceedings.neurips.cc/paper_files/paper/2025/file/45ee52e746c65e5e60205bedf2d18386-Paper-Datasets_and_Benchmarks_Track.pdf#page=21">Liu et al. · Fig. 7</a></sub><br>
+Compare training seconds across four imbalance levels. Dashed lines mark the baseline.
+</td>
+<td width="50%" align="center" valign="top">
+<strong>Which settings were actually tested?</strong><br>
+<a href="examples/previews/simple_sweep.png"><img src="examples/previews/simple_sweep.png" alt="Which settings were actually tested?" width="100%"></a><br>
+<code>simple_sweep</code> · <sub><a href="https://arxiv.org/pdf/2503.03418#page=10">Kachan et al. · Figs. 6–7</a></sub><br>
+Plot feasible clique sizes only. Each dashed line is SMOTE at the same neighbor count.
+</td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top">
+<strong>What if label noise affects more classes?</strong><br>
+<a href="examples/previews/mc_affected.png"><img src="examples/previews/mc_affected.png" alt="What if label noise affects more classes?" width="100%"></a><br>
+<code>mc_affected</code> · <sub><a href="https://arxiv.org/pdf/2004.03406#page=15">Koziarski et al. · Fig. 8</a></sub><br>
+Average five nonzero noise rates for each metric. Lower confusion entropy is better.
+</td>
+<td width="50%" align="center" valign="top">
+<strong>Which differences were not detected?</strong><br>
+<a href="examples/previews/simple_fone.png"><img src="examples/previews/simple_fone.png" alt="Which differences were not detected?" width="100%"></a><br>
+<code>simple_fone</code> · <sub><a href="https://arxiv.org/pdf/2503.03418#page=7">Kachan et al. · Figs. 4–5</a></sub><br>
+Recompute ranks and tests on simulated F1. A bar means no pair passed the adjusted threshold, not equivalence.
+</td>
+</tr>
+</table>
+
+</details>
 
 <details>
 <summary><strong>Difficult minority examples, low coverage and noise</strong></summary>
@@ -440,6 +512,11 @@ Share a [project style](skills/paperfig-skill/references/project-style.json) or 
 
 | Source | What can be checked | What is unavailable |
 |---|---|---|
+| [CLIMB](https://proceedings.neurips.cc/paper_files/paper/2025/file/45ee52e746c65e5e60205bedf2d18386-Paper-Datasets_and_Benchmarks_Track.pdf#page=6) | All 360 means agree within 0.1 percentage points using the Table 2 bin edges | Rounding alone does not explain 304 directed comparisons in Figure 5 |
+| [RB-CCR](https://arxiv.org/pdf/2105.04009#page=15) | All 378 mean ranks in Table 5 agree across 57 tasks and nine classifiers | Four specificity ranks in Figure 8 differ slightly from the table. No retraining |
+| [Simplicial SMOTE](https://arxiv.org/pdf/2503.03418#page=7) | Separate printed ranks from recomputed comparisons on 21 tasks and 14 methods | Rounded scores introduce ties. Published bars do not transfer to new results |
+| [SMOTE distances](https://proceedings.mlr.press/v300/sakho26a.html) | Independently run uniform and Phoneme experiments and compare 216 plotted values | No original random state. Distance ratios do not measure classification performance |
+| [MC-CCR](https://arxiv.org/pdf/2004.03406#page=14) | Inspect 720 curve markers, including 120 zero-noise values checked against Table 5 | Five runs of two-fold CV are not the paper’s ten runs of ten-fold CV |
 | [RBU](https://arxiv.org/pdf/1906.00452#page=12) | Prepare Figures 4–6 from 31,200 published records; check the 48 Table 3 coefficients used for Figure 6 | The rest of the table and independent retraining |
 | [LVIS v0.5](https://arxiv.org/pdf/1908.03195#page=9) | Of 830 classes in the released validation split, 125 (15.1%) are rare in training | All 977 pre-pruning classes and the original two annotation passes |
 | [ACSL](https://arxiv.org/pdf/2104.00885#page=4) | Compare training vocabularies, counting boxes separately from images | Class AP from counts alone |
@@ -459,7 +536,7 @@ python skills/paperfig-skill/scripts/figures.py nb_outcomes out/rbu-input/nb_out
 
 </details>
 
-[LVIS and Open Images inputs](skills/paperfig-skill/references/guide.md#检测与分割) · [Four supported PDFs](skills/paperfig-skill/references/guide.md#没有训练记录时) · [RBU checks](skills/paperfig-skill/references/guide.md#近邻采样与训练预算) · [Event and benchmark data](skills/paperfig-skill/references/guide.md#时序异常检测)
+[Five tabular studies: inputs, commands and discrepancies](skills/paperfig-skill/references/tabular.md) · [LVIS and Open Images inputs](skills/paperfig-skill/references/guide.md#检测与分割) · [Four supported PDFs](skills/paperfig-skill/references/guide.md#没有训练记录时) · [RBU checks](skills/paperfig-skill/references/guide.md#近邻采样与训练预算) · [Event and benchmark data](skills/paperfig-skill/references/guide.md#时序异常检测)
 
 ## Outputs
 

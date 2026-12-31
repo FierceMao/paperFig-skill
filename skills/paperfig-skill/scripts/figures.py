@@ -61,6 +61,10 @@ def render(
         "pblo_significance",
         "pairwise",
         "climb_runtime",
+        "diversity",
+        "phoneme_diversity",
+        "climb_fone_time",
+        "climb_bac_time",
         "sensitivity",
         "holm",
         "ablation",
@@ -158,7 +162,7 @@ def main() -> None:
         "--context", required=True, help="Data source, evaluation split, metric and unit"
     )
     parser.add_argument(
-        "--reference", default="", help="Control method, full variant or baseline x"
+        "--reference", default="", help="Control method, full variant, baseline x, or a documented distance convention"
     )
     parser.add_argument("--demo", action="store_true")
     parser.add_argument(

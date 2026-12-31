@@ -13,9 +13,11 @@ import pandas as pd
 from paperfig.data import require
 
 
-def verified_bytes(source: Path, expected: str, *, csv: bool = False) -> bytes:
+def verified_bytes(
+    source: Path, expected: str, *, csv: bool = False, max_bytes: int = 16_000_000
+) -> bytes:
     """Verify the exact public artifact before parsing; permit Windows CSV newlines."""
-    require(source.is_file() and source.stat().st_size <= 16_000_000, "Missing or oversized source")
+    require(source.is_file() and source.stat().st_size <= max_bytes, "Missing or oversized source")
     payload = source.read_bytes()
     if csv:
         payload = payload.replace(b"\r\n", b"\n")

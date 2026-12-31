@@ -2,7 +2,7 @@
 
 [English](../../README.md) · [简体中文](../../README.zh-CN.md)
 
-**169 DEMOs.** All values are synthetic. Choose a question, open the preview at full size, then use its ID to generate a local CSV, caption and editable figure.
+**192 DEMOs.** All values are synthetic. Choose a question, open the preview at full size, then use its ID to generate a local CSV, caption and editable figure.
 
 所有预览使用模拟数据，不能当作论文结果。点击图片放大，点击出处核对原文。将命令中的图型编号换成任一缩略图下的编号。在仓库根目录运行：
 
@@ -14,9 +14,29 @@ python skills/paperfig-skill/scripts/gallery.py out/demo --only minority_types
 [Catalogue / 图号与字段](../../skills/paperfig-skill/references/catalogue.md) · [Input guide / 数据口径](../../skills/paperfig-skill/references/guide.md)
 
 <details open>
-<summary><strong>Sampling and overlap / 采样与重叠 (19)</strong></summary>
+<summary><strong>Sampling and overlap / 采样与重叠 (29)</strong></summary>
 
 <table width="100%">
+<tr>
+<td width="50%" align="center" valign="top"><a href="mc_orbits.png"><img src="mc_orbits.png" alt="单中心清洗球的扩展与径向平移" width="100%"></a><br><strong>单中心清洗球的扩展与径向平移</strong><br><code>mc_orbits</code><br><sub><a href="https://arxiv.org/pdf/2004.03406#page=5">mcccr · Fig. 1</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="mc_binary.png"><img src="mc_binary.png" alt="二分类清洗和合成的四阶段轨迹" width="100%"></a><br><strong>二分类清洗和合成的四阶段轨迹</strong><br><code>mc_binary</code><br><sub><a href="https://arxiv.org/pdf/2004.03406#page=7">mcccr · Fig. 2</a></sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="mc_decomposition.png"><img src="mc_decomposition.png" alt="逐目标类的六阶段分解与恢复" width="100%"></a><br><strong>逐目标类的六阶段分解与恢复</strong><br><code>mc_decomposition</code><br><sub><a href="https://arxiv.org/pdf/2004.03406#page=7">mcccr · Fig. 3</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="mc_comparison.png"><img src="mc_comparison.png" alt="误标与断裂分布下的五幅过采样对照" width="100%"></a><br><strong>误标与断裂分布下的五幅过采样对照</strong><br><code>mc_comparison</code><br><sub><a href="https://arxiv.org/pdf/2004.03406#page=8">mcccr · Fig. 4</a></sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="simple_shapes.png"><img src="simple_shapes.png" alt="四种少数类几何结构" width="100%"></a><br><strong>四种少数类几何结构</strong><br><code>simple_shapes</code><br><sub><a href="https://arxiv.org/pdf/2503.03418#page=5">simplesmote · Fig. 3</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="phoneme_diversity.png"><img src="phoneme_diversity.png" alt="真实少数类的等分距离比" width="100%"></a><br><strong>真实少数类的等分距离比</strong><br><code>phoneme_diversity</code><br><sub><a href="https://raw.githubusercontent.com/mlresearch/v300/main/assets/sakho26a/sakho26a.pdf#page=17">sakho · Fig. 2</a></sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="absolute_distance.png"><img src="absolute_distance.png" alt="SMOTE 到最近原点的绝对距离" width="100%"></a><br><strong>SMOTE 到最近原点的绝对距离</strong><br><code>absolute_distance</code><br><sub><a href="https://raw.githubusercontent.com/mlresearch/v300/main/assets/sakho26a/sakho26a.pdf#page=17">sakho · Fig. 3</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="rb_spheres.png"><img src="rb_spheres.png" alt="能量控制下的清洗球与合成点" width="100%"></a><br><strong>能量控制下的清洗球与合成点</strong><br><code>rb_spheres</code><br><sub><a href="https://arxiv.org/pdf/2105.04009#page=8">rbccr · Fig. 4</a></sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="rb_regions.png"><img src="rb_regions.png" alt="低、等、高势区域采样" width="100%"></a><br><strong>低、等、高势区域采样</strong><br><code>rb_regions</code><br><sub><a href="https://arxiv.org/pdf/2105.04009#page=8">rbccr · Fig. 5</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="rb_methods.png"><img src="rb_methods.png" alt="分离少数簇上的六种采样点云" width="100%"></a><br><strong>分离少数簇上的六种采样点云</strong><br><code>rb_methods</code><br><sub><a href="https://arxiv.org/pdf/2105.04009#page=9">rbccr · Fig. 7</a></sub></td>
+</tr>
 <tr>
 <td width="50%" align="center" valign="top"><a href="pblo_density.png"><img src="pblo_density.png" alt="PBLO 采样与局部密度" width="100%"></a><br><strong>PBLO 采样与局部密度</strong><br><code>pblo_density</code><br><sub>Local layout / 本地模板</sub></td>
 <td width="50%" align="center" valign="top"><a href="pblo_marginal.png"><img src="pblo_marginal.png" alt="PBLO 二维密度与边缘分布" width="100%"></a><br><strong>PBLO 二维密度与边缘分布</strong><br><code>pblo_marginal</code><br><sub>Local layout / 本地模板</sub></td>
@@ -62,9 +82,21 @@ python skills/paperfig-skill/scripts/gallery.py out/demo --only minority_types
 </details>
 
 <details>
-<summary><strong>Across datasets / 跨数据集比较 (10)</strong></summary>
+<summary><strong>Across datasets / 跨数据集比较 (16)</strong></summary>
 
 <table width="100%">
+<tr>
+<td width="50%" align="center" valign="top"><a href="mc_clean_counts.png"><img src="mc_clean_counts.png" alt="原始数据的多分类器检验计数" width="100%"></a><br><strong>原始数据的多分类器检验计数</strong><br><code>mc_clean_counts</code><br><sub><a href="https://arxiv.org/pdf/2004.03406#page=11">mcccr · Fig. 5</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="mc_noisy_counts.png"><img src="mc_noisy_counts.png" alt="加噪条件下的多分类器检验计数" width="100%"></a><br><strong>加噪条件下的多分类器检验计数</strong><br><code>mc_noisy_counts</code><br><sub><a href="https://arxiv.org/pdf/2004.03406#page=15">mcccr · Fig. 7</a></sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="simple_fone.png"><img src="simple_fone.png" alt="Simplicial SMOTE 的 F1 平均秩与组间连线" width="100%"></a><br><strong>Simplicial SMOTE 的 F1 平均秩与组间连线</strong><br><code>simple_fone</code><br><sub><a href="https://arxiv.org/pdf/2503.03418#page=7">simplesmote · Fig. 4</a> · <a href="https://arxiv.org/pdf/2503.03418#page=8">simplesmote · Fig. 5</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="simple_mcc.png"><img src="simple_mcc.png" alt="Simplicial SMOTE 的 MCC 平均秩与组间连线" width="100%"></a><br><strong>Simplicial SMOTE 的 MCC 平均秩与组间连线</strong><br><code>simple_mcc</code><br><sub><a href="https://arxiv.org/pdf/2503.03418#page=14">simplesmote · Figs. 9–10</a></sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="climb_inventory.png"><img src="climb_inventory.png" alt="基准数据集构成与不平衡率" width="100%"></a><br><strong>基准数据集构成与不平衡率</strong><br><code>climb_inventory</code><br><sub><a href="https://proceedings.neurips.cc/paper_files/paper/2025/file/45ee52e746c65e5e60205bedf2d18386-Paper-Datasets_and_Benchmarks_Track.pdf#page=4">climb · Fig. 2</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="rb_radar.png"><img src="rb_radar.png" alt="按分类器分面的六指标平均秩" width="100%"></a><br><strong>按分类器分面的六指标平均秩</strong><br><code>rb_radar</code><br><sub><a href="https://arxiv.org/pdf/2105.04009#page=17">rbccr · Fig. 8</a></sub></td>
+</tr>
 <tr>
 <td width="50%" align="center" valign="top"><a href="pblo_significance.png"><img src="pblo_significance.png" alt="PBLO 平均秩与 Holm 联图" width="100%"></a><br><strong>PBLO 平均秩与 Holm 联图</strong><br><code>pblo_significance</code><br><sub>Local layout / 本地模板</sub></td>
 <td width="50%" align="center" valign="top"><a href="chre_box.png"><img src="chre_box.png" alt="多分类器跨数据集箱线图" width="100%"></a><br><strong>多分类器跨数据集箱线图</strong><br><code>chre_box</code><br><sub><a href="https://doi.org/10.1016/j.patcog.2025.111553">chre · Fig. 5</a></sub></td>
@@ -90,9 +122,13 @@ python skills/paperfig-skill/scripts/gallery.py out/demo --only minority_types
 </details>
 
 <details>
-<summary><strong>Ablations / 消融与参数 (3)</strong></summary>
+<summary><strong>Ablations / 消融与参数 (5)</strong></summary>
 
 <table width="100%">
+<tr>
+<td width="50%" align="center" valign="top"><a href="simple_sweep.png"><img src="simple_sweep.png" alt="邻居数与团大小的逐任务敏感性" width="100%"></a><br><strong>邻居数与团大小的逐任务敏感性</strong><br><code>simple_sweep</code><br><sub><a href="https://arxiv.org/pdf/2503.03418#page=10">simplesmote · Fig. 6</a> · <a href="https://arxiv.org/pdf/2503.03418#page=11">simplesmote · Fig. 7</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="rb_energy.png"><img src="rb_energy.png" alt="能量扫描的分类器与指标矩阵" width="100%"></a><br><strong>能量扫描的分类器与指标矩阵</strong><br><code>rb_energy</code><br><sub><a href="https://arxiv.org/pdf/2105.04009#page=25">rbccr · Fig. 9</a></sub></td>
+</tr>
 <tr>
 <td width="50%" align="center" valign="top"><a href="pblo_sensitivity.png"><img src="pblo_sensitivity.png" alt="PBLO 目标比例与百分点变化" width="100%"></a><br><strong>PBLO 目标比例与百分点变化</strong><br><code>pblo_sensitivity</code><br><sub>Local layout / 本地模板</sub></td>
 <td width="50%" align="center" valign="top"><a href="ablation.png"><img src="ablation.png" alt="完整方法与消融版本的逐数据集差值" width="100%"></a><br><strong>完整方法与消融版本的逐数据集差值</strong><br><code>ablation</code><br><sub><a href="https://proceedings.neurips.cc/paper_files/paper/2025/file/e715ad3d527e246af3ab286c3f3d367c-Paper-Conference.pdf">syn · Fig. 4</a></sub></td>
@@ -106,25 +142,33 @@ python skills/paperfig-skill/scripts/gallery.py out/demo --only minority_types
 </details>
 
 <details>
-<summary><strong>Robustness / 噪声与稳健性 (3)</strong></summary>
+<summary><strong>Robustness / 噪声与稳健性 (6)</strong></summary>
 
 <table width="100%">
 <tr>
-<td width="50%" align="center" valign="top"><a href="noise_auc.png"><img src="noise_auc.png" alt="标签翻转强度与 AUC" width="100%"></a><br><strong>标签翻转强度与 AUC</strong><br><code>noise_auc</code><br><sub><a href="https://doi.org/10.1016/j.patcog.2025.111553">chre · Fig. 6</a></sub></td>
-<td width="50%" align="center" valign="top"><a href="noise_kde.png"><img src="noise_kde.png" alt="原少数类与噪声样本贡献分布" width="100%"></a><br><strong>原少数类与噪声样本贡献分布</strong><br><code>noise_kde</code><br><sub><a href="https://doi.org/10.1016/j.patcog.2025.111553">chre · Fig. 7</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="mc_noise.png"><img src="mc_noise.png" alt="多类标签噪声的逐数据集退化曲线" width="100%"></a><br><strong>多类标签噪声的逐数据集退化曲线</strong><br><code>mc_noise</code><br><sub><a href="https://arxiv.org/pdf/2004.03406#page=14">mcccr · Fig. 6</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="mc_affected.png"><img src="mc_affected.png" alt="受噪类别数与四指标平均退化" width="100%"></a><br><strong>受噪类别数与四指标平均退化</strong><br><code>mc_affected</code><br><sub><a href="https://arxiv.org/pdf/2004.03406#page=15">mcccr · Fig. 8</a></sub></td>
 </tr>
 <tr>
+<td width="50%" align="center" valign="top"><a href="climb_robust.png"><img src="climb_robust.png" alt="标签噪声、缺失率与额外失衡" width="100%"></a><br><strong>标签噪声、缺失率与额外失衡</strong><br><code>climb_robust</code><br><sub><a href="https://proceedings.neurips.cc/paper_files/paper/2025/file/45ee52e746c65e5e60205bedf2d18386-Paper-Datasets_and_Benchmarks_Track.pdf#page=8">climb · Fig. 4</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="noise_auc.png"><img src="noise_auc.png" alt="标签翻转强度与 AUC" width="100%"></a><br><strong>标签翻转强度与 AUC</strong><br><code>noise_auc</code><br><sub><a href="https://doi.org/10.1016/j.patcog.2025.111553">chre · Fig. 6</a></sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="noise_kde.png"><img src="noise_kde.png" alt="原少数类与噪声样本贡献分布" width="100%"></a><br><strong>原少数类与噪声样本贡献分布</strong><br><code>noise_kde</code><br><sub><a href="https://doi.org/10.1016/j.patcog.2025.111553">chre · Fig. 7</a></sub></td>
 <td width="50%" align="center" valign="top"><a href="majority_error.png"><img src="majority_error.png" alt="多数类比例与测试错误" width="100%"></a><br><strong>多数类比例与测试错误</strong><br><code>majority_error</code><br><sub><a href="https://proceedings.mlr.press/v80/ren18a/ren18a.pdf#page=6">ren · Fig. 2</a></sub></td>
-<td width="50%"></td>
 </tr>
 </table>
 
 </details>
 
 <details>
-<summary><strong>Training cost / 训练与成本 (11)</strong></summary>
+<summary><strong>Training cost / 训练与成本 (13)</strong></summary>
 
 <table width="100%">
+<tr>
+<td width="50%" align="center" valign="top"><a href="climb_fone_time.png"><img src="climb_fone_time.png" alt="Macro-F1 与训练耗时的四档比较" width="100%"></a><br><strong>Macro-F1 与训练耗时的四档比较</strong><br><code>climb_fone_time</code><br><sub><a href="https://proceedings.neurips.cc/paper_files/paper/2025/file/45ee52e746c65e5e60205bedf2d18386-Paper-Datasets_and_Benchmarks_Track.pdf#page=21">climb · Fig. 6</a></sub></td>
+<td width="50%" align="center" valign="top"><a href="climb_bac_time.png"><img src="climb_bac_time.png" alt="Balanced Accuracy 与训练耗时的四档比较" width="100%"></a><br><strong>Balanced Accuracy 与训练耗时的四档比较</strong><br><code>climb_bac_time</code><br><sub><a href="https://proceedings.neurips.cc/paper_files/paper/2025/file/45ee52e746c65e5e60205bedf2d18386-Paper-Datasets_and_Benchmarks_Track.pdf#page=21">climb · Fig. 7</a></sub></td>
+</tr>
 <tr>
 <td width="50%" align="center" valign="top"><a href="cost_tradeoff.png"><img src="cost_tradeoff.png" alt="性能与时间或内存的权衡" width="100%"></a><br><strong>性能与时间或内存的权衡</strong><br><code>cost_tradeoff</code><br><sub><a href="https://doi.org/10.1016/j.patcog.2026.115232">kcue · Figs. 8–9</a></sub></td>
 <td width="50%" align="center" valign="top"><a href="climb_runtime.png"><img src="climb_runtime.png" alt="四档不平衡率的性能与耗时" width="100%"></a><br><strong>四档不平衡率的性能与耗时</strong><br><code>climb_runtime</code><br><sub><a href="https://proceedings.neurips.cc/paper_files/paper/2025/file/45ee52e746c65e5e60205bedf2d18386-Paper-Datasets_and_Benchmarks_Track.pdf#page=7">climb · Fig. 3</a></sub></td>

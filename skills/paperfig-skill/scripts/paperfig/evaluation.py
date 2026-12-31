@@ -1,17 +1,15 @@
-"""Cost curves, PR gain, skew stress tests and minority-only potential."""
+"""Cost curves, PR gain, and skew stress tests."""
 
 from __future__ import annotations
 
 import numpy as np
 import pandas as pd
-from matplotlib import pyplot as plt
 from matplotlib.collections import LineCollection
 from sklearn.metrics import roc_curve
 
 from .data import require, unit, validate
 from .diagnostics import count_curve
-from .panels import complete, constant, legend, limits, ordered, panels, stroke
-from .resampling import potential
+from .panels import complete, constant, legend, ordered, panels, stroke
 from .style import Look
 
 
@@ -222,41 +220,5 @@ def plot_skew(frame: pd.DataFrame, kind: str, ref: str, look: Look) -> tuple:
     return (
         fig,
         "按多数类比例分组，各点为十次随机划分的平均测试错误百分比。原图未给误差棒定义，此处明确采用一次样本标准差。",
-        info,
-    )
-
-
-def plot_potential(frame: pd.DataFrame, kind: str, ref: str, look: Look) -> tuple:
-    """Use only minority kernels, not the signed mutual-class potential in RBU."""
-    d = validate(frame, "id role x# y#", "id")
-    require(set(d.role) == {"majority", "minority"}, "Need original points of both classes")
-    minor = d.loc[d.role == "minority", ["x", "y"]].to_numpy(float)
-    fig, axes = panels(4, 4, (2.37, 2.63), look)
-    x, y = [np.linspace(*limits(d[col]), 145) for col in ["x", "y"]]
-    grid = np.stack(np.meshgrid(x, y), axis=-1).reshape(-1, 2)
-    info = {}
-    for i, (ax, gamma) in enumerate(zip(axes, [0.1, 0.25, 0.5, 1.0])):
-        phi = potential(grid, minor, np.ones(len(minor), bool), gamma).reshape(len(y), len(x))
-        require(phi.max() > phi.min(), "Constant potential; check coordinate scale")
-        levels = np.linspace(phi.min(), phi.max(), 9)[1:-1]
-        cmap = plt.get_cmap("viridis") if look.source_colors(kind) else look.heatmap()
-        ax.contour(x, y, phi, levels=levels, cmap=cmap, linewidths=0.85)
-        for j, role in enumerate(("majority", "minority")):
-            points = d[d.role == role]
-            spec = look.spec["roles"].get(role, {})
-            ax.scatter(
-                points.x,
-                points.y,
-                marker=spec.get("marker", "o"),
-                s=look.spec["marker_size"] ** 2 * 0.49,
-                color=spec.get("color", look.color(j)),
-                edgecolors="white",
-                lw=0.18,
-            )
-        ax.set(xticks=[], yticks=[], facecolor="#eeeeee", xlabel=f"({chr(97 + i)})  γ = {gamma}")
-        info[str(gamma)] = {"levels": levels.tolist(), "maximum": float(phi.max())}
-    return (
-        fig,
-        "固定原始训练点；等高线只对少数类径向核贡献求和。各面板 γ 依次为 0.1、0.25、0.5 和 1.0，等值级按本面板范围设置。",
         info,
     )

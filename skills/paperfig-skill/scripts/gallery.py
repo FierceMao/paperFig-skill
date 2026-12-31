@@ -39,6 +39,9 @@ from paperfig.cost_examples import cost_examples
 from paperfig.diagnostic_examples import diagnostic_examples
 from paperfig.vision_examples import vision_specific_examples
 from paperfig.series_examples import time_series_examples
+from paperfig.tabular_examples import tabular_examples
+from paperfig.simplicial_examples import simplicial_examples
+from paperfig.mc_examples import mc_examples
 from paperfig.style import add_style_args, download_href, read_style, resolve
 
 SEED = 173
@@ -49,6 +52,8 @@ REFERENCES = {
     "pblo_significance": "Full",
     "pairwise": "Full",
     "climb_runtime": "Base",
+    "climb_fone_time": "Base",
+    "climb_bac_time": "Base",
     "posthoc_pair": "Control",
     "type_ranks": "RBU",
     "nb_outcomes": "RBU",
@@ -181,6 +186,9 @@ def examples(selected: set[str] | None = None) -> dict:
     # Match renderer modules, not atlas positions or display names. The streams
     # module has both the original online examples and the later fading protocol.
     groups = {
+        tabular_examples: "rb_scores rb_space climb",
+        simplicial_examples: "simplicial",
+        mc_examples: "mc_geometry mc_noise",
         general_examples: "spatial comparison trends predictions tail",
         paper_examples: "pblo_density pblo_stats resampling benchmark robustness diagnostics recognition factorial",
         domain_examples: "multilabel evaluation vision shift regression streams",
@@ -197,13 +205,20 @@ def examples(selected: set[str] | None = None) -> dict:
         time_series_examples: (
             "event_ranges point_adjustment event_affiliation series_benchmark series_ranks rank_entropy"
         ),
-        vision_specific_examples: ("lvis_inventory lvis_growth lvis_eval object_centers "
-                                   "lvis_simulation acsl detector_profiles segmentation_profiles"),
+        vision_specific_examples: (
+            "lvis_inventory lvis_growth lvis_eval object_centers "
+            "lvis_simulation acsl detector_profiles segmentation_profiles"
+        ),
     }
     needed = set(PLOTS) if selected is None else selected
     require(needed <= PLOTS.keys(), "Unknown example ID")
     modules = {
-        k: "fading" if k == "decayed_gmean" else fn.__module__.rsplit(".", 1)[-1]
+        k: {
+            "decayed_gmean": "fading",
+            "minority_field": "evaluation",
+            "climb_fone_time": "climb",
+            "climb_bac_time": "climb",
+        }.get(k, fn.__module__.rsplit(".", 1)[-1])
         for k, fn in PLOTS.items()
     }
     result = {}

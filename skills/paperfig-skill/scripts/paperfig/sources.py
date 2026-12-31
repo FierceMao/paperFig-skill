@@ -14,7 +14,18 @@ from .benchmark import plot_pairwise, plot_cost, plot_win_matrix, plot_runtime
 from .diagnostics import plot_diversity, plot_loss, plot_reliability, plot_paired_curves
 from .recognition import plot_effective, plot_norm, plot_class_confusion, plot_phase, plot_experts
 from .factorial import plot_long_tail, plot_node_counts, plot_scale, plot_emco
-from .evaluation import plot_potential, plot_skew, plot_cost_curves, plot_pr_gain
+from .climb import plot_inventory as plot_climb_inventory, plot_robustness
+from .simplicial import plot_conover, plot_shapes, plot_sweep
+from .mc_geometry import (
+    plot_orbits,
+    plot_binary as plot_mc_binary,
+    plot_decomposition,
+    plot_comparison as plot_mc_comparison,
+)
+from .mc_noise import plot_noise as plot_mc_noise, plot_affected, plot_counts as plot_mc_counts
+from .rb_scores import plot_energy, plot_radar
+from .rb_space import plot_potential, plot_spaces
+from .evaluation import plot_skew, plot_cost_curves, plot_pr_gain
 from .multilabel import plot_cooccurrence, plot_pseudo, plot_confidence, plot_marginal
 from .vision import plot_gradients, plot_segmentation, plot_class_accuracy, plot_open_gain
 from .shift import plot_anomaly, plot_federated, plot_subgroups, plot_shift
@@ -122,8 +133,31 @@ SOURCE_PLOTS = {
     "pairwise": plot_pairwise,
     "cost_tradeoff": plot_cost,
     "win_matrix": plot_win_matrix,
+    "climb_inventory": plot_climb_inventory,
+    "simple_shapes": plot_shapes,
+    "mc_orbits": plot_orbits,
+    "mc_binary": plot_mc_binary,
+    "mc_decomposition": plot_decomposition,
+    "mc_comparison": plot_mc_comparison,
+    "mc_clean_counts": plot_mc_counts,
+    "mc_noisy_counts": plot_mc_counts,
+    "mc_noise": plot_mc_noise,
+    "mc_affected": plot_affected,
+    "simple_fone": plot_conover,
+    "simple_mcc": plot_conover,
+    "simple_sweep": plot_sweep,
+    "climb_robust": plot_robustness,
     "climb_runtime": plot_runtime,
+    "climb_fone_time": plot_runtime,
+    "climb_bac_time": plot_runtime,
+    "rb_radar": plot_radar,
+    "rb_energy": plot_energy,
+    "rb_spheres": plot_spaces,
+    "rb_regions": plot_spaces,
+    "rb_methods": plot_spaces,
     "diversity": plot_diversity,
+    "phoneme_diversity": plot_diversity,
+    "absolute_distance": plot_diversity,
     "loss_cdf": plot_loss,
     "reliability": plot_reliability,
     "paired_roc_pr": plot_paired_curves,

@@ -1,5 +1,27 @@
 {
   "papers": {
+    "mcccr": {
+      "author": "Koziarski et al.",
+      "venue": "Knowledge-Based Systems",
+      "year": 2020,
+      "title": "Combined Cleaning and Resampling Algorithm for Multi-Class Imbalanced Data with Label Noise",
+      "url": "https://arxiv.org/pdf/2004.03406",
+      "alternate": "https://doi.org/10.1016/j.knosys.2020.106223",
+      "check": "原图、图注、算法、数据表、作者源码与公开文件清单",
+      "version": "图号与物理页使用 arXiv:2004.03406；作者 94f9395 中若干原始任务与表 1 不一致，5 次二折不是 §4.1 的十折协议。",
+      "implementation": "https://github.com/michalkoziarski/MC-CCR/tree/94f9395ceec18738a538f21c7ecd8b120661bf4a"
+    },
+    "simplesmote": {
+      "author": "Kachan et al.",
+      "venue": "KDD",
+      "year": 2025,
+      "title": "Simplicial SMOTE: Oversampling Solution to the Imbalanced Learning Problem",
+      "url": "https://arxiv.org/pdf/2503.03418",
+      "alternate": "https://doi.org/10.1145/3690624.3709268",
+      "check": "原图、表格、实验描述、作者公开脚本与任务数据清单",
+      "version": "图号页码取 arXiv:2503.03418。作者仓库的实验脚本与论文方法集不完全相同；不据此补齐原始结果。",
+      "implementation": "https://github.com/av-savchenko/simplical-smote/tree/ce709778fd9ab646e554f800de1a7556ba6fd9af"
+    },
     "tatrange": {
       "author": "Tatbul et al.",
       "venue": "NeurIPS",
@@ -268,7 +290,8 @@
       "year": 2025,
       "title": "CLIMB: Class-imbalanced Learning Benchmark on Tabular Data",
       "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/45ee52e746c65e5e60205bedf2d18386-Paper-Datasets_and_Benchmarks_Track.pdf",
-      "check": "原图、图注与实验描述"
+      "implementation": "https://github.com/ZhiningLiu1998/imbalanced-ensemble/blob/58faeb44ece1a791120f288de3b51a186204905b/imbens/datasets/_openml_datainfo.csv",
+      "check": "原图、图注、表 2–3 和 6–9、作者元数据；图表间差异见导入说明"
     },
     "sakho": {
       "author": "Sakho et al.",
@@ -277,7 +300,9 @@
       "title": "Do We Need Rebalancing Strategies? A Theoretical and Empirical Study Around SMOTE and Its Variants",
       "url": "https://raw.githubusercontent.com/mlresearch/v300/main/assets/sakho26a/sakho26a.pdf",
       "alternate": "https://proceedings.mlr.press/v300/sakho26a.html",
-      "check": "原图、图注与实验描述"
+      "check": "原图、实验描述、专用作者仓库距离脚本与 Phoneme 清单",
+      "version": "按 PMLR 最终版页码；距离实验另核查作者 smote_strategies_study 的 476f902。文中 p. 7 所列 mgs-grf 不是本处距离实现的依据。",
+      "implementation": "https://github.com/artefactory/smote_strategies_study/tree/476f902a7aafbea99432d0ac5de95509e2ff275a"
     },
     "focal": {
       "author": "Lin et al.",
@@ -354,7 +379,8 @@
       "title": "RB-CCR: Radial-Based Combined Cleaning and Resampling algorithm for imbalanced data classification",
       "url": "https://arxiv.org/pdf/2105.04009",
       "alternate": "https://doi.org/10.1007/s10994-021-06012-8",
-      "check": "原图、图注与实验描述"
+      "implementation": "https://github.com/michalkoziarski/RB-CCR/tree/198b79df02c4df1ce37ce0e2cad070a7c582990c",
+      "check": "原图、算法、作者绘图代码、成对折结果与表 5"
     },
     "ren": {
       "author": "Ren et al.",
@@ -837,6 +863,562 @@
     }
   },
   "styles": {
+    "mc_orbits": {
+      "name": "单中心清洗球的扩展与径向平移",
+      "group": "采样与重叠",
+      "domains": [
+        "采样与类重叠"
+      ],
+      "question": "多数类进入作用球后，扩展代价与平移方向怎样变化？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "mcccr",
+          "Fig. 1"
+        ]
+      ],
+      "page": 5,
+      "section": "§3.1，Fig. 1；Algorithm 1，p. 6",
+      "visual": "无刻度浅灰方窗。中心周围由浅到深的同心蓝环，红色原点和绿色平移终点以线段相连。",
+      "mapping": "少数类中心给定正终止半径；每个半径内独特距离处画一道环，沿各点的中心射线推至球面。到中心的距离恰等于半径时不移动。",
+      "convention": "二维欧氏截面，支持 1–24 个内部距离层。总能量由终止半径加各个内部点到边界的剩余径向距离反算，不是自动调参。",
+      "risk": "不能套用到曼哈顿球。中心与异类点重合时位移方向未定义，先处理重复或冲突标签。只有少数类行填正半径。",
+      "fields": "id role x y radius"
+    },
+    "mc_binary": {
+      "name": "二分类清洗和合成的四阶段轨迹",
+      "group": "采样与重叠",
+      "domains": [
+        "采样与类重叠"
+      ],
+      "question": "多个作用球同时覆盖一个多数类点时，各平移怎样合成？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "mcccr",
+          "Fig. 2"
+        ]
+      ],
+      "page": 7,
+      "section": "§3.1，Algorithm 1；Fig. 2 与作者 algorithms.py",
+      "visual": "四个共享窗口依次显示原始点、半透明蓝色作用球、平移前后连接线和带深色描边的合成点。",
+      "mapping": "输入多数类原坐标、少数类种子与终止半径、实际合成点。先按所有原始位置计算欧氏平移再向量求和；检查合成点是否位于至少一个球内。",
+      "convention": "原图蓝色是少数类。输入需为二维欧氏空间；仅种子半径非零。审计分别列出论文向下取整、作者脚本四舍五入的配额总数和实际点数。",
+      "risk": "图内 61 个合成标记不能由两种配额规则准确恢复；不调半径凑数。位移叠加不保证平移后离开每个作用球。",
+      "fields": "id role x y radius"
+    },
+    "mc_decomposition": {
+      "name": "逐目标类的六阶段分解与恢复",
+      "group": "采样与重叠",
+      "domains": [
+        "采样与类重叠",
+        "长尾多分类"
+      ],
+      "question": "如何合并两个较大类，又不丢失被临时排除的类别和未抽中的行？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "mcccr",
+          "Fig. 3"
+        ]
+      ],
+      "page": 7,
+      "section": "§3.2，Fig. 3 与 Algorithm 2，pp. 7–8",
+      "visual": "六幅无刻度方图，蓝、红、绿、紫、黄为五类；第四和第五幅把两个较大类合并为蓝色，新点用深色描边。",
+      "mapping": "依次画原始集、剔除更小类、按最大类数量的一半向下取整从两个大类各取相同数量、合并、应用实测位移和合成点、恢复各类及未选行。",
+      "convention": "样本角色为 large_a、target、large_b、small_a、small_b 和 synthetic。selected 是实际抽中标记；只有抽中的大类可以有非零 dx、dy。",
+      "risk": "图示单次分解，不代表每类都已平衡。不能根据末图任意推断抽样 ID，不能把未抽中行当成删除样本。",
+      "fields": "id role x y selected dx dy"
+    },
+    "mc_comparison": {
+      "name": "误标与断裂分布下的五幅过采样对照",
+      "group": "采样与重叠",
+      "domains": [
+        "采样与类重叠",
+        "标签噪声与稳健性"
+      ],
+      "question": "在同一带噪背景上，叠加点是否进入了多数类密集区？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "mcccr",
+          "Fig. 4"
+        ]
+      ],
+      "page": 8,
+      "section": "Fig. 4(a–e)，图注及 §3.2",
+      "visual": "单排 Original、S-SMOTE、Borderline S-SMOTE、S-SMOTE + ENN、MC-CCR；蓝色多数、红绿少数、紫色显式误标，深边表示叠加层。",
+      "mapping": "跨方法固定原始背景的 ID、坐标与类别；每个方法另给两个少数类的实测叠加坐标。对照组不画生成层。",
+      "convention": "背景角色 majority、minor_a、minor_b、mislabeled；叠加角色 generated_a、generated_b。误标需有外部依据，颜色顺序不能代表样本风险顺序。",
+      "risk": "原图描边层包含和原点重合的位置。图层点数不等于新增且唯一的样本数，不能推导 ENN 实际保留清单或分类提升。",
+      "fields": "method id role x y"
+    },
+    "mc_clean_counts": {
+      "name": "原始数据的多分类器检验计数",
+      "group": "跨数据集比较",
+      "domains": [
+        "跨数据集统计",
+        "采样与类重叠"
+      ],
+      "question": "无额外标签噪声时，每个分类器和指标分别有多少任务支持优势？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "mcccr",
+          "Fig. 5"
+        ]
+      ],
+      "page": 11,
+      "section": "§§4.1、4.3；Fig. 5、Tables 4–8",
+      "visual": "4×4 横向堆叠条；每行一个分类器，每列一个指标，五个基线自上至下排列。绿色显著较好，黄色未检出差异，红色显著较差。",
+      "mapping": "MC-CCR 对每个基线分别进行组合十折交叉验证 F 检验（0.05）。输入已判定的计数，CEN 越小越好，AvAcc、CBA 与 mGM 越大越好。每条共 20 个任务。",
+      "convention": "不能用平均分或折序列直接猜判决。原文还报告 Friedman 与 Shaffer 的全局多方法检验，和这里的逐任务计数分开。",
+      "risk": "若以同一组均值定胜负方向，图 5 的 C5.0 有 5 组与表 4–7 不相容；表 4 还缺 Glass。仓库的 5 次二折文件也不能当作论文十折检验的凭证。",
+      "fields": "classifier metric baseline better unresolved worse"
+    },
+    "mc_noise": {
+      "name": "多类标签噪声的逐数据集退化曲线",
+      "group": "噪声与稳健性",
+      "domains": [
+        "标签噪声与稳健性",
+        "采样与类重叠"
+      ],
+      "question": "当训练标签按比例均匀翻转时，各任务的 CBA 如何变化？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "mcccr",
+          "Fig. 6"
+        ]
+      ],
+      "page": 14,
+      "section": "§2.3 式 (2)、§§4.1、4.4，Table 5 p.12",
+      "visual": "至多五行四列，每项任务独立纵轴。六种方法以不同空心点、颜色与虚实线区分，首面板给方法图例。",
+      "mapping": "C5.0；训练集随机选取 0%、5%、10%、15%、20%、25% 行，并将标签随机换为其他类别。在同一任务内依次画每个噪声水平的 CBA 比例，显示时乘 100。",
+      "convention": "CBA 是逐类对角数除以真实类别数与预测类别数中较大者的宏平均；不能用宏召回替代。只输入汇总值。原图 Car 的最末 SMOTE-all 点被裁切，重绘按矢量中心显示。",
+      "risk": "原始论文和仓库分折不一致。选参限于外层训练折内，禁止污染测试标签。六点不能直接证明退化函数为线性或二次。",
+      "fields": "dataset method noise_pct cba"
+    },
+    "mc_noisy_counts": {
+      "name": "加噪条件下的多分类器检验计数",
+      "group": "跨数据集比较",
+      "domains": [
+        "跨数据集统计",
+        "采样与类重叠",
+        "标签噪声与稳健性"
+      ],
+      "question": "跨训练标签噪声水平后，显著优于各基线的条件有多少？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "mcccr",
+          "Fig. 7"
+        ]
+      ],
+      "page": 15,
+      "section": "§§4.1、4.4；Fig. 7、Table 9",
+      "visual": "4×4 横向堆叠条；每行一个分类器，每列一个指标，五个基线自上至下排列。绿色显著较好，黄色未检出差异，红色显著较差。",
+      "mapping": "MC-CCR 对每个基线分别进行组合十折交叉验证 F 检验（0.05）。输入已判定的计数，CEN 越小越好，AvAcc、CBA 与 mGM 越大越好。每条 20 个任务乘 5 个非零噪声水平。",
+      "convention": "不能用平均分或折序列直接猜判决。原文还报告 Friedman 与 Shaffer 的全局多方法检验，和这里的逐任务计数分开。",
+      "risk": "同一任务多次出现，100 个条件不是 100 个独立数据集；未拒绝原假设不表示效果等价。",
+      "fields": "classifier metric baseline better unresolved worse"
+    },
+    "mc_affected": {
+      "name": "受噪类别数与四指标平均退化",
+      "group": "噪声与稳健性",
+      "domains": [
+        "标签噪声与稳健性",
+        "长尾多分类"
+      ],
+      "question": "当误标扩展到更多类别时，按五个非零噪声水平平均的识别能力怎样变化？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "mcccr",
+          "Fig. 8"
+        ]
+      ],
+      "page": 15,
+      "section": "§2.3 式 (1)–(5)、§4.4，Yeast 与 C5.0",
+      "visual": "一排四幅独立纵轴，横轴 1 至 10 个受影响类别，AvAcc、CBA、mGM 用百分数，CEN 保留原值。首幅显示六种方法图例。",
+      "mapping": "每个受影响类别数、方法和指标，分别将噪声 5、10、15、20、25 的五个成绩等权平均。按任务的完整设计变更，不混入零噪声。",
+      "convention": "原图仅给均值时，noise_pct 全填 mean_5_25 并标成汇总输入。三个性能比例和混淆熵均输入原始 0–1 数值；前者越高越好，CEN 越低越好。",
+      "risk": "原文未给各轮受噪类别选择清单；不能从均值恢复每档噪声的波动，也不能把十个点视为独立重复。",
+      "fields": "method metric affected noise_pct value"
+    },
+    "simple_shapes": {
+      "name": "四种少数类几何结构",
+      "group": "采样与重叠",
+      "domains": [
+        "采样与类重叠"
+      ],
+      "question": "相同失衡比下，少数类呈弯月、螺旋或环形时，全局插值会跨越哪些区域？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "simplesmote",
+          "Fig. 3"
+        ]
+      ],
+      "page": 5,
+      "section": "§4.1 Synthetic data，pp. 5–6",
+      "visual": "从左至右为双月、双螺旋、中心高斯与外环、两层同心环。单排四个方形坐标框，以蓝色和红色区分多数与少数类。",
+      "mapping": "输入四个独立面板的原始二维观测；论文每面板 300 个多数类和 50 个少数类，均未展示合成点或分类边界。",
+      "convention": "示例按原文类别数量和几何类型重新模拟。噪声、点坐标、半径及随机种子均为本库约定，未从嵌入位图恢复。",
+      "risk": "图形只能展示插值风险，不能从红蓝点推断分类性能；真实实验仅使用训练折原始坐标。",
+      "fields": "shape id role x y"
+    },
+    "simple_fone": {
+      "name": "Simplicial SMOTE 的 F1 平均秩与组间连线",
+      "group": "跨数据集比较",
+      "domains": [
+        "采样与类重叠",
+        "跨数据集统计"
+      ],
+      "question": "方法在少数类 F1 上跨数据集的相对次序如何？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "simplesmote",
+          "Figs. 4–5"
+        ]
+      ],
+      "page": 7,
+      "section": "§4.2，Tables 2–3、7、9；Fig. 8 重复 Fig. 4",
+      "visual": "单行秩轴向右递增，较小平均秩置左，方法名和秩分列两侧，粗横线多层排布。每个分类器与指标单独成图。",
+      "mapping": "按数据集对 F1 降序取中秩；原研究 21 个数据集、14 种处理，分别以 k-NN 和梯度提升分类。自有数据需输入一格一个未舍入分数。",
+      "convention": "原图模式只接受固定导入器校验的印刷平均秩，粗线仅复刻位置。新分数执行 Friedman，若总体检验通过，再按双侧 Conover 及全部方法对 Holm 校正、0.05 水平画连续组。校正为本库预设。",
+      "risk": "同一横线不能解释成等效。原图有横线覆盖附录印刷 p 值小于 0.05 的方法对；四位小数可能产生人为平局。禁止混入不同分类器或把折当作独立数据集。",
+      "fields": "dataset method metric value",
+      "figure_pages": {
+        "4": 7,
+        "5": 8
+      }
+    },
+    "simple_mcc": {
+      "name": "Simplicial SMOTE 的 MCC 平均秩与组间连线",
+      "group": "跨数据集比较",
+      "domains": [
+        "采样与类重叠",
+        "跨数据集统计"
+      ],
+      "question": "换成同时考虑混淆矩阵四个单元的 MCC，哪些方法仍排在前面？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "simplesmote",
+          "Figs. 9–10"
+        ]
+      ],
+      "page": 14,
+      "section": "Appendix C，Tables 5–6、8、10",
+      "visual": "单行秩轴向右递增，较小平均秩置左，方法名和秩分列两侧，粗横线多层排布。每个分类器与指标单独成图。",
+      "mapping": "按数据集对 MCC 降序取中秩；原研究 21 个数据集、14 种处理，分别以 k-NN 和梯度提升分类。自有数据需输入一格一个未舍入分数。",
+      "convention": "原图模式只接受固定导入器校验的印刷平均秩，粗线仅复刻位置。新分数执行 Friedman，若总体检验通过，再按双侧 Conover 及全部方法对 Holm 校正、0.05 水平画连续组。校正为本库预设。",
+      "risk": "同一横线不能解释成等效。原图有横线覆盖附录印刷 p 值小于 0.05 的方法对；四位小数可能产生人为平局。禁止混入不同分类器或把折当作独立数据集。",
+      "fields": "dataset method metric value"
+    },
+    "simple_sweep": {
+      "name": "邻居数与团大小的逐任务敏感性",
+      "group": "消融与参数",
+      "domains": [
+        "采样与类重叠",
+        "跨数据集统计"
+      ],
+      "question": "相对同一邻居数的 SMOTE，改变最大团大小会如何影响验证 F1？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "simplesmote",
+          "Figs. 6–7"
+        ]
+      ],
+      "page": 10,
+      "section": "§4.2，Appendix B，pp. 10–11",
+      "visual": "每页最多 7 行 3 列，逐任务独立纵轴。邻居数用红、橙、绿、蓝、紫表示，同色虚线为基准。面板下方标字母和数据集名。",
+      "mapping": "k 取从 3 开始的奇数，按本图到 11；p 从 3 到 k 逐一递增。每个 k 的对照 SMOTE F1 在同一任务内恒定。只连真实可行点，k 为 3 时只有一个短横标记。",
+      "convention": "图 6 用 k-NN，图 7 用梯度提升。各自独立作图；不以文中搜索上界外推图中缺失点，也不以作者脚本的数组填充值补齐。",
+      "risk": "图 6 的 (q) 与 (s) 引用同一位图，不能视为两个独立读数。原图未提供每折日志；调参应只使用训练折内部的验证数据。",
+      "fields": "dataset k p f1 smote_f1",
+      "figure_pages": {
+        "6": 10,
+        "7": 11
+      }
+    },
+    "phoneme_diversity": {
+      "name": "真实少数类的等分距离比",
+      "group": "采样与重叠",
+      "domains": [
+        "采样与类重叠"
+      ],
+      "question": "放大邻域后，插值点能否覆盖未参与插值的少数类子样本？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "sakho",
+          "Fig. 2"
+        ]
+      ],
+      "page": 17,
+      "section": "Appendix B.2，pp. 17–18；protocole_dist_mean_dataset；plot_mutiple_run_real_data",
+      "visual": "六条带点折线与左上图例。横轴为等分后观测半集的大小，前两条黑色误差线，其余浅灰。",
+      "mapping": "Phoneme 从 1,586 个正类行无放回抽取 2n 个，等分后仅用前 n 个构造 SMOTE 的 n 个新点。分子和分母均为到前半集的平均最近邻欧氏距离，分母用后半集。100 次重复。",
+      "convention": "默认按作者距离脚本逐次取比，再画均值与总体标准差；--reference paper 按 §3.3 分别平均再相除，不借用前一种误差线。两者均写入统计文件。",
+      "risk": "真实特征相同不一定是同一行；同一人有多条记录时需另行分组防泄漏。纵轴大于 1 不证明质量更好，不能裁掉。",
+      "fields": "n rule repeat m synthetic_dist fresh_dist"
+    },
+    "absolute_distance": {
+      "name": "SMOTE 到最近原点的绝对距离",
+      "group": "采样与重叠",
+      "domains": [
+        "采样与类重叠"
+      ],
+      "question": "随原始点数增加，新点到最近原点的距离怎样收缩？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "sakho",
+          "Fig. 3"
+        ]
+      ],
+      "page": 17,
+      "section": "Appendix B，pp. 17–18；作者 run_dist_exp 与 open_plot_run",
+      "visual": "六条同色系标点实线，浅灰色带帽误差线，右上图例；纵轴使用原特征距离单位。",
+      "mapping": "逐重复计算合成点到所有原点的平均最近邻距离，再报告重复均值和总体标准差。作者绝对距离脚本为一维均匀分布、100 次、每次 1000 点。",
+      "convention": "正文 §3.3 的二维、75 次设定另存为 absolute_distance_control.csv 对照。fresh_dist 可省略；提供时仅用于附带的比值审计，不参与纵轴计算。",
+      "risk": "不要从二维主图的比值反推一维绝对距离；尺度、维度或插值数量不同都不能直接比较。",
+      "fields": "n rule repeat m synthetic_dist [fresh_dist]"
+    },
+    "climb_inventory": {
+      "name": "基准数据集构成与不平衡率",
+      "group": "跨数据集比较",
+      "domains": [
+        "跨数据集统计",
+        "长尾多分类"
+      ],
+      "question": "一套基准究竟覆盖哪些样本规模、特征维度、偏斜程度和任务类型？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "climb",
+          "Fig. 2"
+        ]
+      ],
+      "page": 4,
+      "section": "§§3.1、3.3，Tables 2–3，作者 OpenML 数据集目录",
+      "visual": "单行四图，蓝色黑边直方柱，水平虚线；前两轴为对数，后三个均值在相应轴外标注。",
+      "mapping": "每个数据集只计一次。样本量和论文所列特征数在最小值至最大值取九个等对数宽度区间；IR 用最大与最小类样本数之比；目标按二分类与多分类计数。",
+      "convention": "IR>2，按表 2 左闭分组。73 个数据集得 28、24、15、6；原图柱高是 28、25、14、6，边界样本 vowel 的 IR 恰为 10。图中范围按真实筛选条件注明。",
+      "risk": "不要用含标签的原始列数替代编码后的维度。印刷表 3 的特征数有 14 项与作者清单总列数减一不同。",
+      "fields": "dataset samples features ir target"
+    },
+    "climb_robust": {
+      "name": "标签噪声、缺失率与额外失衡",
+      "group": "噪声与稳健性",
+      "domains": [
+        "标签噪声与稳健性",
+        "集成与专家模型",
+        "跨数据集统计"
+      ],
+      "question": "只改变一个困难因素时，各方法族对哪些扰动敏感？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "climb",
+          "Fig. 4"
+        ]
+      ],
+      "page": 8,
+      "section": "§4.3，pp. 8–9；§3.3 的分层五折与 AP 口径",
+      "visual": "三行六列，上置分族图例。共用蓝色实线圆点 Base；其余用叉、方、十字、菱形和星号区分。纵轴在每个面板独立。",
+      "mapping": "每个数据集、方法、因素与档位提供一个折均 AUPRC，再等权平均。噪声和缺失率从 0 到 50%，步长 10%；失衡水平 100% 至 500%，步长 100%。共用同一条 Base。",
+      "convention": "噪声按少数类比例双向等量换标，缺失按特征单元遮蔽并按特征均值填补，额外失衡只减少少数类，200% 表示保留其一半。原图每族列出的子集并非表 2 全部方法。",
+      "risk": "各因素分别干预。新实验应在训练折内拟合和干预并记录评估分布；原文未逐项交代扰动时点。不可从图中均值恢复折方差或配对数据。",
+      "fields": "dataset family method factor level auprc"
+    },
+    "rb_radar": {
+      "name": "按分类器分面的六指标平均秩",
+      "group": "跨数据集比较",
+      "domains": [
+        "跨数据集统计",
+        "采样与类重叠"
+      ],
+      "question": "方法在召回、特异度和综合指标上的排名如何随分类器变化？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "rbccr",
+          "Fig. 8"
+        ]
+      ],
+      "page": 17,
+      "section": "§4，Table 5 p.15；作者 compare_with_reference_methods.py 与 metrics.py",
+      "visual": "九个极坐标子图，正上方为 Recall，顺时针至 Precision；第一名在外圈，红色粗线突出 RB-CCR。",
+      "mapping": "先在同一数据集、方法、分类器与指标的 5 次二折内求均值，再按分数降序取中秩，最后对数据集等权平均。未处理基线 None 参与七法排名但不画线。",
+      "convention": "主结果用 RB-CCR-CV。保留作者记录顺序、双精度和 NumPy 均值。读取未舍入的六项硬预测指标，校验 AUC、F-measure 与 G-mean 的一致性。",
+      "risk": "作者以硬预测计算 AUC，此处等于平衡准确率，不是连续排序能力。轮廓面积没有统计含义；表 5 的显著性标记没有用排名反推。",
+      "fields": "dataset fold classifier method metric value"
+    },
+    "rb_energy": {
+      "name": "能量扫描的分类器与指标矩阵",
+      "group": "消融与参数",
+      "domains": [
+        "采样与类重叠",
+        "跨数据集统计"
+      ],
+      "question": "清洗能量提高时，哪类分类器的召回和特异度发生相反变化？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "rbccr",
+          "Fig. 9"
+        ]
+      ],
+      "page": 25,
+      "section": "附录能量预实验；作者 run_preliminary_energy.py、visualize_preliminary_energy.py",
+      "visual": "9 行分类器、6 列指标，每列一色且共用纵轴，末行显示倾斜的八档能量标签；原图没有置信带。",
+      "mapping": "每个数据集、分类器、外层划分、能量、指标一条硬预测记录；5 次二折均完整，等权汇总。横轴按 0.5、1、2.5、5、10、25、50、100 等距排列。",
+      "convention": "固定能量后在训练折内部选核宽与采样区域。第八行是 L-MLP，第九行是 R-MLP，与图 8 不同。",
+      "risk": "不能按折数虚增独立实验数，也不能把等距档位的斜率当作每单位能量效果。硬标签 AUC 需和连续分数 ROC-AUC 分开。",
+      "fields": "dataset fold classifier energy metric value"
+    },
+    "rb_spheres": {
+      "name": "能量控制下的清洗球与合成点",
+      "group": "采样与重叠",
+      "domains": [
+        "采样与类重叠"
+      ],
+      "question": "种子附近的多数类移动后，作用半径与新增点覆盖如何变化？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "rbccr",
+          "Fig. 4"
+        ]
+      ],
+      "page": 8,
+      "section": "§3.2，Algorithm 2，作者 visualize_energy_sphere_radius.py",
+      "visual": "四幅灰底方图；灰色半透明圆盘，红色多数类、蓝色少数类，深色描边为合成点。",
+      "mapping": "能量依次为 0.1、0.25、0.5、1.0。每面板输入对应清洗后多数类位置、原始少数类种子及其实际正半径、合成点；非种子半径填零。",
+      "convention": "原图 Pima 保留 15 个少数类，二维 t-SNE 后 MinMax，LEH，坐标窗口为 −0.05 至 1.05。各档种子与原始 ID 需一致，生成点数按实际结果。",
+      "risk": "该图不能从分类分数推算。重叠球上的位移会叠加；球内仍有多数类点不等价于清洗失败。窗口外计数写入审计。",
+      "fields": "energy id role x y radius"
+    },
+    "rb_regions": {
+      "name": "低、等、高势区域采样",
+      "group": "采样与重叠",
+      "domains": [
+        "采样与类重叠",
+        "小析取与类内不平衡"
+      ],
+      "question": "作用半径不变时，按少数类势高低限定候选点会改变哪些填充区域？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "rbccr",
+          "Fig. 5"
+        ]
+      ],
+      "page": 8,
+      "section": "§3.2，Algorithms 1–2，作者 visualize_regions_placement.py",
+      "visual": "四联 LEH、H、E、L。原始点、灰色作用圆、深边合成点、少数类等势线叠加。",
+      "mapping": "固定原始坐标和各种子半径，γ 为 0.25、能量为 0.5。等值线只累加原始少数类核；只切换合成点集合，多数类保留位移前坐标。",
+      "convention": "原图 Pima 保留 20 个少数类。L/E/H 阈值是相对各自种子和候选池定义；图中轮廓不是采样的全局阈值。",
+      "risk": "作者实现把种子列为备选，允许回退和重复取样。真实实验应在训练折内先完成坐标与采样，绘图不通过看图重新判定候选资格。",
+      "fields": "region id role x y radius"
+    },
+    "rb_methods": {
+      "name": "分离少数簇上的六种采样点云",
+      "group": "采样与重叠",
+      "domains": [
+        "采样与类重叠",
+        "小析取与类内不平衡"
+      ],
+      "question": "插值、局部势引导与联合清洗各自在少数簇之间留下哪些合成点？",
+      "mode": "source",
+      "basis": "原图对照",
+      "sources": [
+        [
+          "rbccr",
+          "Fig. 7"
+        ]
+      ],
+      "page": 9,
+      "section": "§3.2；作者 visualize_method_comparison.py",
+      "visual": "两行三列，Original、SMOTE、Bord、RBO、CCR、RB-CCR。各图同一 MinMax 窗口，合成点比原点多深色描边。",
+      "mapping": "输入各方法实际输出，按原始点 ID 配对；SMOTE、Bord、RBO 不改原点，CCR 和 RB-CCR 只允许多数类位置改变。",
+      "convention": "原图 vehicle3 选 25 个少数类；在同一个 t-SNE 后的二维坐标内采样。能量 0.25、γ 为 0.1，RB-CCR 取 E；RBO 为 100 步上限。",
+      "risk": "作者机制图将第一折两部分重新拼合；新评估只可在训练折内处理。独立投影会使差异失去可比性，点云不能证明性能增益。",
+      "fields": "method id role x y"
+    },
+    "climb_fone_time": {
+      "name": "Macro-F1 与训练耗时的四档比较",
+      "group": "训练与成本",
+      "question": "在不同原始 IR 档位，多花训练时间能换来更高的 Macro-F1 吗？",
+      "basis": "原图对照",
+      "mode": "source",
+      "sources": [
+        [
+          "climb",
+          "Fig. 6"
+        ]
+      ],
+      "page": 21,
+      "section": "Appendix C，Fig. 6 与 Tables 2、7、9",
+      "visual": "2×2；四组独立坐标，方法缩写贴点，颜色和点型表示方法族，水平与竖直虚线分别为 Base 的平均 Macro-F1 和训练秒数。",
+      "mapping": "按数据集原始多数与少数类数量之比划分 (2,5)、[5,10)、[10,50)、[50,∞)；各组按数据集等权平均训练秒数和 Macro-F1。",
+      "convention": "按图名、纵轴与表 2 读数，横轴秒数由表 9 的毫秒除以 1000。仅主表 30 法，按本表实际数据集数标注。",
+      "risk": "原图图注正文误写 AUPRC，纵轴实际是 Macro-F1；低不平衡组图中写 29，表 2 和表 3 均为 28。跨组比较须考虑样本量。",
+      "fields": "dataset ir method family seconds macro_f1",
+      "domains": [
+        "训练与计算预算",
+        "集成与专家模型"
+      ]
+    },
+    "climb_bac_time": {
+      "name": "Balanced Accuracy 与训练耗时的四档比较",
+      "group": "训练与成本",
+      "question": "在不同原始 IR 档位，多花训练时间能换来更高的 Balanced Accuracy 吗？",
+      "basis": "原图对照",
+      "mode": "source",
+      "sources": [
+        [
+          "climb",
+          "Fig. 7"
+        ]
+      ],
+      "page": 21,
+      "section": "Appendix C，Fig. 7 与 Tables 2、8、9",
+      "visual": "2×2；四组独立坐标，方法缩写贴点，颜色和点型表示方法族，水平与竖直虚线分别为 Base 的平均 Balanced Accuracy 和训练秒数。",
+      "mapping": "按数据集原始多数与少数类数量之比划分 (2,5)、[5,10)、[10,50)、[50,∞)；各组按数据集等权平均训练秒数和 Balanced Accuracy。",
+      "convention": "按图名、纵轴与表 2 读数，横轴秒数由表 9 的毫秒除以 1000。仅主表 30 法，按本表实际数据集数标注。",
+      "risk": "原图图注正文误写 AUPRC，纵轴实际是 Balanced Accuracy；低不平衡组图中写 29，表 2 和表 3 均为 28。跨组比较须考虑样本量。",
+      "fields": "dataset ir method family seconds bac",
+      "domains": [
+        "训练与计算预算",
+        "集成与专家模型"
+      ]
+    },
     "range_scores": {
       "name": "事件和逐点指标对比",
       "group": "时序异常",
@@ -1988,7 +2570,7 @@
       "visual": "正方矩阵，横纵均为方法；上侧和右侧标方法族，黑线分组，红低蓝高、百分数注记、对角留白。",
       "mapping": "按数据集配对 AUPRC。每个单元格计行方法严格高于列方法的次数，除以全部配对数据集数；保留原始未舍入占比。",
       "convention": "方法族和族内方法按输入首现顺序，显示整数百分比。蓝红使用相近的 coolwarm_r 色阶，不宣称原图色值。",
-      "risk": "平局同时不计入两方胜场，互为转置的两格可合计不足 100%。必须统一 AUPRC 定义和类别。",
+      "risk": "平局两方均不计胜。表 6 的舍入分数不足以精确重建图 5；含 Hybrid 或 GBDT 的部分格子超出舍入可解释范围。导入器保留严格比较和单独的对照清单。",
       "fields": "dataset method family auprc",
       "domains": [
         "跨数据集统计",
@@ -2011,7 +2593,7 @@
       "section": "§4.2 与 Table 2",
       "visual": "2×2；四组独立坐标，方法缩写贴点，颜色和点型表示方法族，水平与竖直虚线分别为 Base 的平均 AUPRC 和训练秒数。",
       "mapping": "按数据集原始多数与少数类数量之比划分 (2,5)、[5,10)、[10,50)、[50,∞)；各组按数据集等权平均训练秒数和 AUPRC。",
-      "convention": "需给出四组和无重平衡的参照方法。原图时间为同一硬件测量；标签在附近位置择空排布。",
+      "convention": "需给出四组和无重平衡的参照方法。按表 2 的 30 个方法与各组真实样本数汇总，低失衡组 28 而非图 3 印刷的 29。时间来自同一硬件，标签避开其他标签和散点。",
       "risk": "横轴不是累计处理样本量；跨面板尺度不同。算法名称太长时先提供无歧义缩写或另拆图。",
       "fields": "dataset ir method family seconds auprc",
       "domains": [
@@ -2035,7 +2617,7 @@
       "section": "§3.3，Simulated data；Appendix B.1，p. 17",
       "visual": "单坐标系六条带点折线，横轴原少数样本数，纵轴无量纲距离比，右中图例。",
       "mapping": "原文从 [-3,3]² 均匀生成 n 个原点，分别生成 1000 个 SMOTE 点和 1000 个同分布独立点。各算到最近原点的欧氏距离均值，独立重复 75 次，先分别平均再相除。",
-      "convention": "K 规则依次 5、√n、0.01n、0.1n、0.3n、0.8n。示例缩小规模、向下取整，每个 n 与重复共享参考样本，记录实际 m 和重复数。",
+      "convention": "按作者距离脚本，K 为 5、√n、0.01n、0.1n、0.3n、0.8n，向下取整且最小为 1。默认不混用量纲；--reference author-bars 仅供核图，按作者代码叠加未归一化分子的总体标准差，不是比值误差。",
       "risk": "距离接近 1 不证明合成分布等于真实分布。参考样本必须独立；不允许分母为零或把每次比值直接平均。",
       "fields": "n rule repeat m synthetic_dist fresh_dist",
       "domains": [
@@ -2362,7 +2944,7 @@
       "section": "Eq. (1)，作者版 p. 4，Fig. 3",
       "visual": "一行四幅，红色多数类、蓝色少数类、灰底等势线。横向比较四个 γ。",
       "mapping": "对每个二维查询点，只累加到所有少数类训练点的径向高斯核值。指数项为负的平方欧氏距离除以 γ²。依次取 0.1、0.25、0.5、1。",
-      "convention": "核宽取原图，145×145 共用坐标网格，各图等势线根据自身取值范围分七级，网格及级数是显示约定。",
+      "convention": "作者 visualization_tools.py 在原数据范围外扩 5%，使用 151×151 网格和自动等值级。Pima 示例为统一二维 t-SNE 后按轴标准化。核宽须在同一量纲下解释。",
       "risk": "不同于 RBU 的多数类势减少数类势；也不是分类后验或 RB-CCR 的完整采样算法。",
       "fields": "id role x y",
       "domains": [

@@ -1,4 +1,146 @@
 {
+  "mc_orbits": [
+    "#35478C",
+    "#4E7AC7",
+    "#7FB2F0",
+    "#ADD5F7",
+    "#C44E52",
+    "#147534"
+  ],
+  "mc_binary": [
+    "#4C72B0",
+    "#C44E52"
+  ],
+  "mc_decomposition": [
+    "#4C72B0",
+    "#C44E52",
+    "#55A868",
+    "#8172B2",
+    "#CCB974"
+  ],
+  "mc_comparison": [
+    "#4C72B0",
+    "#C44E52",
+    "#55A868",
+    "#8172B2"
+  ],
+  "mc_clean_counts": [
+    "#00CD00",
+    "#FFD700",
+    "#FF0000"
+  ],
+  "mc_noisy_counts": [
+    "#00CD00",
+    "#FFD700",
+    "#FF0000"
+  ],
+  "mc_noise": [
+    "#00CD00",
+    "#FFD700",
+    "#9A32CD",
+    "#0000FF",
+    "#000000",
+    "#FF0000"
+  ],
+  "mc_affected": [
+    "#00CD00",
+    "#FFD700",
+    "#9A32CD",
+    "#0000FF",
+    "#000000",
+    "#FF0000"
+  ],
+  "simple_shapes": [
+    "#0000FF",
+    "#FF0000"
+  ],
+  "simple_fone": [
+    "#000000",
+    "#777777"
+  ],
+  "simple_mcc": [
+    "#000000",
+    "#777777"
+  ],
+  "simple_sweep": [
+    "#FF4040",
+    "#FFBB40",
+    "#40A040",
+    "#4040FF",
+    "#AF40DE"
+  ],
+  "phoneme_diversity": [
+    "#1F77B4",
+    "#FF7F0E",
+    "#2CA02C",
+    "#D62728",
+    "#9467BD",
+    "#8C564B"
+  ],
+  "absolute_distance": [
+    "#1F77B4",
+    "#FF7F0E",
+    "#2CA02C",
+    "#D62728",
+    "#9467BD",
+    "#8C564B"
+  ],
+  "climb_inventory": [
+    "#1F77B4",
+    "#191919"
+  ],
+  "climb_robust": [
+    "#1F77B4",
+    "#FF7F0E",
+    "#2CA02C",
+    "#D62728",
+    "#9467BD",
+    "#8C564B"
+  ],
+  "climb_fone_time": [
+    "#2CA02C",
+    "#9467BD",
+    "#FF7F0E",
+    "#1F77B4",
+    "#D62728",
+    "#8C564B"
+  ],
+  "climb_bac_time": [
+    "#2CA02C",
+    "#9467BD",
+    "#FF7F0E",
+    "#1F77B4",
+    "#D62728",
+    "#8C564B"
+  ],
+  "rb_radar": [
+    "#1F77B4",
+    "#FF7F0E",
+    "#2CA02C",
+    "#9467BD",
+    "#7F7F7F",
+    "#D62728"
+  ],
+  "rb_energy": [
+    "#1F77B4",
+    "#FF7F0E",
+    "#2CA02C",
+    "#D62728",
+    "#8C564B",
+    "#9467BD"
+  ],
+  "rb_spheres": [
+    "#C44E52",
+    "#4C72B0"
+  ],
+  "rb_regions": [
+    "#C44E52",
+    "#4C72B0"
+  ],
+  "rb_methods": [
+    "#C44E52",
+    "#4C72B0"
+  ],
   "range_scores": [
     "#0B0B0B",
     "#FFFFFF",
@@ -379,8 +521,8 @@
     "#888888"
   ],
   "minority_field": [
-    "#ED5656",
-    "#3579AA"
+    "#C44E52",
+    "#4C72B0"
   ],
   "majority_error": [
     "#000000",

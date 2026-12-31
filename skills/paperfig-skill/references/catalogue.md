@@ -1,6 +1,6 @@
 # 从实验问题选图
 
-169 种画法，27 个可交叉筛选的方向，90 篇公开来源。本地稿不计入公开论文。研讨会、改编和原图对照分别标注。公开来源包括通用统计方法论文。
+192 种画法，27 个可交叉筛选的方向，92 篇公开来源。本地稿不计入公开论文。研讨会、改编和原图对照分别标注。公开来源包括通用统计方法论文。
 
 先按问题找模板，再在技能根目录运行 `python scripts/gallery.py --describe 图型` 查看版本、计算、近似和限制。用 `python scripts/gallery.py out/sample --only 图型` 查看模拟 CSV 和绘图示例。方括号表示可选字段。页码按核对的 PDF 版本从 1 起计，链接可能指向出版页。不同协议不能直接比较。
 
@@ -18,25 +18,25 @@
 - **图学习**：`node_counts`、`scale_auc`、`topology_sweep`、`graph_margin`
 - **多标签学习**：`image_cardinality`、`label_sampling`、`text_cooccurrence`、`label_confidence`、`label_inventory`、`fewshot_recall`
 - **子群不平衡**：`worst_group`、`group_penalty`、`group_adjustment`、`metric_paths`、`shift_profile`、`worst_gain`、`stage_balance`
-- **小析取与类内不平衡**：`rule_coverage`、`disjunct_bins`、`error_concentration`
+- **小析取与类内不平衡**：`rb_regions`、`rb_methods`、`rule_coverage`、`disjunct_bins`、`error_concentration`
 - **开放集与异常检测**：`range_scores`、`pa_trace`、`pa_sweep`、`pa_correlation`、`uniform_pa`、`window_fone`、`event_timeline`、`zone_scores`、`series_examples`、`series_leaders`、`series_ranks`、`series_groups`、`anomaly_ratio`、`vus_pair`、`series_runtime`、`rank_entropy`、`open_gain`、`anomaly_labels`、`ood_errors`、`ood_adapt`
 - **推荐与曝光偏差**：`popularity`、`item_drift`、`recommendation_rate`、`item_overlap`
 - **数据流与概念漂移**：`online_recall`、`stream_gmean`、`item_drift`、`decayed_gmean`
 - **文本分类**：`emco_gamma`、`text_cooccurrence`、`label_inventory`、`fewshot_recall`
 - **时序异常检测**：`range_scores`、`pa_trace`、`pa_sweep`、`pa_correlation`、`uniform_pa`、`window_fone`、`event_timeline`、`zone_scores`、`series_examples`、`series_leaders`、`series_ranks`、`series_groups`、`anomaly_ratio`、`vus_pair`、`series_runtime`、`rank_entropy`
 - **标签分布偏移**：`object_centers`、`subset_mix`、`pixel_tail`、`class_mass`、`label_shift`、`ssl_grid`、`prior_path`、`ssl_test`、`ood_adapt`、`client_counts`、`budget_prior`、`roc_envelope`、`sampling_cost`、`shift_profile`、`worst_gain`
-- **标签噪声与稳健性**：`mask_agreement`、`difficulty`、`noise_auc`、`noise_kde`、`majority_error`、`rule_coverage`、`query_noise`、`minority_types`、`type_ranks`
+- **标签噪声与稳健性**：`mc_comparison`、`mc_noise`、`mc_noisy_counts`、`mc_affected`、`climb_robust`、`mask_agreement`、`difficulty`、`noise_auc`、`noise_kde`、`majority_error`、`rule_coverage`、`query_noise`、`minority_types`、`type_ranks`
 - **检测与语义分割**：`object_centers`、`image_cardinality`、`instance_ranks`、`mask_scale`、`mask_agreement`、`category_growth`、`subset_mix`、`evaluation_caps`、`mask_budget`、`ap_subset`、`image_tail`、`instance_thresholds`、`ap_windows`、`weight_gradients`、`positive_proposals`、`logit_balance`、`pixel_tail`、`validation_dice`、`dice_schedule`、`loss_cdf`、`gradient_ratio`、`segmentation`
 - **概率校准与错误诊断**：`pa_trace`、`event_timeline`、`zone_scores`、`series_examples`、`anomaly_ratio`、`evaluation_caps`、`ap_subset`、`positive_proposals`、`reliability`、`paired_roc_pr`、`class_confusion`、`pr_gain`、`class_mass`、`smote_recall`、`ssl_test`、`error_concentration`、`metric_paths`、`decayed_gmean`、`cost_interval`、`cost_difference`、`confusion`、`calibration`
 - **正例与未标注学习**：`pu_risk`、`pu_f1`、`pu_meta_f1`
 - **类增量学习**：`incremental`、`replay_gradients`、`exemplar_sweep`、`lws_weights`、`task_gradients`
 - **联邦学习**：`federated_mix`、`client_counts`、`aggregate_accuracy`
-- **训练与计算预算**：`window_fone`、`series_runtime`、`mask_budget`、`cost_tradeoff`、`climb_runtime`、`phase_error`、`smote_tree`、`mesa_budget`、`group_penalty`、`group_adjustment`、`pu_f1`、`query_accuracy`、`query_yield`、`overlap_auc`、`diffusion_weight`、`guidance_curve`、`fid_progress`、`rbu_sweep`、`budget_prior`、`exemplar_sweep`、`learning`、`budget`
-- **跨数据集统计**：`pa_correlation`、`series_leaders`、`series_ranks`、`series_groups`、`vus_pair`、`rank_entropy`、`pblo_significance`、`chre_box`、`pairwise`、`win_matrix`、`win_stack`、`posthoc_pair`、`nb_outcomes`、`type_ranks`、`ablation`、`rankmap`、`cd`、`holm`
-- **采样与类重叠**：`pblo_density`、`pblo_marginal`、`pblo_sensitivity`、`rbu_field`、`difficulty`、`chre_samples`、`diversity`、`minority_field`、`smote_tree`、`smote_recall`、`sampler_panels`、`am_risk`、`hardness_bins`、`overlap_auc`、`minority_types`、`rbu_sweep`、`nb_outcomes`、`type_ranks`、`budget_prior`、`sampling_cost`、`stage_balance`、`samples`、`boundary`、`marginal`、`overlap`、`sensitivity`
-- **长尾多分类**：`instance_ranks`、`image_tail`、`instance_thresholds`、`ap_windows`、`weight_gradients`、`logit_balance`、`effective_n`、`phase_error`、`weight_norm`、`class_confusion`、`lt_grid`、`lt_average`、`expert_usage`、`class_mass`、`class_accuracy`、`incremental`、`head_sampler`、`graph_margin`、`ood_errors`、`ood_adapt`、`aggregate_accuracy`、`query_tail`、`replay_gradients`、`fid_gain`、`fid_by_class`、`exemplar_sweep`、`lws_weights`、`tail`、`shot`
+- **训练与计算预算**：`climb_fone_time`、`climb_bac_time`、`window_fone`、`series_runtime`、`mask_budget`、`cost_tradeoff`、`climb_runtime`、`phase_error`、`smote_tree`、`mesa_budget`、`group_penalty`、`group_adjustment`、`pu_f1`、`query_accuracy`、`query_yield`、`overlap_auc`、`diffusion_weight`、`guidance_curve`、`fid_progress`、`rbu_sweep`、`budget_prior`、`exemplar_sweep`、`learning`、`budget`
+- **跨数据集统计**：`mc_clean_counts`、`mc_noisy_counts`、`simple_fone`、`simple_mcc`、`simple_sweep`、`climb_inventory`、`climb_robust`、`rb_radar`、`rb_energy`、`pa_correlation`、`series_leaders`、`series_ranks`、`series_groups`、`vus_pair`、`rank_entropy`、`pblo_significance`、`chre_box`、`pairwise`、`win_matrix`、`win_stack`、`posthoc_pair`、`nb_outcomes`、`type_ranks`、`ablation`、`rankmap`、`cd`、`holm`
+- **采样与类重叠**：`mc_orbits`、`mc_binary`、`mc_decomposition`、`mc_comparison`、`mc_clean_counts`、`mc_noise`、`mc_noisy_counts`、`simple_shapes`、`simple_fone`、`simple_mcc`、`simple_sweep`、`phoneme_diversity`、`absolute_distance`、`rb_radar`、`rb_energy`、`rb_spheres`、`rb_regions`、`rb_methods`、`pblo_density`、`pblo_marginal`、`pblo_sensitivity`、`rbu_field`、`difficulty`、`chre_samples`、`diversity`、`minority_field`、`smote_tree`、`smote_recall`、`sampler_panels`、`am_risk`、`hardness_bins`、`overlap_auc`、`minority_types`、`rbu_sweep`、`nb_outcomes`、`type_ranks`、`budget_prior`、`sampling_cost`、`stage_balance`、`samples`、`boundary`、`marginal`、`overlap`、`sensitivity`
+- **长尾多分类**：`mc_decomposition`、`mc_affected`、`climb_inventory`、`instance_ranks`、`image_tail`、`instance_thresholds`、`ap_windows`、`weight_gradients`、`logit_balance`、`effective_n`、`phase_error`、`weight_norm`、`class_confusion`、`lt_grid`、`lt_average`、`expert_usage`、`class_mass`、`class_accuracy`、`incremental`、`head_sampler`、`graph_margin`、`ood_errors`、`ood_adapt`、`aggregate_accuracy`、`query_tail`、`replay_gradients`、`fid_gain`、`fid_by_class`、`exemplar_sweep`、`lws_weights`、`tail`、`shot`
 - **长尾生成模型**：`generated_mix`、`diffusion_field`、`fid_gain`、`diffusion_weight`、`guidance_curve`、`fid_by_class`、`fid_progress`
-- **集成与专家模型**：`pairwise`、`cost_tradeoff`、`win_matrix`、`climb_runtime`、`expert_usage`、`win_stack`、`kappa_plane`、`mesa_budget`、`hardness_bins`、`overlap_auc`、`budget`
+- **集成与专家模型**：`climb_robust`、`climb_fone_time`、`climb_bac_time`、`pairwise`、`cost_tradeoff`、`win_matrix`、`climb_runtime`、`expert_usage`、`win_stack`、`kappa_plane`、`mesa_budget`、`hardness_bins`、`overlap_auc`、`budget`
 
 ## 论文索引
 
@@ -65,7 +65,7 @@
 | `cbgan` | [Class Balancing GAN with a Classifier in the Loop](https://proceedings.mlr.press/v161/rangwani21a/rangwani21a.pdf)<br>Rangwani et al. · UAI 2021 | `generated_mix` | 无 |
 | `chre` | [Contribution-based imbalanced hybrid resampling ensemble](https://doi.org/10.1016/j.patcog.2025.111553)<br>Zhao et al. · Pattern Recognition 2025 | `chre_samples`、`chre_box`、`noise_auc`、`noise_kde` | 无 |
 | `cilhe` | [Gradient Reweighting: Towards Imbalanced Class-Incremental Learning](https://arxiv.org/pdf/2402.18528)<br>He & Zhu · CVPR 2024 | `replay_gradients` | 无 |
-| `climb` | [CLIMB: Class-imbalanced Learning Benchmark on Tabular Data](https://proceedings.neurips.cc/paper_files/paper/2025/file/45ee52e746c65e5e60205bedf2d18386-Paper-Datasets_and_Benchmarks_Track.pdf)<br>Liu et al. · NeurIPS · Datasets and Benchmarks 2025 | `win_matrix`、`climb_runtime` | 无 |
+| `climb` | [CLIMB: Class-imbalanced Learning Benchmark on Tabular Data](https://proceedings.neurips.cc/paper_files/paper/2025/file/45ee52e746c65e5e60205bedf2d18386-Paper-Datasets_and_Benchmarks_Track.pdf) · [作者代码与结果](https://github.com/ZhiningLiu1998/imbalanced-ensemble/blob/58faeb44ece1a791120f288de3b51a186204905b/imbens/datasets/_openml_datainfo.csv)<br>Liu et al. · NeurIPS · Datasets and Benchmarks 2025 | `climb_inventory`、`climb_robust`、`climb_fone_time`、`climb_bac_time`、`win_matrix`、`climb_runtime` | 无 |
 | `coral` | [CORAL: Disentangling Latent Representations in Long-Tailed Diffusion](https://arxiv.org/pdf/2506.15933v2)<br>Rodriguez et al. · NeurIPS 2025 | `fid_by_class` | 无 |
 | `cost` | [Training Cost-Sensitive Neural Networks with Methods Addressing the Class Imbalance Problem](https://www.lamda.nju.edu.cn/publication/tkde06.pdf)<br>Zhou & Liu · IEEE TKDE 2006 | `cost_curve` | 无 |
 | `darp` | [Distribution Aligning Refinery of Pseudo-label for Imbalanced Semi-supervised Learning](https://proceedings.neurips.cc/paper_files/paper/2020/file/a7968b4339a1b85b7dbdb362dc44f9c4-Paper.pdf)<br>Kim et al. · NeurIPS 2020 | `soft_pseudo` | 无 |
@@ -96,6 +96,7 @@
 | `ltcil` | [Long-Tailed Class Incremental Learning](https://www.ecva.net/papers/eccv_2022/papers_ECCV/papers/136930486.pdf)<br>Liu et al. · ECCV 2022 | `incremental`、`exemplar_sweep`、`lws_weights` | 无 |
 | `ltgen` | [Principled Long-Tailed Generative Modeling via Diffusion Models](https://proceedings.neurips.cc/paper_files/paper/2025/file/9ff5493d7d4a4b4002d67738237abd5b-Paper-Conference.pdf)<br>Das et al. · NeurIPS 2025 | `diffusion_field` | 无 |
 | `lvis` | [LVIS: A Dataset for Large Vocabulary Instance Segmentation](https://arxiv.org/pdf/1908.03195)<br>Gupta et al. · CVPR 2019 | `object_centers`、`image_cardinality`、`instance_ranks`、`mask_scale`、`mask_agreement`、`category_growth`、`subset_mix`、`evaluation_caps`、`mask_budget`、`ap_subset` | 无 |
+| `mcccr` | [Combined Cleaning and Resampling Algorithm for Multi-Class Imbalanced Data with Label Noise](https://arxiv.org/pdf/2004.03406) · [作者代码与结果](https://github.com/michalkoziarski/MC-CCR/tree/94f9395ceec18738a538f21c7ecd8b120661bf4a)<br>Koziarski et al. · Knowledge-Based Systems 2020 | `mc_orbits`、`mc_binary`、`mc_decomposition`、`mc_comparison`、`mc_clean_counts`、`mc_noise`、`mc_noisy_counts`、`mc_affected` | 无 |
 | `mesa` | [MESA: Boost Ensemble Imbalanced Learning with MEta-SAmpler](https://proceedings.neurips.cc/paper/2020/file/a64bd53139f71961c5c31a9af03d775e-Paper.pdf)<br>Liu et al. · NeurIPS 2020 | `mesa_budget` | `budget` |
 | `mltext` | [Balancing Methods for Multi-label Text Classification with Long-Tailed Class Distribution](https://aclanthology.org/2021.emnlp-main.643.pdf)<br>Huang et al. · EMNLP 2021 | `text_cooccurrence` | 无 |
 | `nnpu` | [Positive-Unlabeled Learning with Non-Negative Risk Estimator](https://proceedings.neurips.cc/paper/2017/file/7cce53cf90577442771720a370c3c723-Paper.pdf)<br>Kiryo et al. · NeurIPS 2017 | `pu_risk` | 无 |
@@ -108,7 +109,7 @@
 | `pr` | [The Relationship Between Precision-Recall and ROC Curves](https://mark.goadrich.com/articles/davisgoadrichpr.pdf)<br>Davis & Goadrich · ICML 2006 | `paired_roc_pr` | `pr`、`roc` |
 | `prg` | [Precision-Recall-Gain Curves: PR Analysis Done Right](https://proceedings.neurips.cc/paper/2015/file/33e8075e9970de0cfea955afd4644bb2-Paper.pdf)<br>Flach & Kull · NeurIPS 2015 | `pr_gain` | 无 |
 | `ranksim` | [RankSim: Ranking Similarity Regularization for Deep Imbalanced Regression](https://proceedings.mlr.press/v162/gong22a/gong22a.pdf) · [作者代码与结果](https://github.com/BorealisAI/ranksim-imbalanced-regression/tree/9e1c862906e9c4c699803e0fece8b843ba6f3bc2/imdb-wiki-dir)<br>Gong et al. · ICML 2022 | `rank_zero_gain`、`rank_matrices` | 无 |
-| `rbccr` | [RB-CCR: Radial-Based Combined Cleaning and Resampling algorithm for imbalanced data classification](https://arxiv.org/pdf/2105.04009)<br>Koziarski et al. · Machine Learning 2021 | `minority_field` | 无 |
+| `rbccr` | [RB-CCR: Radial-Based Combined Cleaning and Resampling algorithm for imbalanced data classification](https://arxiv.org/pdf/2105.04009) · [作者代码与结果](https://github.com/michalkoziarski/RB-CCR/tree/198b79df02c4df1ce37ce0e2cad070a7c582990c)<br>Koziarski et al. · Machine Learning 2021 | `rb_radar`、`rb_energy`、`rb_spheres`、`rb_regions`、`rb_methods`、`minority_field` | 无 |
 | `rbu` | [Radial-Based Undersampling for Imbalanced Data Classification](https://arxiv.org/pdf/1906.00452) · [作者代码与结果](https://github.com/michalkoziarski/RBU/tree/a2eb82d2fdb8eb205b829070a0ce3790220ddab6)<br>Koziarski · Pattern Recognition 2020 | `rbu_field`、`minority_types`、`rbu_sweep`、`nb_outcomes`、`type_ranks` | 无 |
 | `ren` | [Learning to Reweight Examples for Robust Deep Learning](https://proceedings.mlr.press/v80/ren18a/ren18a.pdf)<br>Ren et al. · ICML 2018 | `majority_error` | 无 |
 | `renode` | [Topology-Imbalance Learning for Semi-Supervised Node Classification](https://proceedings.neurips.cc/paper_files/paper/2021/file/fa7cdfad1a5aaf8370ebeda47a1ff1c3-Paper.pdf)<br>Chen et al. · NeurIPS 2021 | `topology_sweep` | 无 |
@@ -116,9 +117,10 @@
 | `ride` | [Long-Tailed Recognition by Routing Diverse Distribution-Aware Experts](https://arxiv.org/pdf/2010.01809)<br>Wang et al. · ICLR 2021 | `expert_usage` | 无 |
 | `rigor` | [Towards a Rigorous Evaluation of Time-Series Anomaly Detection](https://cdn.aaai.org/ojs/20680/20680-13-24693-1-2-20220628.pdf)<br>Kim et al. · AAAI 2022 | `pa_trace`、`pa_sweep`、`pa_correlation`、`uniform_pa`、`window_fone` | 无 |
 | `sagawa` | [An Investigation of Why Overparameterization Exacerbates Spurious Correlations](https://proceedings.mlr.press/v119/sagawa20a/sagawa20a.pdf)<br>Sagawa et al. · ICML 2020 | `worst_group` | 无 |
-| `sakho` | [Do We Need Rebalancing Strategies? A Theoretical and Empirical Study Around SMOTE and Its Variants](https://raw.githubusercontent.com/mlresearch/v300/main/assets/sakho26a/sakho26a.pdf)<br>Sakho et al. · AISTATS 2026 | `diversity` | 无 |
+| `sakho` | [Do We Need Rebalancing Strategies? A Theoretical and Empirical Study Around SMOTE and Its Variants](https://raw.githubusercontent.com/mlresearch/v300/main/assets/sakho26a/sakho26a.pdf) · [作者代码与结果](https://github.com/artefactory/smote_strategies_study/tree/476f902a7aafbea99432d0ac5de95509e2ff275a)<br>Sakho et al. · AISTATS 2026 | `phoneme_diversity`、`absolute_distance`、`diversity` | 无 |
 | `seesaw` | [Seesaw Loss for Long-Tailed Instance Segmentation](https://arxiv.org/pdf/2008.10032)<br>Wang et al. · CVPR 2021 | `logit_balance` | 无 |
 | `segcal` | [Distribution-Aware Margin Calibration for Semantic Segmentation in Images](https://arxiv.org/pdf/2112.11554)<br>Yu et al. · IJCV 2022 | `segmentation` | 无 |
+| `simplesmote` | [Simplicial SMOTE: Oversampling Solution to the Imbalanced Learning Problem](https://arxiv.org/pdf/2503.03418) · [作者代码与结果](https://github.com/av-savchenko/simplical-smote/tree/ce709778fd9ab646e554f800de1a7556ba6fd9af)<br>Kachan et al. · KDD 2025 | `simple_shapes`、`simple_fone`、`simple_mcc`、`simple_sweep` | 无 |
 | `smote` | [SMOTE: Synthetic Minority Over-sampling Technique](https://arxiv.org/pdf/1106.1813)<br>Chawla et al. · JAIR 2002 | `smote_tree`、`smote_recall` | `samples`、`boundary` |
 | `soup` | [LT-Soups: Bridging Head and Tail Classes via Subsampled Model Soups](https://proceedings.neurips.cc/paper_files/paper/2025/file/6dddcff5b115b40c998a08fbd1cea4d7-Paper-Conference.pdf)<br>Aminbeidokhti et al. · NeurIPS 2025 | `lt_grid`、`lt_average` | 无 |
 | `spe` | [Self-Paced Ensemble for Highly Imbalanced Massive Data Classification](https://conferences.computer.org/icde/2020/pdfs/ICDE2020-5acyuqhpJ6L9P042wmjY1p/290300a841/290300a841.pdf)<br>Liu et al. · ICDE 2020 | `hardness_bins`、`overlap_auc` | 无 |
@@ -135,6 +137,100 @@
 | `wei` | [Towards Realistic Long-Tailed Semi-Supervised Learning: Consistency Is All You Need](https://palm.seu.edu.cn/weit/paper/CVPR2023_ACR.pdf)<br>Wei et al. · CVPR 2023 | `prior_path`、`ssl_test` | `confusion` |
 | `weiss00` | [A Quantitative Study of Small Disjuncts](https://cdn.aaai.org/AAAI/2000/AAAI00-102.pdf)<br>Weiss & Hirsh · AAAI 2000 | `disjunct_bins`、`error_concentration` | 无 |
 | `weiss95` | [Learning with Rare Cases and Small Disjuncts](https://storm.cis.fordham.edu/gweiss/papers/ml95.pdf)<br>Weiss · ICML 1995 | `rule_coverage` | 无 |
+
+## 采样与重叠
+
+| 问题与模板 | 依据 | CSV 表头 |
+|---|---|---|
+| 多数类进入作用球后，扩展代价与平移方向怎样变化？<br>`mc_orbits` | 正式论文对照<br>[Koziarski et al. · Knowledge-Based Systems 2020 · Fig. 1 · PDF p. 5](https://arxiv.org/pdf/2004.03406#page=5) | `id role x y radius` |
+| 多个作用球同时覆盖一个多数类点时，各平移怎样合成？<br>`mc_binary` | 正式论文对照<br>[Koziarski et al. · Knowledge-Based Systems 2020 · Fig. 2 · PDF p. 7](https://arxiv.org/pdf/2004.03406#page=7) | `id role x y radius` |
+| 如何合并两个较大类，又不丢失被临时排除的类别和未抽中的行？<br>`mc_decomposition` | 正式论文对照<br>[Koziarski et al. · Knowledge-Based Systems 2020 · Fig. 3 · PDF p. 7](https://arxiv.org/pdf/2004.03406#page=7) | `id role x y selected dx dy` |
+| 在同一带噪背景上，叠加点是否进入了多数类密集区？<br>`mc_comparison` | 正式论文对照<br>[Koziarski et al. · Knowledge-Based Systems 2020 · Fig. 4 · PDF p. 8](https://arxiv.org/pdf/2004.03406#page=8) | `method id role x y` |
+| 相同失衡比下，少数类呈弯月、螺旋或环形时，全局插值会跨越哪些区域？<br>`simple_shapes` | 正式论文对照<br>[Kachan et al. · KDD 2025 · Fig. 3 · PDF p. 5](https://arxiv.org/pdf/2503.03418#page=5) | `shape id role x y` |
+| 放大邻域后，插值点能否覆盖未参与插值的少数类子样本？<br>`phoneme_diversity` | 正式论文对照<br>[Sakho et al. · AISTATS 2026 · Fig. 2 · PDF p. 17](https://raw.githubusercontent.com/mlresearch/v300/main/assets/sakho26a/sakho26a.pdf#page=17) | `n rule repeat m synthetic_dist fresh_dist` |
+| 随原始点数增加，新点到最近原点的距离怎样收缩？<br>`absolute_distance` | 正式论文对照<br>[Sakho et al. · AISTATS 2026 · Fig. 3 · PDF p. 17](https://raw.githubusercontent.com/mlresearch/v300/main/assets/sakho26a/sakho26a.pdf#page=17) | `n rule repeat m synthetic_dist [fresh_dist]` |
+| 种子附近的多数类移动后，作用半径与新增点覆盖如何变化？<br>`rb_spheres` | 正式论文对照<br>[Koziarski et al. · Machine Learning 2021 · Fig. 4 · PDF p. 8](https://arxiv.org/pdf/2105.04009#page=8) | `energy id role x y radius` |
+| 作用半径不变时，按少数类势高低限定候选点会改变哪些填充区域？<br>`rb_regions` | 正式论文对照<br>[Koziarski et al. · Machine Learning 2021 · Fig. 5 · PDF p. 8](https://arxiv.org/pdf/2105.04009#page=8) | `region id role x y radius` |
+| 插值、局部势引导与联合清洗各自在少数簇之间留下哪些合成点？<br>`rb_methods` | 正式论文对照<br>[Koziarski et al. · Machine Learning 2021 · Fig. 7 · PDF p. 9](https://arxiv.org/pdf/2105.04009#page=9) | `method id role x y` |
+| 合成点落在原少数类附近，还是扩展到两类交界？<br>`pblo_density` | 本地稿件<br>PBLO · Fig. 4 · PDF p. 11 | `method role x y [gmean]` |
+| 哪些差异只沿某个投影方向出现？<br>`pblo_marginal` | 本地稿件<br>PBLO · Fig. 6 · PDF p. 17 | `method role x y` |
+| 不同核宽度下，哪些多数类样本会被优先删除？<br>`rbu_field` | 正式论文对照<br>[Koziarski · Pattern Recognition 2020 · Fig. 3 · PDF p. 6](https://arxiv.org/pdf/1906.00452#page=6) | `id role x y` |
+| 全局类别比例相近时，局部邻域有多难？<br>`difficulty` | 正式论文对照<br>[Koziarski · Pattern Recognition 2021 · Fig. 4 · PDF p. 7](https://arxiv.org/pdf/2104.08548#page=7) | `scenario id role x y` |
+| 哪些原始点保留下来，哪些是新生成的？<br>`chre_samples` | 正式论文对照<br>[Zhao et al. · Pattern Recognition 2025 · Fig. 4 · PDF p. 8](https://doi.org/10.1016/j.patcog.2025.111553) | `method role x y` |
+| 新点是否几乎复制了原始少数类？<br>`diversity` | 正式论文对照<br>[Sakho et al. · AISTATS 2026 · Fig. 1 · PDF p. 5](https://raw.githubusercontent.com/mlresearch/v300/main/assets/sakho26a/sakho26a.pdf#page=5) | `n rule repeat m synthetic_dist fresh_dist` |
+| 哪些区域真正受到少数类支持，核宽会改变判断吗？<br>`minority_field` | 正式论文对照<br>[Koziarski et al. · Machine Learning 2021 · Fig. 3 · PDF p. 8](https://arxiv.org/pdf/2105.04009#page=8) | `id role x y` |
+| 相同新增少数类数量下，复制和合成分别带来多大的决策树？<br>`smote_tree` | 正式论文对照<br>[Chawla et al. · JAIR 2002 · Fig. 4 · PDF p. 10](https://arxiv.org/pdf/1106.1813#page=10) | `method degree fold nodes` |
+| 增加合成点是否仍能提高未见少数类的召回？<br>`smote_recall` | 正式论文对照<br>[Chawla et al. · JAIR 2002 · Fig. 5 · PDF p. 11](https://arxiv.org/pdf/1106.1813#page=11) | `method degree fold minority_correct minority_total` |
+| 合成算法填充了哪些区域，哪些区域可能越过多数类？<br>`sampler_panels` | 正式论文对照<br>[Pourhabib et al. · JMLR 2015 · Fig. 1 · PDF p. 15](https://www.jmlr.org/papers/volume16/pourhabib15a/pourhabib15a.pdf#page=15) | `method id role x y` |
+| 不同自步因子下，容易样本和困难样本各保留多少、贡献多少总难度？<br>`hardness_bins` | 正式论文对照<br>[Liu et al. · ICDE 2020 · Fig. 3 · PDF p. 5](https://conferences.computer.org/icde/2020/pdfs/ICDE2020-5acyuqhpJ6L9P042wmjY1p/290300a841/290300a841.pdf#page=5) | `id hardness alpha0 alpha01 alpha_inf` |
+| 类别比例不变时，不同程度的重叠怎样影响集成测试表现？<br>`overlap_auc` | 正式论文对照<br>[Liu et al. · ICDE 2020 · Fig. 5 · PDF p. 7](https://conferences.computer.org/icde/2020/pdfs/ICDE2020-5acyuqhpJ6L9P042wmjY1p/290300a841/290300a841.pdf#page=7) | `cov method iteration aucprc majority_n minority_n` |
+| 相同的不平衡率下，安全、边界、稀少与离群少数样本各在哪里？<br>`minority_types` | 正式论文对照<br>[Koziarski · Pattern Recognition 2020 · Fig. 2 · PDF p. 4](https://arxiv.org/pdf/1906.00452#page=4) | `panel dataset space id role x y [same5]` |
+| 核宽度和欠采样比例分别影响哪些指标，分类器有何不同？<br>`rbu_sweep` | 正式论文对照<br>[Koziarski · Pattern Recognition 2020 · Fig. 4 · PDF p. 9](https://arxiv.org/pdf/1906.00452#page=9) | `dataset classifier fold sweep setting metric value` |
+| 在相同可用预算下，改变训练集类比例对错误率与 AUC 的影响是否相同？<br>`budget_prior` | 正式论文对照<br>[Weiss & Provost · JAIR 2003 · Figs. 4–5 · PDF p. 19](https://fosterprovost.com/wp-content/uploads/2019/07/Learning-when-training-data-are-costly.pdf#page=19) | `budget minority_pct natural_pct error_pct auc` |
+| 新样本落在哪里，哪些点被清洗？<br>`samples` | 通用改编<br>[Pourhabib et al. · JMLR 2015 · Fig. 1](https://www.jmlr.org/papers/volume16/pourhabib15a/pourhabib15a.pdf)<br>[Chawla et al. · JAIR 2002 · Fig. 3](https://arxiv.org/pdf/1106.1813) | `method role x y` |
+| 新增样本改变了哪一段边界？<br>`boundary` | 通用改编<br>[Chawla et al. · JAIR 2002 · Fig. 3](https://arxiv.org/pdf/1106.1813) | `method role x y score` |
+| 生成样本是否过度集中在某个特征区间？<br>`marginal` | 通用改编<br>[Pourhabib et al. · JMLR 2015 · Fig. 1](https://www.jmlr.org/papers/volume16/pourhabib15a/pourhabib15a.pdf) | `method role x y` |
+| 类别比例改变时，哪些数据集的重叠指标也发生变化？<br>`overlap` | 通用改编<br>[Ahmad et al. · NeurIPS 2025 · Figs. 2–4](https://proceedings.neurips.cc/paper_files/paper/2025/file/e715ad3d527e246af3ab286c3f3d367c-Paper-Conference.pdf) | `dataset ir_before ir_after r_before r_after` |
+
+## 跨数据集比较
+
+| 问题与模板 | 依据 | CSV 表头 |
+|---|---|---|
+| 无额外标签噪声时，每个分类器和指标分别有多少任务支持优势？<br>`mc_clean_counts` | 正式论文对照<br>[Koziarski et al. · Knowledge-Based Systems 2020 · Fig. 5 · PDF p. 11](https://arxiv.org/pdf/2004.03406#page=11) | `classifier metric baseline better unresolved worse` |
+| 跨训练标签噪声水平后，显著优于各基线的条件有多少？<br>`mc_noisy_counts` | 正式论文对照<br>[Koziarski et al. · Knowledge-Based Systems 2020 · Fig. 7 · PDF p. 15](https://arxiv.org/pdf/2004.03406#page=15) | `classifier metric baseline better unresolved worse` |
+| 方法在少数类 F1 上跨数据集的相对次序如何？<br>`simple_fone` | 正式论文对照<br>[Kachan et al. · KDD 2025 · Fig. 4 · PDF p. 7](https://arxiv.org/pdf/2503.03418#page=7)<br>[Kachan et al. · KDD 2025 · Fig. 5 · PDF p. 8](https://arxiv.org/pdf/2503.03418#page=8) | `dataset method metric value` |
+| 换成同时考虑混淆矩阵四个单元的 MCC，哪些方法仍排在前面？<br>`simple_mcc` | 正式论文对照<br>[Kachan et al. · KDD 2025 · Figs. 9–10 · PDF p. 14](https://arxiv.org/pdf/2503.03418#page=14) | `dataset method metric value` |
+| 一套基准究竟覆盖哪些样本规模、特征维度、偏斜程度和任务类型？<br>`climb_inventory` | 正式论文对照<br>[Liu et al. · NeurIPS · Datasets and Benchmarks 2025 · Fig. 2 · PDF p. 4](https://proceedings.neurips.cc/paper_files/paper/2025/file/45ee52e746c65e5e60205bedf2d18386-Paper-Datasets_and_Benchmarks_Track.pdf#page=4) | `dataset samples features ir target` |
+| 方法在召回、特异度和综合指标上的排名如何随分类器变化？<br>`rb_radar` | 正式论文对照<br>[Koziarski et al. · Machine Learning 2021 · Fig. 8 · PDF p. 17](https://arxiv.org/pdf/2105.04009#page=17) | `dataset fold classifier method metric value` |
+| 整体排序和相对指定方法的比较是否一致？<br>`pblo_significance` | 本地稿件<br>PBLO · Fig. 5(a,b) · PDF p. 16 | `dataset method value` |
+| 改善跨越了多少种数据集和分类器？<br>`chre_box` | 正式论文对照<br>[Zhao et al. · Pattern Recognition 2025 · Fig. 5 · PDF p. 12](https://doi.org/10.1016/j.patcog.2025.111553) | `dataset classifier method metric value` |
+| 哪些数据集上目标方法落后，差距有多大？<br>`pairwise` | 正式论文对照<br>[Zhao et al. · Pattern Recognition 2027 · Fig. 3 · PDF p. 7](https://doi.org/10.1016/j.patcog.2026.115232) | `dataset method value` |
+| 哪一类方法在更多数据集上严格胜过另一类？<br>`win_matrix` | 正式论文对照<br>[Liu et al. · NeurIPS · Datasets and Benchmarks 2025 · Fig. 5 · PDF p. 17](https://proceedings.neurips.cc/paper_files/paper/2025/file/45ee52e746c65e5e60205bedf2d18386-Paper-Datasets_and_Benchmarks_Track.pdf#page=17) | `dataset method family auprc` |
+| 固定对照相对各基线的优势是否依赖分类器？<br>`win_stack` | 正式论文对照<br>[Zhao et al. · Neurocomputing 2026 · Fig. 6 · PDF p. 23](https://doi.org/10.1016/j.neucom.2026.133891) | `dataset classifier control method outcome` |
+| 所有方法两两比较和只对照一个方法时，临界差分别是多少？<br>`posthoc_pair` | 正式论文对照<br>[Demšar · JMLR 2006 · Fig. 1(a,b) · PDF p. 16](https://www.jmlr.org/papers/volume7/demsar06a/demsar06a.pdf#page=16) | `dataset method rank` |
+| 同一欠采样对照在朴素贝叶斯下，对不同基线分别赢了几个数据集？<br>`nb_outcomes` | 正式论文对照<br>[Koziarski · Pattern Recognition 2020 · Fig. 5 · PDF p. 10](https://arxiv.org/pdf/1906.00452#page=10) | `dataset classifier method fold metric value` |
+| 平均排名是否掩盖某些数据集上的失败？<br>`rankmap` | 通用改编<br>[Demšar · JMLR 2006 · §3.2.2, Fig. 1](https://www.jmlr.org/papers/volume7/demsar06a/demsar06a.pdf)<br>[Pourhabib et al. · JMLR 2015 · Fig. 2](https://www.jmlr.org/papers/volume16/pourhabib15a/pourhabib15a.pdf) | `dataset method value` |
+| 所有方法两两比较，哪些秩差未超过临界差？<br>`cd` | 通用改编<br>[Demšar · JMLR 2006 · Fig. 1(a), §3.2.4](https://www.jmlr.org/papers/volume7/demsar06a/demsar06a.pdf) | `dataset method value` |
+| 只比较目标方法和各基线时，哪些差异值得关注？<br>`holm` | 通用改编<br>[Demšar · JMLR 2006 · §3.2.2, Fig. 1(b)](https://www.jmlr.org/papers/volume7/demsar06a/demsar06a.pdf) | `dataset method value` |
+
+## 噪声与稳健性
+
+| 问题与模板 | 依据 | CSV 表头 |
+|---|---|---|
+| 当训练标签按比例均匀翻转时，各任务的 CBA 如何变化？<br>`mc_noise` | 正式论文对照<br>[Koziarski et al. · Knowledge-Based Systems 2020 · Fig. 6 · PDF p. 14](https://arxiv.org/pdf/2004.03406#page=14) | `dataset method noise_pct cba` |
+| 当误标扩展到更多类别时，按五个非零噪声水平平均的识别能力怎样变化？<br>`mc_affected` | 正式论文对照<br>[Koziarski et al. · Knowledge-Based Systems 2020 · Fig. 8 · PDF p. 15](https://arxiv.org/pdf/2004.03406#page=15) | `method metric affected noise_pct value` |
+| 只改变一个困难因素时，各方法族对哪些扰动敏感？<br>`climb_robust` | 正式论文对照<br>[Liu et al. · NeurIPS · Datasets and Benchmarks 2025 · Fig. 4 · PDF p. 8](https://proceedings.neurips.cc/paper_files/paper/2025/file/45ee52e746c65e5e60205bedf2d18386-Paper-Datasets_and_Benchmarks_Track.pdf#page=8) | `dataset family method factor level auprc` |
+| 训练标签被污染后，测试性能下降多快？<br>`noise_auc` | 正式论文对照<br>[Zhao et al. · Pattern Recognition 2025 · Fig. 6 · PDF p. 12](https://doi.org/10.1016/j.patcog.2025.111553) | `dataset method noise auc` |
+| 样本贡献能否区分原少数类与被翻转的多数类？<br>`noise_kde` | 正式论文对照<br>[Zhao et al. · Pattern Recognition 2025 · Fig. 7 · PDF p. 13](https://doi.org/10.1016/j.patcog.2025.111553) | `dataset noise group id v` |
+| 多数类占比从 90% 变成 99.5% 时，错误率如何变化？<br>`majority_error` | 正式论文对照<br>[Ren et al. · ICML 2018 · Fig. 2 · PDF p. 6](https://proceedings.mlr.press/v80/ren18a/ren18a.pdf#page=6) | `method majority_share repeat error` |
+
+## 消融与参数
+
+| 问题与模板 | 依据 | CSV 表头 |
+|---|---|---|
+| 相对同一邻居数的 SMOTE，改变最大团大小会如何影响验证 F1？<br>`simple_sweep` | 正式论文对照<br>[Kachan et al. · KDD 2025 · Fig. 6 · PDF p. 10](https://arxiv.org/pdf/2503.03418#page=10)<br>[Kachan et al. · KDD 2025 · Fig. 7 · PDF p. 11](https://arxiv.org/pdf/2503.03418#page=11) | `dataset k p f1 smote_f1` |
+| 清洗能量提高时，哪类分类器的召回和特异度发生相反变化？<br>`rb_energy` | 正式论文对照<br>[Koziarski et al. · Machine Learning 2021 · Fig. 9 · PDF p. 25](https://arxiv.org/pdf/2105.04009#page=25) | `dataset fold classifier energy metric value` |
+| 目标不平衡率改变，三项指标分别变动多少？<br>`pblo_sensitivity` | 本地稿件<br>PBLO · Fig. 7 · PDF p. 18 | `dataset target_ir metric value` |
+| 去掉一个模块后，哪些数据集表现更好或更差？<br>`ablation` | 通用改编<br>[Ahmad et al. · NeurIPS 2025 · Fig. 4](https://proceedings.neurips.cc/paper_files/paper/2025/file/e715ad3d527e246af3ab286c3f3d367c-Paper-Conference.pdf) | `dataset method metric value` |
+| 不同目标比例下，性能相对基准变化多少？<br>`sensitivity` | 通用改编<br>[Cui et al. · CVPR 2019 · Fig. 5](https://arxiv.org/pdf/1901.05555)<br>[Avela & Ilmonen · JMLR 2026 · Fig. 2](https://jmlr.org/papers/volume27/24-0428/24-0428.pdf) | `unit series x value` |
+
+## 训练与成本
+
+| 问题与模板 | 依据 | CSV 表头 |
+|---|---|---|
+| 在不同原始 IR 档位，多花训练时间能换来更高的 Macro-F1 吗？<br>`climb_fone_time` | 正式论文对照<br>[Liu et al. · NeurIPS · Datasets and Benchmarks 2025 · Fig. 6 · PDF p. 21](https://proceedings.neurips.cc/paper_files/paper/2025/file/45ee52e746c65e5e60205bedf2d18386-Paper-Datasets_and_Benchmarks_Track.pdf#page=21) | `dataset ir method family seconds macro_f1` |
+| 在不同原始 IR 档位，多花训练时间能换来更高的 Balanced Accuracy 吗？<br>`climb_bac_time` | 正式论文对照<br>[Liu et al. · NeurIPS · Datasets and Benchmarks 2025 · Fig. 7 · PDF p. 21](https://proceedings.neurips.cc/paper_files/paper/2025/file/45ee52e746c65e5e60205bedf2d18386-Paper-Datasets_and_Benchmarks_Track.pdf#page=21) | `dataset ir method family seconds bac` |
+| 额外资源消耗换来了多少性能？<br>`cost_tradeoff` | 正式论文对照<br>[Zhao et al. · Pattern Recognition 2027 · Figs. 8–9 · PDF p. 10](https://doi.org/10.1016/j.patcog.2026.115232) | `dataset method gmean f1 mcc cost resource` |
+| 在不同 IR 条件下，运行时间和 AUPRC 怎样变化？<br>`climb_runtime` | 正式论文对照<br>[Liu et al. · NeurIPS · Datasets and Benchmarks 2025 · Fig. 3 · PDF p. 7](https://proceedings.neurips.cc/paper_files/paper/2025/file/45ee52e746c65e5e60205bedf2d18386-Paper-Datasets_and_Benchmarks_Track.pdf#page=7) | `dataset ir method family seconds auprc` |
+| 同一训练过程中训练和测试错误率如何分离？<br>`phase_error` | 正式论文对照<br>[Cao et al. · NeurIPS 2019 · Fig. 3 · PDF p. 9](https://arxiv.org/pdf/1906.07413#page=9) | `method epoch train_error test_error` |
+| 相同已见类别数下，按频次到达和随机到达的长尾任务有什么不同？<br>`incremental` | 正式论文对照<br>[Liu et al. · ECCV 2022 · Fig. 4 · PDF p. 9](https://www.ecva.net/papers/eccv_2022/papers_ECCV/papers/136930486.pdf#page=9) | `scenario method seen class correct total` |
+| 在各自实际消耗的样本预算上，哪些集成算法更快达到高 AUCPRC？<br>`mesa_budget` | 正式论文对照<br>[Liu et al. · NeurIPS 2020 · Fig. 4 · PDF p. 8](https://proceedings.neurips.cc/paper/2020/file/a64bd53139f71961c5c31a9af03d775e-Paper.pdf#page=8) | `dataset ir method instances repeat aucprc` |
+| 旧类回放与新类的样本数差异，是否对应于分类头梯度范数的差异？<br>`replay_gradients` | 正式论文对照<br>[He & Zhu · CVPR 2024 · Fig. 2 · PDF p. 3](https://arxiv.org/pdf/2402.18528#page=3) | `task class_index observation train_n grad_l2` |
+| 同一方法在三种到达顺序下，增加每类回放数都能提高表现吗？<br>`exemplar_sweep` | 正式论文对照<br>[Liu et al. · ECCV 2022 · Fig. 7 · PDF p. 12](https://www.ecva.net/papers/eccv_2022/papers_ECCV/papers/136930486.pdf#page=12) | `scenario method variant exemplars seen accuracy_pct` |
+| 最终学习到的分类头缩放系数如何随类别到达任务改变？<br>`lws_weights` | 正式论文对照<br>[Liu et al. · ECCV 2022 · Fig. 8 · PDF p. 13](https://www.ecva.net/papers/eccv_2022/papers_ECCV/papers/136930486.pdf#page=13) | `scenario class index introduced scale` |
+| 旧类别在后续回放中的正负 logit 梯度比和准确率怎样变化？<br>`task_gradients` | 正式论文对照<br>[Guo et al. · CVPR 2023 · Fig. 1 · PDF p. 4](https://www.cs.uic.edu/~liub/publications/CVPR-2023-Yidou-Guo.pdf#page=4) | `dataset origin task class pos_mean neg_mean correct total` |
+| 训练与验证表现何时开始分离？<br>`learning` | 通用改编<br>[Cao et al. · NeurIPS 2019 · Fig. 3](https://arxiv.org/pdf/1906.07413)<br>[Cui et al. · CVPR 2019 · Fig. 7](https://arxiv.org/pdf/1901.05555) | `unit series x value` |
+| 考虑重采样增加的训练量后，哪种方法更早达到目标性能？<br>`budget` | 通用改编<br>[Liu et al. · NeurIPS 2020 · Fig. 4](https://proceedings.neurips.cc/paper/2020/file/a64bd53139f71961c5c31a9af03d775e-Paper.pdf) | `unit series x value` |
 
 ## 时序异常
 
@@ -182,77 +278,6 @@
 | 权重日程不同，训练轨迹接近时验证趋势是否也一致？<br>`dice_schedule` | 正式论文对照<br>[Kervadec et al. · Medical Image Analysis 2021 · Fig. 7 · PDF p. 18](https://arxiv.org/pdf/1812.07032#page=18) | `phase strategy epoch dsc` |
 | 哪些类别的正样本梯度被大量负例淹没？<br>`gradient_ratio` | 正式论文对照<br>[Tan et al. · CVPR 2021 · Fig. 2 · PDF p. 7](https://arxiv.org/pdf/2012.08548#page=7) | `method step class train_n pos_abs neg_abs` |
 | 不同优化目标下训练与验证差距是否扩大？<br>`segmentation` | 正式论文对照<br>[Yu et al. · IJCV 2022 · Fig. 2 · PDF p. 8](https://arxiv.org/pdf/2112.11554#page=8) | `method epoch train_miou val_miou train_loss val_loss` |
-
-## 采样与重叠
-
-| 问题与模板 | 依据 | CSV 表头 |
-|---|---|---|
-| 合成点落在原少数类附近，还是扩展到两类交界？<br>`pblo_density` | 本地稿件<br>PBLO · Fig. 4 · PDF p. 11 | `method role x y [gmean]` |
-| 哪些差异只沿某个投影方向出现？<br>`pblo_marginal` | 本地稿件<br>PBLO · Fig. 6 · PDF p. 17 | `method role x y` |
-| 不同核宽度下，哪些多数类样本会被优先删除？<br>`rbu_field` | 正式论文对照<br>[Koziarski · Pattern Recognition 2020 · Fig. 3 · PDF p. 6](https://arxiv.org/pdf/1906.00452#page=6) | `id role x y` |
-| 全局类别比例相近时，局部邻域有多难？<br>`difficulty` | 正式论文对照<br>[Koziarski · Pattern Recognition 2021 · Fig. 4 · PDF p. 7](https://arxiv.org/pdf/2104.08548#page=7) | `scenario id role x y` |
-| 哪些原始点保留下来，哪些是新生成的？<br>`chre_samples` | 正式论文对照<br>[Zhao et al. · Pattern Recognition 2025 · Fig. 4 · PDF p. 8](https://doi.org/10.1016/j.patcog.2025.111553) | `method role x y` |
-| 新点是否几乎复制了原始少数类？<br>`diversity` | 正式论文对照<br>[Sakho et al. · AISTATS 2026 · Fig. 1 · PDF p. 5](https://raw.githubusercontent.com/mlresearch/v300/main/assets/sakho26a/sakho26a.pdf#page=5) | `n rule repeat m synthetic_dist fresh_dist` |
-| 哪些区域真正受到少数类支持，核宽会改变判断吗？<br>`minority_field` | 正式论文对照<br>[Koziarski et al. · Machine Learning 2021 · Fig. 3 · PDF p. 8](https://arxiv.org/pdf/2105.04009#page=8) | `id role x y` |
-| 相同新增少数类数量下，复制和合成分别带来多大的决策树？<br>`smote_tree` | 正式论文对照<br>[Chawla et al. · JAIR 2002 · Fig. 4 · PDF p. 10](https://arxiv.org/pdf/1106.1813#page=10) | `method degree fold nodes` |
-| 增加合成点是否仍能提高未见少数类的召回？<br>`smote_recall` | 正式论文对照<br>[Chawla et al. · JAIR 2002 · Fig. 5 · PDF p. 11](https://arxiv.org/pdf/1106.1813#page=11) | `method degree fold minority_correct minority_total` |
-| 合成算法填充了哪些区域，哪些区域可能越过多数类？<br>`sampler_panels` | 正式论文对照<br>[Pourhabib et al. · JMLR 2015 · Fig. 1 · PDF p. 15](https://www.jmlr.org/papers/volume16/pourhabib15a/pourhabib15a.pdf#page=15) | `method id role x y` |
-| 不同自步因子下，容易样本和困难样本各保留多少、贡献多少总难度？<br>`hardness_bins` | 正式论文对照<br>[Liu et al. · ICDE 2020 · Fig. 3 · PDF p. 5](https://conferences.computer.org/icde/2020/pdfs/ICDE2020-5acyuqhpJ6L9P042wmjY1p/290300a841/290300a841.pdf#page=5) | `id hardness alpha0 alpha01 alpha_inf` |
-| 类别比例不变时，不同程度的重叠怎样影响集成测试表现？<br>`overlap_auc` | 正式论文对照<br>[Liu et al. · ICDE 2020 · Fig. 5 · PDF p. 7](https://conferences.computer.org/icde/2020/pdfs/ICDE2020-5acyuqhpJ6L9P042wmjY1p/290300a841/290300a841.pdf#page=7) | `cov method iteration aucprc majority_n minority_n` |
-| 相同的不平衡率下，安全、边界、稀少与离群少数样本各在哪里？<br>`minority_types` | 正式论文对照<br>[Koziarski · Pattern Recognition 2020 · Fig. 2 · PDF p. 4](https://arxiv.org/pdf/1906.00452#page=4) | `panel dataset space id role x y [same5]` |
-| 核宽度和欠采样比例分别影响哪些指标，分类器有何不同？<br>`rbu_sweep` | 正式论文对照<br>[Koziarski · Pattern Recognition 2020 · Fig. 4 · PDF p. 9](https://arxiv.org/pdf/1906.00452#page=9) | `dataset classifier fold sweep setting metric value` |
-| 在相同可用预算下，改变训练集类比例对错误率与 AUC 的影响是否相同？<br>`budget_prior` | 正式论文对照<br>[Weiss & Provost · JAIR 2003 · Figs. 4–5 · PDF p. 19](https://fosterprovost.com/wp-content/uploads/2019/07/Learning-when-training-data-are-costly.pdf#page=19) | `budget minority_pct natural_pct error_pct auc` |
-| 新样本落在哪里，哪些点被清洗？<br>`samples` | 通用改编<br>[Pourhabib et al. · JMLR 2015 · Fig. 1](https://www.jmlr.org/papers/volume16/pourhabib15a/pourhabib15a.pdf)<br>[Chawla et al. · JAIR 2002 · Fig. 3](https://arxiv.org/pdf/1106.1813) | `method role x y` |
-| 新增样本改变了哪一段边界？<br>`boundary` | 通用改编<br>[Chawla et al. · JAIR 2002 · Fig. 3](https://arxiv.org/pdf/1106.1813) | `method role x y score` |
-| 生成样本是否过度集中在某个特征区间？<br>`marginal` | 通用改编<br>[Pourhabib et al. · JMLR 2015 · Fig. 1](https://www.jmlr.org/papers/volume16/pourhabib15a/pourhabib15a.pdf) | `method role x y` |
-| 类别比例改变时，哪些数据集的重叠指标也发生变化？<br>`overlap` | 通用改编<br>[Ahmad et al. · NeurIPS 2025 · Figs. 2–4](https://proceedings.neurips.cc/paper_files/paper/2025/file/e715ad3d527e246af3ab286c3f3d367c-Paper-Conference.pdf) | `dataset ir_before ir_after r_before r_after` |
-
-## 跨数据集比较
-
-| 问题与模板 | 依据 | CSV 表头 |
-|---|---|---|
-| 整体排序和相对指定方法的比较是否一致？<br>`pblo_significance` | 本地稿件<br>PBLO · Fig. 5(a,b) · PDF p. 16 | `dataset method value` |
-| 改善跨越了多少种数据集和分类器？<br>`chre_box` | 正式论文对照<br>[Zhao et al. · Pattern Recognition 2025 · Fig. 5 · PDF p. 12](https://doi.org/10.1016/j.patcog.2025.111553) | `dataset classifier method metric value` |
-| 哪些数据集上目标方法落后，差距有多大？<br>`pairwise` | 正式论文对照<br>[Zhao et al. · Pattern Recognition 2027 · Fig. 3 · PDF p. 7](https://doi.org/10.1016/j.patcog.2026.115232) | `dataset method value` |
-| 哪一类方法在更多数据集上严格胜过另一类？<br>`win_matrix` | 正式论文对照<br>[Liu et al. · NeurIPS · Datasets and Benchmarks 2025 · Fig. 5 · PDF p. 17](https://proceedings.neurips.cc/paper_files/paper/2025/file/45ee52e746c65e5e60205bedf2d18386-Paper-Datasets_and_Benchmarks_Track.pdf#page=17) | `dataset method family auprc` |
-| 固定对照相对各基线的优势是否依赖分类器？<br>`win_stack` | 正式论文对照<br>[Zhao et al. · Neurocomputing 2026 · Fig. 6 · PDF p. 23](https://doi.org/10.1016/j.neucom.2026.133891) | `dataset classifier control method outcome` |
-| 所有方法两两比较和只对照一个方法时，临界差分别是多少？<br>`posthoc_pair` | 正式论文对照<br>[Demšar · JMLR 2006 · Fig. 1(a,b) · PDF p. 16](https://www.jmlr.org/papers/volume7/demsar06a/demsar06a.pdf#page=16) | `dataset method rank` |
-| 同一欠采样对照在朴素贝叶斯下，对不同基线分别赢了几个数据集？<br>`nb_outcomes` | 正式论文对照<br>[Koziarski · Pattern Recognition 2020 · Fig. 5 · PDF p. 10](https://arxiv.org/pdf/1906.00452#page=10) | `dataset classifier method fold metric value` |
-| 平均排名是否掩盖某些数据集上的失败？<br>`rankmap` | 通用改编<br>[Demšar · JMLR 2006 · §3.2.2, Fig. 1](https://www.jmlr.org/papers/volume7/demsar06a/demsar06a.pdf)<br>[Pourhabib et al. · JMLR 2015 · Fig. 2](https://www.jmlr.org/papers/volume16/pourhabib15a/pourhabib15a.pdf) | `dataset method value` |
-| 所有方法两两比较，哪些秩差未超过临界差？<br>`cd` | 通用改编<br>[Demšar · JMLR 2006 · Fig. 1(a), §3.2.4](https://www.jmlr.org/papers/volume7/demsar06a/demsar06a.pdf) | `dataset method value` |
-| 只比较目标方法和各基线时，哪些差异值得关注？<br>`holm` | 通用改编<br>[Demšar · JMLR 2006 · §3.2.2, Fig. 1(b)](https://www.jmlr.org/papers/volume7/demsar06a/demsar06a.pdf) | `dataset method value` |
-
-## 消融与参数
-
-| 问题与模板 | 依据 | CSV 表头 |
-|---|---|---|
-| 目标不平衡率改变，三项指标分别变动多少？<br>`pblo_sensitivity` | 本地稿件<br>PBLO · Fig. 7 · PDF p. 18 | `dataset target_ir metric value` |
-| 去掉一个模块后，哪些数据集表现更好或更差？<br>`ablation` | 通用改编<br>[Ahmad et al. · NeurIPS 2025 · Fig. 4](https://proceedings.neurips.cc/paper_files/paper/2025/file/e715ad3d527e246af3ab286c3f3d367c-Paper-Conference.pdf) | `dataset method metric value` |
-| 不同目标比例下，性能相对基准变化多少？<br>`sensitivity` | 通用改编<br>[Cui et al. · CVPR 2019 · Fig. 5](https://arxiv.org/pdf/1901.05555)<br>[Avela & Ilmonen · JMLR 2026 · Fig. 2](https://jmlr.org/papers/volume27/24-0428/24-0428.pdf) | `unit series x value` |
-
-## 噪声与稳健性
-
-| 问题与模板 | 依据 | CSV 表头 |
-|---|---|---|
-| 训练标签被污染后，测试性能下降多快？<br>`noise_auc` | 正式论文对照<br>[Zhao et al. · Pattern Recognition 2025 · Fig. 6 · PDF p. 12](https://doi.org/10.1016/j.patcog.2025.111553) | `dataset method noise auc` |
-| 样本贡献能否区分原少数类与被翻转的多数类？<br>`noise_kde` | 正式论文对照<br>[Zhao et al. · Pattern Recognition 2025 · Fig. 7 · PDF p. 13](https://doi.org/10.1016/j.patcog.2025.111553) | `dataset noise group id v` |
-| 多数类占比从 90% 变成 99.5% 时，错误率如何变化？<br>`majority_error` | 正式论文对照<br>[Ren et al. · ICML 2018 · Fig. 2 · PDF p. 6](https://proceedings.mlr.press/v80/ren18a/ren18a.pdf#page=6) | `method majority_share repeat error` |
-
-## 训练与成本
-
-| 问题与模板 | 依据 | CSV 表头 |
-|---|---|---|
-| 额外资源消耗换来了多少性能？<br>`cost_tradeoff` | 正式论文对照<br>[Zhao et al. · Pattern Recognition 2027 · Figs. 8–9 · PDF p. 10](https://doi.org/10.1016/j.patcog.2026.115232) | `dataset method gmean f1 mcc cost resource` |
-| 在不同 IR 条件下，运行时间和 AUPRC 怎样变化？<br>`climb_runtime` | 正式论文对照<br>[Liu et al. · NeurIPS · Datasets and Benchmarks 2025 · Fig. 3 · PDF p. 7](https://proceedings.neurips.cc/paper_files/paper/2025/file/45ee52e746c65e5e60205bedf2d18386-Paper-Datasets_and_Benchmarks_Track.pdf#page=7) | `dataset ir method family seconds auprc` |
-| 同一训练过程中训练和测试错误率如何分离？<br>`phase_error` | 正式论文对照<br>[Cao et al. · NeurIPS 2019 · Fig. 3 · PDF p. 9](https://arxiv.org/pdf/1906.07413#page=9) | `method epoch train_error test_error` |
-| 相同已见类别数下，按频次到达和随机到达的长尾任务有什么不同？<br>`incremental` | 正式论文对照<br>[Liu et al. · ECCV 2022 · Fig. 4 · PDF p. 9](https://www.ecva.net/papers/eccv_2022/papers_ECCV/papers/136930486.pdf#page=9) | `scenario method seen class correct total` |
-| 在各自实际消耗的样本预算上，哪些集成算法更快达到高 AUCPRC？<br>`mesa_budget` | 正式论文对照<br>[Liu et al. · NeurIPS 2020 · Fig. 4 · PDF p. 8](https://proceedings.neurips.cc/paper/2020/file/a64bd53139f71961c5c31a9af03d775e-Paper.pdf#page=8) | `dataset ir method instances repeat aucprc` |
-| 旧类回放与新类的样本数差异，是否对应于分类头梯度范数的差异？<br>`replay_gradients` | 正式论文对照<br>[He & Zhu · CVPR 2024 · Fig. 2 · PDF p. 3](https://arxiv.org/pdf/2402.18528#page=3) | `task class_index observation train_n grad_l2` |
-| 同一方法在三种到达顺序下，增加每类回放数都能提高表现吗？<br>`exemplar_sweep` | 正式论文对照<br>[Liu et al. · ECCV 2022 · Fig. 7 · PDF p. 12](https://www.ecva.net/papers/eccv_2022/papers_ECCV/papers/136930486.pdf#page=12) | `scenario method variant exemplars seen accuracy_pct` |
-| 最终学习到的分类头缩放系数如何随类别到达任务改变？<br>`lws_weights` | 正式论文对照<br>[Liu et al. · ECCV 2022 · Fig. 8 · PDF p. 13](https://www.ecva.net/papers/eccv_2022/papers_ECCV/papers/136930486.pdf#page=13) | `scenario class index introduced scale` |
-| 旧类别在后续回放中的正负 logit 梯度比和准确率怎样变化？<br>`task_gradients` | 正式论文对照<br>[Guo et al. · CVPR 2023 · Fig. 1 · PDF p. 4](https://www.cs.uic.edu/~liub/publications/CVPR-2023-Yidou-Guo.pdf#page=4) | `dataset origin task class pos_mean neg_mean correct total` |
-| 训练与验证表现何时开始分离？<br>`learning` | 通用改编<br>[Cao et al. · NeurIPS 2019 · Fig. 3](https://arxiv.org/pdf/1906.07413)<br>[Cui et al. · CVPR 2019 · Fig. 7](https://arxiv.org/pdf/1901.05555) | `unit series x value` |
-| 考虑重采样增加的训练量后，哪种方法更早达到目标性能？<br>`budget` | 通用改编<br>[Liu et al. · NeurIPS 2020 · Fig. 4](https://proceedings.neurips.cc/paper/2020/file/a64bd53139f71961c5c31a9af03d775e-Paper.pdf) | `unit series x value` |
 
 ## 预测与误差
 
